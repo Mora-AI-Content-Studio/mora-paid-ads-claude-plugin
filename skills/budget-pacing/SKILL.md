@@ -1,0 +1,46 @@
+---
+name: budget-pacing
+description: "This skill should be used when the user asks whether their Meta, Google or LinkedIn ad spend is on track this month, asks for budget pacing, or asks whether an account will overspend or underspend by month end, from the accounts connected to Mora. It reads month-to-date spend per channel and currency, projects the month, and flags accounts heading over or under budget, with any budget changes that explain it. Not for whether the spend is working (ad-account-check, paid-performance-overview)."
+---
+
+# Budget pacing
+
+## First run
+
+- **No Mora tools in this chat:** the connector is not connected. Say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-setup skill has the full steps. Give no figure until it is connected. If the person has a spend export with budgets, offer to work from it, labelled **From what you pasted, not from Mora**.
+- **Several workspaces:** call `list_workspaces` and use the one the person named; ask when unsure. For every client at once, use the client-portfolio skill.
+- **No ad account connected in Mora:** the tool's note carries a link per channel to connect one (Settings > Connections, with the right workspace chosen first). Pass the link on and stop.
+- **A request for ad-reporting approval:** Mora needs the person to approve ad reporting, which only reads. Once they approve, retry the same call once.
+- **The first day of the month:** no completed day exists yet (`until` cannot be today). Say so, and offer last month's full pacing instead.
+- **Connected, no spend this month:** call `get_paid_delivery_status` with the same `since` and `until`. `unknown` or `partial` coverage means "not measured", not "no spend".
+- **A channel missing:** pace the connected channels and name the missing one once.
+
+## Budgets
+
+Use the monthly budgets the person gave, per channel and currency. If they gave none, use last month's spend per account as the reference, say so plainly, and ask once whether they want to give real budgets. Mora does not hold the person's monthly budget.
+
+## Steps
+
+1. `get_paid_campaign_performance` with `since` = the first day of this month and `until` = yesterday (both YYYY-MM-DD, UTC days). Read `totals_by_currency` per provider. Read `time_zone_notes`: Google and Meta days follow the account's time zone, so the last day can be partial.
+2. With no budget given, the same call with `since` and `until` set to last month's first and last day gives the reference.
+3. Days elapsed = the number of days from `since` to `until`, inclusive. Projected month spend = spend to date ÷ days elapsed × days in the month. Flag above 110% or below 90% of budget.
+4. For a flagged Meta or Google account, `get_paid_change_log` with `days` set to the days elapsed (1 to 90) shows budget or on/off changes this month, which often explain a jump. LinkedIn is not watched for changes; say so for a flagged LinkedIn account.
+
+## What this cannot do
+
+- Change a budget or pause a campaign. Name where the person does it (Ads Manager, Google Ads, Campaign Manager).
+- Know a planned spend shift later in the month. The projection assumes the daily rate so far continues; say so.
+
+## Rules
+
+- Each channel and each currency on its own. Never add spend across currencies or channels.
+- A null figure is "not reported", never zero. A window Mora has not stored is "not measured".
+- In the first week of a month the projection swings with every day; say so when fewer than 7 days have elapsed.
+- Write for the brand, not "I".
+
+## Answer shape
+
+1. **One line:** month, days elapsed, and how many accounts are flagged.
+2. **Table:** channel | currency | budget (and where it came from) | spent to date | projected month | % of budget | flag.
+3. **One line per flagged account** with the likely reason, citing the change log row or the campaign behind the spend.
+4. **How this was read:** one line per tool call (tool, dates, channel).

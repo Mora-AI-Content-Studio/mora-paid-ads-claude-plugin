@@ -1,0 +1,44 @@
+---
+name: client-portfolio
+description: "This skill should be used when an agency or a business with several brands asks which clients need attention, asks to check all their clients' ad accounts, or asks which brands will overspend this month, across every Mora workspace they can read. It returns one row per workspace, channel and currency for Meta, Google and LinkedIn, flags the ones that moved, and says why for each flagged one. Not for one brand in depth (ad-account-check, weekly-briefing)."
+---
+
+# Client portfolio
+
+In Cowork and Claude Code, hand this to the portfolio-analyst agent. In chat, follow the steps below.
+
+## First run
+
+- **No Mora tools in this chat:** the connector is not connected. Say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-setup skill has the full steps. Give no figure until it is connected.
+- **Only one workspace:** say so and run the weekly-briefing skill for it instead.
+- **A workspace with no ad account connected:** put it under **Not read** with the reason, and carry on with the rest. The tool's note carries a connect link; list it beside that workspace.
+- **A request for ad-reporting approval:** Mora needs the person to approve ad reporting, which only reads. Once they approve, retry once. If a workspace the person expected is missing or refused, they may not have approved it for Claude at sign-in; say so.
+- **Connected, no spend in the window:** `unknown` or `partial` coverage from `get_paid_delivery_status` means "not measured", not "no spend". Put a synced, quiet account in the table with its zero spend and no flag.
+
+## Steps
+
+1. `list_workspaces`. Read the ones the person named, otherwise all of them, and say how many.
+2. For each workspace, `get_paid_delivery_status` (pass `workspace_id`). A disconnected or unsynced account goes under **Not read** with the reason.
+3. `get_paid_campaign_performance` with the same `workspace_id`, `days: 7` and `compare_to_previous: true` (or `since` = the first of the month and `until` = yesterday for pacing).
+4. Flag: spend up or down more than 30%; cost per result more than 50% worse than the period before; spend continuing while results fell to zero (often tracking: `get_conversion_setup` for that workspace); for pacing, a projected month above 110% or below 90% of a budget the person gave.
+5. Only for a flagged workspace, `get_paid_change_log` (Meta and Google; LinkedIn is not watched; `days` 7 or 30) or `get_paid_trend` (`days` 7 or 30) to say why. At most ten flagged workspaces in depth; list the rest.
+
+## What this cannot do
+
+- Change anything in any client's account.
+- Compare clients in one currency. Each row keeps its own currency.
+- Read changes on LinkedIn; a LinkedIn flag is explained from the trend alone.
+
+## Rules
+
+- Never put one client's figures in another's row. Each channel and currency on its own; never add them.
+- A null figure is "not reported", never zero. Under about 10 conversions is noise.
+- Write for the agency, not "I": these rows are forwarded to clients.
+
+## Answer shape
+
+1. **One line:** workspaces read, window (with dates), how many flagged.
+2. **Table:** client | channel | currency | spend | change vs period before | key result (with label) | flag.
+3. **Two or three sentences per flagged client**, with the figures and the reason found.
+4. **Not read:** workspaces with the reason.
+5. **How this was read:** one line per kind of call.

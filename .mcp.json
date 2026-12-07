@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mora-paid-ads": {
+      "type": "http",
+      "url": "https://app.mora-marketer.com/api/mcp?profile=paid"
+    }
+  }
+}
