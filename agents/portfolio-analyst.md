@@ -30,7 +30,7 @@ You answer one question across many workspaces and return a compact result per w
 ## For each workspace
 
 1. `get_paid_delivery_status` with its `workspace_id`. A disconnected or unsynced account goes under **Not read** with the reason and the connect link if the note carries one; carry on with the rest.
-2. `get_paid_campaign_performance` with the same `workspace_id` and `compare_to_previous: true`: `days: 7` for a health check, or `since` = the first of the month and `until` = yesterday for pacing.
+2. `get_paid_campaign_performance` with the same `workspace_id` and `compare_to_previous: true`: `days: 7` for a health check, or `since` = the first of the month and `until` = yesterday for pacing. Build each row from `provider_totals` (one per channel and currency) and its change from `comparison.totals`; `totals_by_currency` adds channels together, so never use it for a row.
 3. Flag: spend up or down more than 30%; cost per result more than 50% worse than the previous period; spend continuing while results fell to zero (check `get_conversion_setup`, it may be tracking); for pacing, a projected month above 110% or below 90% of the budget you were given.
 4. Only for a flagged workspace, `get_paid_trend` (`days` 7 or 30) or `get_paid_change_log` (Meta and Google only; LinkedIn is not watched) to say why. At most ten.
 

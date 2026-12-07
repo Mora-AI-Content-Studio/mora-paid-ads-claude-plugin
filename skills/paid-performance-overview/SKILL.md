@@ -21,7 +21,7 @@ The first question most people ask: how are the ads doing. Answer it with one sh
 1. `get_paid_campaign_performance` with `compare_to_previous: true`.
    - Window: `days` 7, 30, 90, 180 or 365 (default 30). Any other number snaps to the nearest and the result says so; read back the resolved window. For a calendar period ("last month"), pass `since` and `until` instead, never both. `until` cannot be today.
    - `provider`: the channel the person named, otherwise `all`.
-   - Use only the `comparison` block for changes. Never work out a change from two separate calls.
+   - Use only the `comparison` block for changes (`comparison.totals` per channel and currency, `comparison.campaigns` per campaign). Never work out a change from two separate calls.
 2. Read `time_zone_notes`: Google and Meta days follow the ad account's time zone, so the last day can be partial.
 3. Read `connection_health` per provider. An unhealthy connection carries a reconnect link; offer it instead of reporting the gap as zero.
 4. For a shape over time, `get_paid_trend` with the same channel and `days` (7, 30, 90, 180 or 365; `granularity` daily, weekly or monthly). Describe only the change the series shows.

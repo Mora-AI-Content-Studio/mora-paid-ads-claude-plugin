@@ -19,7 +19,7 @@ In Cowork and Claude Code, hand this to the portfolio-analyst agent. In chat, fo
 
 1. `list_workspaces`. Read the ones the person named, otherwise all of them, and say how many.
 2. For each workspace, `get_paid_delivery_status` (pass `workspace_id`). A disconnected or unsynced account goes under **Not read** with the reason.
-3. `get_paid_campaign_performance` with the same `workspace_id`, `days: 7` and `compare_to_previous: true` (or `since` = the first of the month and `until` = yesterday for pacing).
+3. `get_paid_campaign_performance` with the same `workspace_id`, `days: 7` and `compare_to_previous: true` (or `since` = the first of the month and `until` = yesterday for pacing). Build each row from `provider_totals` (one per channel and currency) and its change from `comparison.totals` (also per channel and currency). `totals_by_currency` adds channels together, so never use it for a row.
 4. Flag: spend up or down more than 30%; cost per result more than 50% worse than the period before; spend continuing while results fell to zero (often tracking: `get_conversion_setup` for that workspace); for pacing, a projected month above 110% or below 90% of a budget the person gave.
 5. Only for a flagged workspace, `get_paid_change_log` (Meta and Google; LinkedIn is not watched; `days` 7 or 30) or `get_paid_trend` (`days` 7 or 30) to say why. At most ten flagged workspaces in depth; list the rest.
 

@@ -62,7 +62,7 @@ The server also offers two named prompts, `ad_account_check` and `search_terms_r
 
 - An empty result means the data is not in Mora yet, not that the business did nothing. Each tool says why. Never fill the gap.
 - A 403 asking for ad reporting is not a failure: the connection was approved without **Also read ad reporting**. Mora's sign-in opens again; the person ticks that line and selects **Allow**, then retry once.
-- If an answer looks wrong and the person wants it reported, `send_mora_feedback` sends a note to Mora's team. It removes emails and phone numbers and changes nothing. It needs the **Report answers that look wrong** line; without it, a 403 asks for it the same way.
+- If an answer looks wrong and the person wants it reported, `send_mora_feedback` sends a note to Mora's team. It removes emails and phone numbers and changes nothing. It needs the **Report answers that look wrong** line; without it, a 403 asks for it the same way. A new approval replaces the old one, so on any repeat sign-in the person keeps **Also read ad reporting** ticked and re-ticks **Report answers that look wrong** if they still want it.
 - **Removing access:** remove the connector in Claude. For a full reset, email support@mora-marketer.com.
 
 ## Answer shape
