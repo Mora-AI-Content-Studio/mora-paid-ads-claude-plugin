@@ -1,0 +1,14 @@
+{
+ "workspace": {
+  "id": "3a9f6d21-8c4e-4b7a-b2d5-6e1f0a9c8d34",
+  "name": "Saltmarsh Skincare"
+ },
+ "window_days": 365,
+ "providers": [],
+ "delivering_campaigns_365d": [],
+ "coverage": {
+  "excludes": [
+   "No conversion setup is synced for this workspace's ad accounts."
+  ]
+ }
+}

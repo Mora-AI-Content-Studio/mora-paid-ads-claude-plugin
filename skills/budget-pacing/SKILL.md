@@ -17,30 +17,32 @@ description: "This skill should be used when the user asks whether their Meta, G
 
 ## Budgets
 
-Use the monthly budgets the person gave, per channel and currency. If they gave none, use last month's spend per account as the reference, say so plainly, and ask once whether they want to give real budgets. Mora does not hold the person's monthly budget.
+Use the monthly budgets the person gave, per channel and currency. Mora does not hold the person's monthly budget. If they gave none, do not hold the answer: use last month's spend per account as the reference, say so plainly, and list it under **Open inputs** so they can give real budgets.
 
 ## Steps
 
 1. `get_paid_campaign_performance` with `since` = the first day of this month and `until` = yesterday (both YYYY-MM-DD, UTC days). Read `provider_totals`, one row per channel and currency (`totals_by_currency` adds channels together, so it cannot pace one account). Read `time_zone_notes`: Google and Meta days follow the account's time zone, so the last day can be partial.
 2. With no budget given, the same call with `since` and `until` set to last month's first and last day gives the reference.
 3. Days elapsed = the number of days from `since` to `until`, inclusive. Projected month spend = spend to date ÷ days elapsed × days in the month. Flag above 110% or below 90% of budget.
-4. For a flagged Meta or Google account, `get_paid_change_log` with `days` set to the days elapsed (1 to 90) shows budget or on/off changes this month, which often explain a jump. LinkedIn is not watched for changes; say so for a flagged LinkedIn account.
+4. For Google, read each campaign's `impression_share` from the same call. Where `constraint` is budget, give the share lost to budget; raising the budget is the lever. Where it is rank, more budget will not help. A null share is "not reported".
+5. For a flagged Meta or Google account, `get_paid_change_log` with `days` set to the days elapsed (1 to 90) shows budget or on/off changes this month, which often explain a jump. LinkedIn is not watched for changes; say so for a flagged LinkedIn account.
 
 ## What this cannot do
 
-- Change a budget or pause a campaign. Name where the person does it (Ads Manager, Google Ads, Campaign Manager).
+- Change a budget or pause a campaign. Name where the person does it (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
 - Know a planned spend shift later in the month. The projection assumes the daily rate so far continues; say so.
 
 ## Rules
 
-- Each channel and each currency on its own. Never add spend across currencies or channels.
+- Each channel and each currency on its own. Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels.
 - A null figure is "not reported", never zero. A window Mora has not stored is "not measured".
 - In the first week of a month the projection swings with every day; say so when fewer than 7 days have elapsed.
-- Write for the brand, not "I".
+- Never print a field name or a tool name in the answer unless the person asks. Write for the brand, not "I".
 
 ## Answer shape
 
 1. **One line:** month, days elapsed, and how many accounts are flagged.
 2. **Table:** channel | currency | budget (and where it came from) | spent to date | projected month | % of budget | flag.
-3. **One line per flagged account** with the likely reason, citing the change log row or the campaign behind the spend.
-4. **How this was read:** one line per tool call (tool, dates, channel).
+3. **One line per flagged account** with the likely reason, citing the budget change or the campaign behind the spend, and for Google the share of impressions lost to budget.
+4. **Open inputs:** any budget taken from last month's spend instead of from the person.
+5. **Source:** one plain line: Mora's read of the connected ad accounts, this month's dates read (and last month's dates when used as the reference), and the date read.

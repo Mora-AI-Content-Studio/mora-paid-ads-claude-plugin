@@ -1,16 +1,16 @@
 ---
 name: client-portfolio
-description: "This skill should be used when an agency or a business with several brands asks which clients need attention, asks to check all their clients' ad accounts, or asks which brands will overspend this month, across every Mora workspace they can read. It returns one row per workspace, channel and currency for Meta, Google and LinkedIn, flags the ones that moved, and says why for each flagged one. Not for one brand in depth (ad-account-check, weekly-briefing)."
+description: "This skill should be used when an agency or a business with several brands asks which clients need attention, asks to check all their clients' ad accounts, or asks which brands will overspend this month, across every Mora workspace they can read. It returns one row per workspace, channel and currency for Meta, Google and LinkedIn, flags the ones that moved, and says why for each flagged one. Not for one brand in depth (ad-account-check, paid-performance-overview)."
 ---
 
 # Client portfolio
 
-In Cowork and Claude Code, hand this to the portfolio-analyst agent. In chat, follow the steps below.
+In Cowork and Claude Code, hand this to the portfolio-analyst agent in the foreground and wait for its result before answering; never answer that the read is still running. In chat, follow the steps below.
 
 ## First run
 
 - **Mora for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure until it is connected.
-- **Only one workspace:** say so and run the weekly-briefing skill for it instead.
+- **Only one workspace:** say so and run the paid-performance-overview skill's weekly shape for it instead.
 - **A workspace with no ad account connected:** put it under **Not read** with the reason, and carry on with the rest. The tool's note carries a connect link; list it beside that workspace.
 - **A 403 asking for ad reporting:** not a failure. The connection was approved without **Also read ad reporting**. Mora's sign-in opens again; the person ticks that line (it only reads) and selects **Allow**, then retry once. If a workspace the person expected is missing or refused, it was not ticked for Claude at sign-in; to add it, the person reconnects Mora and ticks it.
 - **Connected, no spend in the window:** `unknown` or `partial` coverage from `get_paid_delivery_status` means "not measured", not "no spend". Put a synced, quiet account in the table with its zero spend and no flag.
@@ -31,9 +31,9 @@ In Cowork and Claude Code, hand this to the portfolio-analyst agent. In chat, fo
 
 ## Rules
 
-- Never put one client's figures in another's row. Each channel and currency on its own; never add them.
+- Never put one client's figures in another's row. Each channel and currency on its own. Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels.
 - A null figure is "not reported", never zero. Under about 10 conversions is noise.
-- Write for the agency, not "I": these rows are forwarded to clients.
+- Never print a field name or a tool name in the answer unless the person asks. Write for the agency, not "I": these rows are forwarded to clients.
 
 ## Answer shape
 
@@ -41,4 +41,4 @@ In Cowork and Claude Code, hand this to the portfolio-analyst agent. In chat, fo
 2. **Table:** client | channel | currency | spend | change vs period before | key result (with label) | flag.
 3. **Two or three sentences per flagged client**, with the figures and the reason found.
 4. **Not read:** workspaces with the reason.
-5. **How this was read:** one line per kind of call.
+5. **Source:** one plain line: Mora's read of the connected ad accounts, the window's dates (and the comparison window's dates when one was read), and the date read.

@@ -39,9 +39,9 @@ Offer three that fit what is connected:
 
 - "Audit my ad account and tell me the three things to fix first." (ad-account-check)
 - "Which Google search terms spent money in the last 30 days without a conversion?" (wasted-search-spend; search terms exist only on Google)
-- "How did Meta do in the last 30 days against the 30 days before?" (paid-performance-overview)
+- "Give me a Monday summary of Meta, Google and LinkedIn: what moved, why, and the one thing to fix." (paid-performance-overview)
 
-Other skills: daily-check, weekly-briefing, budget-pacing, what-changed (Meta and Google; Mora does not watch LinkedIn for changes), tracking-check, client-portfolio (agencies with several workspaces).
+Other skills: daily-check, budget-pacing, what-changed (Meta and Google; Mora does not watch LinkedIn for changes), tracking-check, client-portfolio (agencies with several workspaces).
 
 The server also offers two named prompts, `ad_account_check` and `search_terms_review`.
 

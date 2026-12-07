@@ -1,0 +1,14 @@
+{
+ "workspace": {
+  "id": "5e8c1a47-6d2f-4e93-8b71-0c9a3f2e6d18",
+  "name": "Oakline Outdoor"
+ },
+ "window_days": 365,
+ "providers": [],
+ "delivering_campaigns_365d": [],
+ "coverage": {
+  "excludes": [
+   "No conversion setup is synced for this workspace's ad accounts."
+  ]
+ }
+}

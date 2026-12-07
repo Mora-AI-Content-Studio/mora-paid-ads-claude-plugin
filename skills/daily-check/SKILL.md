@@ -34,14 +34,14 @@ If the person is not running this on a schedule yet, offer once: Claude can run 
 
 ## Rules
 
-- Each channel and each currency on its own. Never add spend across currencies or channels, or add different result types.
+- Each channel and each currency on its own. Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels.
 - A null figure is "not reported", never zero. A window Mora has not stored is "not measured".
 - A move on fewer than about 10 conversions, or under 1,000 impressions, is noise.
-- Write for the brand, not "I".
+- Never print a field name or a tool name in the answer unless the person asks. Write for the brand, not "I".
 
 ## Answer shape
 
 1. Open with **All clear** or **Needs a look (N)**.
 2. **Table:** channel | currency | yesterday's spend | 6-day average | results yesterday (with label) | flag.
 3. At most three bullets, each naming the campaign and the figure behind the flag.
-4. **How this was read:** one line per tool call.
+4. **Source:** one plain line: Mora's read of the connected ad accounts, yesterday's date, the six days compared against, and the date read.

@@ -41,11 +41,11 @@ Read `coverage.excludes` before saying a channel has no conversion tracking: for
 
 - Each channel on its own.
 - Zero conversions on a campaign with no working conversion is a tracking gap, not a performance verdict.
-- Write for the brand, not "I".
+- Never print a field name or a tool name in the answer unless the person asks. Write for the brand, not "I".
 
 ## Answer shape
 
 1. **One line:** the page checked and the channels read.
 2. **Per channel:** tag on the site (found, or not found in source with the caveat) | conversion setup in the account (rules, Pixel status or primary actions) | what that means for measuring results.
 3. **The one fix to make first**, with where the person makes it.
-4. **How this was read:** one line per tool call.
+4. **Source:** one plain line: the page checked (from its source, on the date read) and Mora's read of each ad account's conversion setup.

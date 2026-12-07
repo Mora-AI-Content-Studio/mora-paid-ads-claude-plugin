@@ -1,6 +1,6 @@
 # Mora for Paid Ads
 
-Ask Claude how your Meta, Google and LinkedIn ads are doing and get an answer with the figures behind it. Mora for Paid Ads reads the ad accounts you connected in Mora (mora-marketer.com): what an account check finds, which Google search terms spent money, which ads Mora's review flags for fatigue, and which budget and on/off changes on Meta and Google were made in Mora or outside it. Money is reported per channel and per currency, never added across them.
+Ask how your Meta, Google and LinkedIn ads did this week or this month and get each channel's spend, results, cost per result and ROAS against the period before, in its own currency. It finds Google search terms that spent without a conversion, Google campaigns held back by budget, and budget or on/off changes on Meta and Google, and sets each Meta ad's opening line and offer beside its results. Read-only: nothing in your ad account is changed from Claude. Money is never added across currencies.
 
 Every tool reads, apart from an optional note to Mora's team when an answer looks wrong. Nothing in your ad account is changed from Claude.
 
@@ -8,7 +8,7 @@ Every tool reads, apart from an optional note to Mora's team when an answer look
 
 - "Audit my ad account and tell me the three things to fix first."
 - "Which Google search terms spent money in the last 30 days without a conversion?"
-- "How did Meta do in the last 30 days against the 30 days before?"
+- "Give me a Monday summary of Meta, Google and LinkedIn: what moved, why, and the one thing to fix."
 
 Claude answers with your own numbers, one channel and one currency at a time, and says what it could not measure.
 
@@ -35,12 +35,11 @@ https://app.mora-marketer.com/api/mcp?profile=paid
 | Skill                     | Run in Claude Code                         | What it does                                                                                                        |
 | ------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | Setup                     | `/mora-paid-ads:mora-paid-setup`           | Connecting the plugin and an ad account, and a first read                                                           |
-| Ad account check          | `/mora-paid-ads:ad-account-check`          | Mora's account scorecard, tired ads and what carries a campaign                                                     |
-| Paid performance overview | `/mora-paid-ads:paid-performance-overview` | Spend, results and ROAS per channel and currency, against the period before                                         |
+| Ad account check          | `/mora-paid-ads:ad-account-check`          | Mora's account scorecard, tired ads, Google campaigns held back by budget, and Meta openings and offers by result   |
+| Paid performance overview | `/mora-paid-ads:paid-performance-overview` | Spend, results and ROAS per channel and currency against the period before; a weekly summary with one priority      |
 | Wasted search spend       | `/mora-paid-ads:wasted-search-spend`       | Google search terms that spent without converting, and negatives to review (search terms exist only on Google)      |
 | What changed              | `/mora-paid-ads:what-changed`              | Budget and on/off changes on Meta and Google, made in Mora or outside it (Mora does not watch LinkedIn for changes) |
 | Daily check               | `/mora-paid-ads:daily-check`               | Yesterday against the 6 days before; safe to run as a scheduled task                                                |
-| Weekly briefing           | `/mora-paid-ads:weekly-briefing`           | The one thing to fix this week, what is working, what to ignore                                                     |
 | Budget pacing             | `/mora-paid-ads:budget-pacing`             | Month-to-date spend against budget, and the month-end projection                                                    |
 | Tracking check            | `/mora-paid-ads:tracking-check`            | Pixel and tags on the site, and conversion setup in each account                                                    |
 | Client portfolio          | `/mora-paid-ads:client-portfolio`          | One row per client workspace, with the ones that need attention                                                     |
@@ -52,7 +51,7 @@ In Cowork and Claude Code the plugin also adds two read-only agents: `paid-accou
 - Change, pause or switch on a campaign, ad set or ad.
 - Change a budget, bid, keyword, negative keyword or audience.
 - Spend money or publish anything.
-- Add figures across currencies or channels.
+- Add money across currencies, or add results, conversions or ROAS across channels. Within one currency, a total of spend across channels is given once and labelled as a total.
 - Say who made a change outside Mora: Mora sees that a budget or status changed, not who changed it. LinkedIn is not watched for changes.
 
 It also does not read organic posts or your brand profile, does not check whether a landing page carries an ad's offer, and does not make ads. For ad research and drafts, use the `mora` plugin (Mora AI).
@@ -71,7 +70,7 @@ What comes back is your own account's data: campaign figures, search terms, conv
 
 ## Questions
 
-**Why don't Mora's numbers match Ads Manager?** Check the same dates and the same level. Meta and Google days follow the ad account's time zone, so the last day can be partial. Each platform counts its own conversions, so the same sale can appear on two platforms; Mora never adds them together.
+**Why don't Mora's numbers match Ads Manager?** Check the same dates and the same level. Meta and Google days follow the ad account's time zone, so the last day can be partial. Each platform counts its own conversions, so the same sale can appear on two platforms; Claude never adds results across channels.
 
 **My accounts use different currencies.** Each stays in its own currency. Mora never converts or adds money across currencies.
 

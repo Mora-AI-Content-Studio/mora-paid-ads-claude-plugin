@@ -34,7 +34,7 @@ description: "This skill should be used when the user asks which Google search t
 - Money stays in each campaign's own currency; `totals` has one row per currency, never added together.
 - A zero-conversion term is a candidate to review, never proof of waste.
 - A term with fewer than about 10 clicks is thin evidence; say so.
-- Write for the brand, not "I".
+- Never print a field name or a tool name in the answer unless the person asks. Write for the brand, not "I".
 
 ## Answer shape
 
@@ -48,4 +48,4 @@ description: "This skill should be used when the user asks which Google search t
 
    Exact match for one query, phrase match for a group sharing a two or three word phrase, broad match only for a single word that should never trigger an ad. Suggest adding the five to ten costliest first and checking again after a week.
 
-5. **How this was read:** one line per tool call (tool, window, campaign).
+5. **Source:** one plain line: Mora's read of the Google Ads account, the window's dates (trailing days), and the date read.

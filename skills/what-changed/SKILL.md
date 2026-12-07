@@ -33,7 +33,7 @@ description: "This skill should be used when the user asks what changed in their
 
 - Each channel and each currency on its own. Budgets are never added across rows or currencies.
 - A null figure is "not reported", never zero.
-- Write for the brand, not "I": agencies forward these answers.
+- Never print a field name or a tool name in the answer unless the person asks. Write for the brand, not "I": agencies forward these answers.
 
 ## Answer shape
 
@@ -41,4 +41,4 @@ description: "This skill should be used when the user asks what changed in their
 2. **Changes, newest first:** date | channel | campaign or ad set | what changed (before and after, with currency) | made in Mora or outside.
 3. **What it explains:** one or two sentences tying a change to a spend move, with the daily spend figures before and after.
 4. **Not covered:** LinkedIn, bids, targeting and ad edits, who made outside changes, and any account not yet watched.
-5. **How this was read:** one line per tool call (tool, window, channel).
+5. **Source:** one plain line: Mora's read of the connected ad accounts, the window's dates (and the comparison window's dates when one was read), and the date read.
