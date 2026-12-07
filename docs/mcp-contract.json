@@ -67,7 +67,7 @@
   "clientCompatibility": {
     "_note": "Auth is the gate, not UI rendering. This server issues client_id as a CIMD (Client ID Metadata Document) URL and has no /register endpoint, so any client that still depends on Dynamic Client Registration cannot complete authorization here, independent of tool/resource/prompt support.",
     "verified": {},
-    "verifiedNote": "No client has been verified against /api/mcp?profile=paid yet. The plugin's eval suite (evals/) runs Claude Code against mocked tools, which tests the skills but not the connection. The full server's verified clients are recorded in the mora plugin's contract.",
+    "verifiedNote": "No client has been verified against /api/mcp?profile=paid yet. The plugin's eval suite (on the maintenance/evals branch) runs Claude Code against mocked tools, which tests the skills but not the connection. The full server's verified clients are recorded in the mora plugin's contract.",
     "unverified": [
       "claude-code",
       "claude-web",

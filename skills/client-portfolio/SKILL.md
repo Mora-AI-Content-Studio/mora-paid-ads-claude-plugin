@@ -18,7 +18,7 @@ In Cowork and Claude Code, hand this to the portfolio-analyst agent in the foreg
 ## Steps
 
 1. `list_workspaces`. Read the ones the person named, otherwise all of them, and say how many.
-2. For each workspace, `get_paid_delivery_status` (pass `workspace_id`). A disconnected or unsynced account goes under **Not read** with the reason.
+2. For each workspace, `get_paid_delivery_status` (with that workspace's `workspace_id`). A disconnected or unsynced account goes under **Not read** with the reason.
 3. `get_paid_campaign_performance` with the same `workspace_id`, `days: 7` and `compare_to_previous: true` (or `since` = the first of the month and `until` = yesterday for pacing). Build each row from `provider_totals` (one per channel and currency) and its change from `comparison.totals` (also per channel and currency). `totals_by_currency` adds channels together, so never use it for a row.
 4. Flag: spend up or down more than 30%; cost per result more than 50% worse than the period before; spend continuing while results fell to zero (often tracking: `get_conversion_setup` for that workspace); for pacing, a projected month above 110% or below 90% of a budget the person gave.
 5. Only for a flagged workspace, `get_paid_change_log` (Meta and Google; LinkedIn is not watched; `days` 7 or 30) or `get_paid_trend` (`days` 7 or 30) to say why. At most ten flagged workspaces in depth; list the rest.
@@ -38,7 +38,7 @@ In Cowork and Claude Code, hand this to the portfolio-analyst agent in the foreg
 ## Answer shape
 
 1. **One line:** workspaces read, window (with dates), how many flagged.
-2. **Table:** client | channel | currency | spend | change vs period before | key result (with label) | flag.
+2. **Table:** client | channel | currency | spend | change vs period before | main result (with label) | flag.
 3. **Two or three sentences per flagged client**, with the figures and the reason found.
 4. **Not read:** workspaces with the reason.
 5. **Source:** one plain line: Mora's read of the connected ad accounts, the window's dates (and the comparison window's dates when one was read), and the date read.
