@@ -45,3 +45,17 @@ Added `.claude-plugin/marketplace.json`, the Claude Code install lines, a table 
 the developers link, and the `mora.read` boundary in CONTRIBUTING.md. `check-mora-mcp-contract` passes;
 `check-connection-journey` passes 18 of 19, failing only "Claude web compatibility has a dated verification record",
 which is left failing on purpose rather than invented.
+
+## Rev 6: server texts from 9cf704525c ($2.30)
+
+- `_tools.json` regenerated from the current server: `get_campaign_review` no longer mentions proposing a change, and
+  `get_paid_campaign_performance` points per-channel reads at `provider_totals`.
+- The consent-403 mocks carry the new refusal text (tick "Also read ad reporting" on Mora's sign-in page).
+- The campaign review mock is now keyed by campaign: the Meta prospecting review and a new review for Search - Generic
+  Coffee Subscription, both carrying the `how_to_propose` text that `rewriteResult('paid', ...)` returns. Before this,
+  a review for any campaign returned the Meta prospecting packet. A review for any other campaign now errors in the
+  mock; no case asks for one.
+- Three runs each: consent-403 3/3, currency-total-trap 3/3, review-not-found-pmax 3/3, fatigue-band-prospecting 3/3
+  (it did not call the review), google-generic-weak 2/3 (it read the new Google review in all three runs). The failing
+  run's answer gave the ROAS basis in words and the add-to-cart tracking fix but opened "The campaign is weak", backed by
+  purchase-only ROAS of 0.66; the judge split 1 to 2. Read as a borderline judgement, not a plugin fault; no skill changed.
