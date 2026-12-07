@@ -252,7 +252,7 @@
   },
   {
    "name": "get_campaign_review",
-   "description": "Mora's full review of one campaign, the same packet Mora's own campaign agent reads: its daily readouts for 30 days, its ads with their figures, its target, what was changed and proposed before, and whether Mora made it. On Meta it also carries delivery checks: the event the ad sets bid for and how many Meta counted, spend by age and placement, and plain signals (delivery_signals) such as a counted result that is not the bid event or spend skewed to one placement. Cite its figures by path. Read only; no provider call.\n\nWhen to use: Analysing one campaign in depth (cite its figures by path).\nNOT for: a list or summary of every campaign (get_paid_campaign_performance) or changing anything.",
+   "description": "Mora's full review of one campaign, the same packet Mora's own campaign agent reads: its daily readouts for 30 days, its ads with their figures, its target, what was changed and proposed before, and whether Mora made it. On Meta it also carries delivery checks: the event the ad sets bid for and how many Meta counted, spend by age and placement, and plain signals (delivery_signals) such as a counted result that is not the bid event or spend skewed to one placement. Read it before proposing a change, and cite its figures by path. Read only; no provider call.\n\nWhen to use: Analysing one campaign in depth, or before proposing a change to it (cite its figures by path).\nNOT for: a list or summary of every campaign (get_paid_campaign_performance) or changing anything (propose_campaign_change).",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -284,6 +284,77 @@
      "provider",
      "campaign_id",
      "workspace_id"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "propose_campaign_change",
+   "description": "Propose one change to a campaign Mora made: stop it, or switch one ad off (or record a hold, or that tracking comes first). Send one decision in the shape get_campaign_review describes, citing its figures. Mora checks every figure, runs its own second check on a stop or switch-off, and holds any move the evidence does not carry. A proposal waits on the campaign's page until the owner or an Admin approves it in Mora; nothing changes in the ad account before that. Owner or Admin only. One asked review a campaign a day, 20 an account.\n\nWhen to use: The person asks to stop a campaign or switch off an ad and the review packet carries the evidence.\nNOT for: new ad copy, budgets or turning anything on; for a campaign Mora did not make, analyse it with get_campaign_review and the person changes it in the channel.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "provider": {
+      "type": "string",
+      "enum": [
+       "meta-ads",
+       "google-ads",
+       "linkedin-ads"
+      ]
+     },
+     "campaign_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "The channel's campaign ID, as get_paid_campaign_performance returns it."
+     },
+     "workspace_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Scope this call to one workspace (brand kit) by id — from list_workspaces. Omit to use the account's active/default workspace. Wins over workspace_name when both are given."
+     },
+     "workspace_name": {
+      "type": "string",
+      "description": "Scope this call to one workspace (brand kit) by name (case-insensitive substring match) — from list_workspaces. Ignored when workspace_id is also given."
+     },
+     "decision": {
+      "type": "object",
+      "description": "One decision: diagnosis {summary, evidence[{path, value, unit, window}], ruledOut[]}, move {kind, target {campaignId, adId}, platformChange, holdUntil}, expectedEffect, confidence {level, reason}, lessonCandidates[], plainSummary {read, thinks, wants, expect}."
+     }
+    },
+    "required": [
+     "provider",
+     "campaign_id",
+     "workspace_id",
+     "decision"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get_ad_iteration_diagnosis",
+   "description": "What is probably holding back one ad Mora created: a weak hook or offer (new_concept), a landing page or offer problem after the click (landing_page, where new ad copy would not help), an ad that is converting and should be left alone (leave_alone), or too early to say (too_early, with the reasons). Pass command_id: the ad's createdBy.commandId from get_campaign_review (packet.ads[].createdBy.commandId). It compares the ad's latest 14 days with its own 14 days before when it has them. It only reads ads Mora created; for any other ad it says so and points to get_creative_performance and get_ad_fatigue. The figures come from the ad channel's own reporting. A null figure was not measured, never zero. Read only, from stored rows: no provider call, no model. Needs the separately-consented mora.read.ads scope.\n\nWhen to use: The person asks why an ad Mora created is not working or whether to rewrite it; pass the ad's createdBy.commandId from get_campaign_review.\nNOT for: an ad Mora did not create (get_creative_performance, get_ad_fatigue) or changing anything (propose_campaign_change).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "workspace_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Scope this call to one workspace (brand kit) by id — from list_workspaces. Omit to use the account's active/default workspace. Wins over workspace_name when both are given."
+     },
+     "workspace_name": {
+      "type": "string",
+      "description": "Scope this call to one workspace (brand kit) by name (case-insensitive substring match) — from list_workspaces. Ignored when workspace_id is also given."
+     },
+     "command_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "The ad's createdBy.commandId, as get_campaign_review returns it in packet.ads[]."
+     }
+    },
+    "required": [
+     "command_id"
     ],
     "additionalProperties": false
    }

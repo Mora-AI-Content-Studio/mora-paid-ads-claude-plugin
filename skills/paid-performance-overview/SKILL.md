@@ -41,7 +41,19 @@ For "this week", a weekly briefing or a Monday summary, after the steps above lo
 
 - Organic posts are not read on this connection. Say the overview covers paid alone.
 - Who a campaign reached by job title, seniority or company size is not read here. On Meta, the ad-account-check skill reads one campaign's spend by age and placement.
-- Nothing is changed in any ad account. Name where the person makes each change (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+- Change a budget or a bid, turn anything on, or change a campaign Mora did not make. Name where the person makes each change (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+- Change a campaign Mora made without approval; see Proposing a change.
+
+## Proposing a change
+
+When the next step is to stop a campaign or switch off one of its ads, and the campaign is one Mora made:
+
+1. Read `get_campaign_review` first. Its `created_by_mora` says whether Mora made the campaign. Quote its figures.
+2. Offer once, in plain words: Claude can propose it, the workspace owner or an Admin approves it in Mora, and nothing changes in the ad account before that. A request to do it ("yes", "stop it", "switch it off") is the yes. Do not ask again.
+3. Call `propose_campaign_change` with one decision that cites the review's figures by path. Only a stop or a switch-off of one ad is offered; never a rewrite of an ad's words, and never turning anything on.
+4. Tell the person what Mora answered. If it was proposed, say it waits for approval in Mora and give the campaign link from the result; say the ad account is unchanged. If it was not proposed, give Mora's reasons in plain words and say the campaign is unchanged. A 403 for the proposal permission is not a failure: follow the mora-paid-setup skill (the person ticks **Propose stopping campaigns and switching off ads**), then try once more.
+
+For a budget, a bid, turning anything on, or a campaign Mora did not make, nothing can be changed from here. Name where the person makes it (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
 
 ## Rules
 
@@ -61,7 +73,7 @@ For a window of 30 days or more, or a named channel:
 1. **One line:** channels read and the headline change.
 2. **A table per currency:** channel | spend | change | results (with label) | cost per result | ROAS and its basis.
 3. **What drove it:** the one or two campaigns behind the change, by name, with spend and results.
-4. **One next step**, tied to a figure above, and where the person makes it. If nothing delivered, the next step is what is missing.
+4. **One next step**, tied to a figure above, and where the person makes it (or, for a campaign Mora made that should stop, an offer to propose it). If nothing delivered, the next step is what is missing.
 5. **Open inputs**, if any default was used.
 6. **Source:** one plain line: Mora's read of the connected ad accounts (and Shopify, when used), the window's dates, the comparison window's dates, and the date read.
 

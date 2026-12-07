@@ -108,5 +108,5 @@
   },
   "delivery": null
  },
- "how_to_propose": "Nothing in the ad account can be changed from this connection. The person makes a change in Mora or in the channel."
+ "how_to_propose": "To suggest a change, call propose_campaign_change with one decision: a diagnosis whose evidence cites figures from this packet by dotted path (for example latest.spend, or ads.<adId>.recent.costPerResult) with their value, unit and window; a move (hold, fix_tracking, stop, switch_off_ad) on this campaign; the expected effect; your confidence; and the four plain lines the person reads. Mora checks every figure against this packet and holds any move the evidence does not carry. On Meta, read delivery_signals and packet.delivery first: what the ad sets bid for (delivery.bidFor) and how many of it Meta counted (delivery.bidEvents), beside Meta's lead action (delivery.leadActions), and where spend went by age and placement; name every signal, and a tracking signal makes the move fix_tracking. Mora did not make this campaign, so it can only be analysed here: a stop or switch-off is held, and the person changes it in the channel. Nothing changes in the ad account until an owner or Admin approves it in Mora."
 }

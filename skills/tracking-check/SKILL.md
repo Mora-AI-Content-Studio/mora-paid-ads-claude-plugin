@@ -34,7 +34,7 @@ Read `coverage.excludes` before saying a channel has no conversion tracking: for
 ## What this cannot do
 
 - Check whether a landing page carries an ad's offer, or read an ad's words.
-- Install a tag, add a conversion rule or change an ad account. Name where the person makes each fix (Events Manager, Google Ads conversions, LinkedIn Campaign Manager, or the site's tag manager).
+- Install a tag, add a conversion rule or change an ad account's settings. Name where the person makes each fix (Events Manager, Google Ads conversions, LinkedIn Campaign Manager, or the site's tag manager).
 - See tags that load only after consent or through scripts.
 
 ## Rules

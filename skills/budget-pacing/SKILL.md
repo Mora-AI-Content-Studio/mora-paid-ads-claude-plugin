@@ -27,9 +27,21 @@ Use the monthly budgets the person gave, per channel and currency. Mora does not
 4. For Google, read each campaign's `impression_share` from the same call. Where `constraint` is budget, give the share lost to budget; raising the budget is the lever. Where it is rank, more budget will not help. A null share is "not reported".
 5. For a flagged Meta or Google account, `get_paid_change_log` with `days` set to the days elapsed (1 to 90) shows budget or on/off changes this month, which often explain a jump. LinkedIn is not watched for changes; say so for a flagged LinkedIn account.
 
+## Proposing a change
+
+When the next step is to stop a campaign or switch off one of its ads, and the campaign is one Mora made:
+
+1. Read `get_campaign_review` first. Its `created_by_mora` says whether Mora made the campaign. Quote its figures.
+2. Offer once, in plain words: Claude can propose it, the workspace owner or an Admin approves it in Mora, and nothing changes in the ad account before that. A request to do it ("yes", "stop it", "switch it off") is the yes. Do not ask again.
+3. Call `propose_campaign_change` with one decision that cites the review's figures by path. Only a stop or a switch-off of one ad is offered; never a rewrite of an ad's words, and never turning anything on.
+4. Tell the person what Mora answered. If it was proposed, say it waits for approval in Mora and give the campaign link from the result; say the ad account is unchanged. If it was not proposed, give Mora's reasons in plain words and say the campaign is unchanged. A 403 for the proposal permission is not a failure: follow the mora-paid-setup skill (the person ticks **Propose stopping campaigns and switching off ads**), then try once more.
+
+A budget that is running over is a budget question, and a budget cannot be changed from here; propose a stop only when the person wants the campaign stopped, not to slow spend. For a budget, a bid, turning anything on, or a campaign Mora did not make, nothing can be changed from here. Name where the person makes it (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+
 ## What this cannot do
 
-- Change a budget or pause a campaign. Name where the person does it (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+- Change a budget. Name where the person does it (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+- Change a campaign Mora made without approval; see Proposing a change.
 - Know a planned spend shift later in the month. The projection assumes the daily rate so far continues; say so.
 
 ## Rules

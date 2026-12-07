@@ -5,7 +5,7 @@ description: "This skill should be used when the user asks how to connect Mora A
 
 # Connect Mora AI - Paid Ads
 
-Mora AI - Paid Ads lets Claude read the Meta, Google and LinkedIn ad accounts a person has connected in Mora (mora-marketer.com) and answer with the figures behind each point. It reads only. Nothing in an ad account is changed from Claude: no budget, bid, keyword or on/off change, and no spending.
+Mora AI - Paid Ads lets Claude read the Meta, Google and LinkedIn ad accounts a person has connected in Mora (mora-marketer.com) and answer with the figures behind each point. It mostly reads. It can also propose stopping a campaign Mora made, or switching one of its ads off; the workspace owner or an Admin approves that in Mora, and nothing in the ad account changes before then. No budget, bid or keyword is changed from Claude, nothing is turned on, and nothing is spent.
 
 ## Step 1: connect the plugin
 
@@ -18,7 +18,7 @@ Mora's sign-in opens in the browser. Walk the person through it:
 
 1. Sign in, or create a free account. A new account selects **Create workspace and continue**.
 2. **Choose workspaces:** with one workspace, Mora uses it without asking. With several, tick each brand or client Claude may read and select **Continue**. Claude cannot see a workspace left unticked.
-3. **Review access:** leave **Also read ad reporting** ticked. It is ticked already and only reads. Every other line starts unticked. This plugin uses only one of them: **Report answers that look wrong**, which lets Claude send Mora's team a note when an answer looks wrong. The rest are for other Mora connections.
+3. **Review access:** leave **Also read ad reporting** ticked. It is ticked already and only reads. Every other line starts unticked. This plugin uses two of them, and only when the person wants them: **Propose stopping campaigns and switching off ads**, which lets Claude propose a stop or a switch-off for the owner or an Admin to approve in Mora, and **Report answers that look wrong**, which lets Claude send Mora's team a note when an answer looks wrong. The rest are for other Mora connections.
 4. Select **Allow**. No API key or token is ever pasted.
 
 Address, for anyone adding it by hand: `https://app.mora-marketer.com/api/mcp?profile=paid`
@@ -47,7 +47,8 @@ The server also offers two named prompts, `ad_account_check` and `search_terms_r
 
 ## What this plugin cannot do
 
-- Change, pause, publish or spend anything in an ad account.
+- Change a budget, bid or keyword, turn anything on, publish or spend anything in an ad account.
+- Change a campaign Mora did not make. For a campaign Mora made, it can only propose a stop or a switch-off of one ad, which a person approves in Mora.
 - Read organic posts, the brand profile, products or audiences, judge a landing page, or make ads. The separate Mora AI plugin (`mora`) covers the ad library, the brand and boards.
 - Say who a campaign reached by job title, seniority or company size. On Meta, one campaign's review carries spend by age and placement.
 
@@ -62,7 +63,8 @@ The server also offers two named prompts, `ad_account_check` and `search_terms_r
 
 - An empty result means the data is not in Mora yet, not that the business did nothing. Each tool says why. Never fill the gap.
 - A 403 asking for ad reporting is not a failure: the connection was approved without **Also read ad reporting**. The person reconnects Mora (disconnect and connect it again in Claude; in Claude Code, `/mcp`) and ticks that line on Mora's sign-in page, then selects **Allow**; if the app opens Mora's sign-in by itself, they tick it there. Then retry once.
-- If an answer looks wrong and the person wants it reported, `send_mora_feedback` sends a note to Mora's team. It removes emails and phone numbers and changes nothing. It needs the **Report answers that look wrong** line; without it, a 403 asks for it the same way. A new approval replaces the old one, so on any repeat sign-in the person keeps **Also read ad reporting** ticked and re-ticks **Report answers that look wrong** if they still want it.
+- A 403 asking for **Propose stopping campaigns and switching off ads** when a proposal is sent is not a failure either: the connection was approved without that line, which is unticked by default. Nothing was proposed and nothing changed. The person reconnects Mora (disconnect and connect it again in Claude; in Claude Code, `/mcp`) and ticks that line on Mora's sign-in page, keeping every line already ticked, then selects **Allow**; if the app opens Mora's sign-in by itself, they tick it there. Then retry once. Only a workspace owner or an Admin can propose; for anyone else, the owner or an Admin connects their own Claude or reviews the campaign in Mora.
+- If an answer looks wrong and the person wants it reported, `send_mora_feedback` sends a note to Mora's team. It removes emails and phone numbers and changes nothing. It needs the **Report answers that look wrong** line; without it, a 403 asks for it the same way. A new approval replaces the old one, so on any repeat sign-in the person keeps **Also read ad reporting** ticked and re-ticks **Propose stopping campaigns and switching off ads** and **Report answers that look wrong** if they still want them.
 - **Removing access:** remove the connector in Claude. For a full reset, email support@mora-marketer.com.
 
 ## Answer shape

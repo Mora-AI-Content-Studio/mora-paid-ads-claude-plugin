@@ -9,7 +9,7 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugi
 ## Documentation changes
 
 1. Check the published server card and OAuth metadata.
-2. Name only the 15 tools that `https://app.mora-marketer.com/api/mcp?profile=paid` lists. A tool that profile does
+2. Name only the 17 tools that `https://app.mora-marketer.com/api/mcp?profile=paid` lists. A tool that profile does
    not list cannot be called through it, so a skill or agent that names one breaks. Mora maintainers run a check
    from Mora's product repository that fails when a file here names any other Mora tool.
 3. Keep the scope boundary explicit: the sign-in asks for `mora.read`, and ad reporting (`mora.read.ads`) is a separate line, ticked by default, that every tool needs except `list_workspaces`, `check_site_tracking` and `get_revenue_attribution`. `send_mora_feedback` needs `mora.write.feedback`. Do not describe any other write.

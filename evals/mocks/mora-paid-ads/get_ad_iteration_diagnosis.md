@@ -1,0 +1,1 @@
+{{file:fixtures/diagnosis-{input.command_id}.json}}

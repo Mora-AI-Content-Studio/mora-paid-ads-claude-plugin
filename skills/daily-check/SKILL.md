@@ -27,9 +27,21 @@ This runs without asking questions, so it works as a scheduled task. If several 
 
 If the person is not running this on a schedule yet, offer once: Claude can run this skill every weekday morning as a scheduled task, and it asks nothing mid-run.
 
+## Proposing a change
+
+When the next step is to stop a campaign or switch off one of its ads, and the campaign is one Mora made:
+
+1. Read `get_campaign_review` first. Its `created_by_mora` says whether Mora made the campaign. Quote its figures.
+2. Offer once, in plain words: Claude can propose it, the workspace owner or an Admin approves it in Mora, and nothing changes in the ad account before that. A request to do it ("yes", "stop it", "switch it off") is the yes. Do not ask again.
+3. Call `propose_campaign_change` with one decision that cites the review's figures by path. Only a stop or a switch-off of one ad is offered; never a rewrite of an ad's words, and never turning anything on.
+4. Tell the person what Mora answered. If it was proposed, say it waits for approval in Mora and give the campaign link from the result; say the ad account is unchanged. If it was not proposed, give Mora's reasons in plain words and say the campaign is unchanged. A 403 for the proposal permission is not a failure: follow the mora-paid-setup skill (the person ticks **Propose stopping campaigns and switching off ads**), then try once more.
+
+In a scheduled run nobody is there to say yes: only offer the proposal in the answer and never call the proposal tool. For a budget, a bid, turning anything on, or a campaign Mora did not make, nothing can be changed from here. Name where the person makes it (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+
 ## What this cannot do
 
-- Pause or change anything. Name where the person makes each change.
+- Change a budget or a bid, turn anything on, or change a campaign Mora did not make. Name where the person makes each change (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+- Change a campaign Mora made without approval; see Proposing a change.
 - Read today: the current day is incomplete, so the latest day read is yesterday.
 
 ## Rules

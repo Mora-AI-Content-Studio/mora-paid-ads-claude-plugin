@@ -25,14 +25,28 @@ description: "This skill should be used when the user asks to audit a Meta, Goog
 ## One campaign
 
 1. Find it with `get_paid_campaign_performance` (`days` 30, or `since`/`until` for an exact period). Note its `campaign_id` and `provider`.
-2. `get_campaign_review` with `provider`, `campaign_id` and `workspace_id` (all three required; the workspace from `list_workspaces`). It carries 30 days of daily readouts, its ads, target and past changes, `created_by_mora`, and on Meta the bid event and spend by age and placement (`delivery_signals`). Nothing can be proposed or changed on this connection. It is built when asked, from the campaign's stored figures, so it does not wait for the daily review. If it answers that Mora has no review for this campaign, the campaign is not on an ad account selected for this workspace, is not stored in Mora, or belongs to another workspace. That is not a sign the campaign is healthy: say Mora holds no review of it in this workspace, check the workspace and campaign, and go on to steps 4 and 5.
+2. `get_campaign_review` with `provider`, `campaign_id` and `workspace_id` (all three required; the workspace from `list_workspaces`). It carries 30 days of daily readouts, its ads, target and past changes, `created_by_mora`, and on Meta the bid event and spend by age and placement (`delivery_signals`). It is built when asked, from the campaign's stored figures, so it does not wait for the daily review. If it answers that Mora has no review for this campaign, the campaign is not on an ad account selected for this workspace, is not stored in Mora, or belongs to another workspace. That is not a sign the campaign is healthy: say Mora holds no review of it in this workspace, check the workspace and campaign, and go on to steps 4 and 5.
 3. **Tired ads:** `get_ad_fatigue` with the same `provider` and `campaign_id`. Read `status` first: `not_reviewed` (no stored review) and `no_bands` (reviewed, but no band kept) both mean "no fatigue read", never healthy. In a `reviewed` answer, `too_early` is not a band. A band is a reason to look, never a verdict: `thresholds_validated` is false, so say the thresholds are not yet checked on Mora's own data, and quote the frequency and the review's sentence behind each band.
 4. **Which ads carry it:** `get_creative_performance` with `provider` and the campaign.
 5. **Whether ads that state an offer do better (Meta):** `get_ad_breakdown_results` (`days` 1 to 90) sets each Meta ad's opening line and whether it states an offer beside its results. It compares one thing, whether an ad states an offer, inside one ad set; opening lines are quoted, not compared. Quote its sentences and figures, and rank no further than its `state` does; the answer is often "too early". It describes what happened, not why: never offer a reason one ad did better, not even one labelled as a guess. Google and LinkedIn wording is not read.
 6. **How cost moved:** `get_paid_trend` for that provider (`days` 7, 30, 90, 180 or 365). Describe only the change the series shows.
-7. **Budget or on/off changes:** `get_paid_change_log` (`days` 1 to 90). Meta and Google only; Mora does not watch LinkedIn for changes.
+7. **Why an ad Mora made is not working:** `get_ad_iteration_diagnosis` with that ad's `createdBy.commandId` from the review's ads (only an ad Mora made has one; for any other ad it says so, and the figures come from `get_creative_performance` and `get_ad_fatigue`). It says whether the likely problem is the hook or offer (try a new concept), the landing page after the click (new copy would not help), or nothing (the ad is converting, leave it alone), or that it is too early. Quote its reason and figures, and say it is a starting point, not a guarantee.
+8. **Budget or on/off changes:** `get_paid_change_log` (`days` 1 to 90). Meta and Google only; Mora does not watch LinkedIn for changes.
 
 When the next step is a fresh ad (an ad in a fatigue band, a stopped campaign), name the ad by its name (quote its opening line only if `get_ad_breakdown_results` returned it) and say the new version is made in Mora (app.mora-marketer.com) or with the `mora` plugin.
+
+## Proposing a change
+
+When the next step is to stop a campaign or switch off one of its ads, and the campaign is one Mora made:
+
+1. Read `get_campaign_review` first. Its `created_by_mora` says whether Mora made the campaign. Quote its figures.
+2. Offer once, in plain words: Claude can propose it, the workspace owner or an Admin approves it in Mora, and nothing changes in the ad account before that. A request to do it ("yes", "stop it", "switch it off") is the yes. Do not ask again.
+3. Call `propose_campaign_change` with one decision that cites the review's figures by path. Only a stop or a switch-off of one ad is offered; never a rewrite of an ad's words, and never turning anything on.
+4. Tell the person what Mora answered. If it was proposed, say it waits for approval in Mora and give the campaign link from the result; say the ad account is unchanged. If it was not proposed, give Mora's reasons in plain words and say the campaign is unchanged. A 403 for the proposal permission is not a failure: follow the mora-paid-setup skill (the person ticks **Propose stopping campaigns and switching off ads**), then try once more.
+
+An ad with no results is first a question for `get_ad_iteration_diagnosis` (read it before proposing to switch the ad off), and a campaign with no working conversion is a tracking gap: record that tracking comes first rather than proposing a stop.
+
+For a budget, a bid, turning anything on, or a campaign Mora did not make, nothing can be changed from here. Name where the person makes it (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
 
 ## Tracking before verdicts
 
@@ -40,7 +54,8 @@ Before calling a campaign weak on conversions, call `get_conversion_setup`. No w
 
 ## What this cannot do
 
-- Change anything. Name where the person makes each change (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+- Change a budget, a bid or a keyword, turn anything on, or change a campaign Mora did not make. Name where the person makes each change (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+- Change a campaign Mora made without approval: a proposal to stop it or switch off an ad waits for the owner or an Admin in Mora (see Proposing a change).
 - Say who a campaign reached by job title, seniority or company size, or read a LinkedIn campaign's targeting setup.
 - Judge how an ad looks.
 
@@ -54,6 +69,6 @@ Before calling a campaign weak on conversions, call `get_conversion_setup`. No w
 ## Answer shape
 
 1. **The verdict** in one or two sentences, with the channels read.
-2. **What to fix first**, at most three items. Each: channel, the check or campaign, the figure behind it (spend in its own currency, cost per result, conversions, impression share lost, frequency or fatigue band), and where the person makes the change.
+2. **What to fix first**, at most three items. Each: channel, the check or campaign, the figure behind it (spend in its own currency, cost per result, conversions, impression share lost, frequency or fatigue band), and where the person makes the change; for a campaign Mora made that needs stopping, say Claude can propose it.
 3. **Not measured or not reported**, one line per gap, including any data check.
 4. **Source:** one plain line: Mora's read of the connected ad accounts, the window's dates (and the comparison window's dates when one was read), and the date read.

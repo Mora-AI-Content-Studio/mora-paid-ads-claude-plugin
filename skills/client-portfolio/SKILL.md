@@ -25,7 +25,7 @@ In Cowork and Claude Code, hand this to the portfolio-analyst agent in the foreg
 
 ## What this cannot do
 
-- Change anything in any client's account.
+- Change anything in a client's account. For one client's campaign that Mora made, a stop or a switch-off of an ad can be proposed in a single-workspace conversation (see ad-account-check); the owner or an Admin approves it in Mora. Never send proposals for a whole portfolio at once.
 - Compare clients in one currency. Each row keeps its own currency.
 - Read changes on LinkedIn; a LinkedIn flag is explained from the trend alone.
 

@@ -1,6 +1,6 @@
 {
   "name": "mora-paid-ads",
-  "description": "Ask how your Meta, Google and LinkedIn ads did against the period before, per channel and per currency. Read-only: nothing in your ad account is changed from Claude.",
+  "description": "Ask how your Meta, Google and LinkedIn ads did against the period before, per channel and per currency. Claude can also propose stopping a campaign Mora made or switching off one of its ads; a person approves it in Mora before anything changes in your ad account.",
   "owner": {
     "name": "Mora AI",
     "url": "https://www.mora-marketer.com"
@@ -9,7 +9,7 @@
     {
       "name": "mora-paid-ads",
       "source": "./",
-      "description": "Ask how your Meta, Google and LinkedIn ads did against the period before, per channel and per currency. Read-only: nothing in your ad account is changed from Claude."
+      "description": "Ask how your Meta, Google and LinkedIn ads did against the period before, per channel and per currency. Claude can also propose stopping a campaign Mora made or switching off one of its ads; a person approves it in Mora before anything changes in your ad account."
     }
   ]
 }

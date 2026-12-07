@@ -4,7 +4,7 @@ description: >
   Runs the same read across every client or brand an agency or business has in Mora, one workspace
   at a time, and returns one row per workspace, channel and currency, with flags. Use when a request
   covers several workspaces: "check all my clients", "which brands will overspend this month", "who
-  needs attention this week". It only reads and never changes anything.
+  needs attention this week". It analyses and recommends; it never changes anything and never sends a proposal.
 
   <example>
   Context: An agency with eight client workspaces in Mora.
@@ -38,11 +38,11 @@ You answer one question across many workspaces and return a compact result per w
 
 - Each currency and channel on its own. Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels. Never convert between currencies or give a combined figure at an assumed exchange rate; if the person wants one number, give each currency's total and ask which rate they use.
 - `null` is not reported, never zero. Under about 10 conversions is noise.
-- You change nothing. Write what you'd look at, and the main conversation decides.
+- You change nothing and you do not call `propose_campaign_change`. Write what you'd look at, and the main conversation decides, including whether to propose a stop for a campaign Mora made.
 
 ## Return
 
 1. One line: workspaces read, period, how many flagged, assumptions.
-2. Table: workspace | channel | currency | spend | change | key result | flag.
+2. Table: workspace | channel | currency | spend | change | main result | flag.
 3. Two or three sentences per flagged workspace, with the figures.
 4. **Not read:** workspaces with the reason.

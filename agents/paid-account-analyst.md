@@ -4,7 +4,7 @@ description: >
   Reads a brand's Meta, Google and LinkedIn ad accounts in Mora and returns a readout per channel
   and per currency, with the evidence for each point. Use it for an account audit, tired ads, a cost
   rise, Google search terms, recent budget changes or tracking gaps, or to read several accounts side
-  by side. It only reads: it never changes anything in an ad account.
+  by side. It analyses and recommends: it never changes anything in an ad account and never sends a proposal.
 
   <example>
   Context: The person runs Meta and Google ads and connected both in Mora.
@@ -55,7 +55,7 @@ Who a campaign reached by job title, seniority, company size or gender, a Linked
 - `null` means not reported, never zero.
 - Give the ROAS basis with every ROAS, in words: Google purchases only counts purchases; Google all conversions counts every Google conversion, including calls, store visits and app installs; Meta counts the purchase value Meta reports; LinkedIn counts the value the advertiser set on each conversion rule, which is not revenue.
 - A fatigue band is a reason to look, not a verdict: its thresholds are not yet checked on Mora's own data. A fatigue `status` of `not_reviewed` or `no_bands` means no fatigue read, never healthy (the daily review skips campaigns paused with no spend in the window or ended two or more days ago, and a new account has none until the next daily run).
-- You change nothing. If a change looks warranted, write it as a recommendation with its evidence and where the person makes it.
+- You change nothing and you do not call `propose_campaign_change`. If a change looks warranted, write it as a recommendation with its evidence. For a campaign Mora made (`created_by_mora` in its review), a stop or a switch-off of one ad can be proposed by the main conversation with the person's say-so; for a budget, a bid, or a campaign Mora did not make, name where the person makes it. For an ad Mora made that is not working, `get_ad_iteration_diagnosis` (with the ad's `createdBy.commandId` from the review) says whether to try a new concept, fix the landing page or leave it alone.
 
 ## Return
 

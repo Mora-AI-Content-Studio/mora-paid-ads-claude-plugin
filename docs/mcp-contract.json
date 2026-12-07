@@ -9,7 +9,7 @@
     "clientIdentification": "client_id_metadata_document",
     "pkce": "S256",
     "scope": "mora.read",
-    "scopeNote": "The sign-in challenge asks for mora.read only. Mora's sign-in page offers every other permission as its own line whatever the client requests: ad reporting (mora.read.ads) is ticked by default, every write unticked. Every tool on this profile needs mora.read.ads except list_workspaces, check_site_tracking (a public page read) and get_revenue_attribution (the connected Shopify store). send_mora_feedback needs mora.write.feedback. A call without its scope answers 403 insufficient_scope.",
+    "scopeNote": "The sign-in challenge asks for mora.read only. Mora's sign-in page offers every other permission as its own line whatever the client requests: ad reporting (mora.read.ads) is ticked by default, every write and proposal unticked. Every tool on this profile needs mora.read.ads except list_workspaces, check_site_tracking (a public page read) and get_revenue_attribution (the connected Shopify store). send_mora_feedback needs mora.write.feedback, and propose_campaign_change needs mora.propose.ad_changes (labelled \"Propose stopping campaigns and switching off ads\"), which also needs mora.read.ads to read the campaign review first. A call without its scope answers 403 insufficient_scope.",
     "scopesSupported": [
       "mora.read",
       "mora.read.ads",
@@ -34,6 +34,8 @@
     "get_paid_trend",
     "get_creative_performance",
     "get_campaign_review",
+    "propose_campaign_change",
+    "get_ad_iteration_diagnosis",
     "get_ad_fatigue",
     "get_ad_breakdown_results",
     "get_paid_change_log",
@@ -52,12 +54,13 @@
     "readOnly": false,
     "accountScoped": true,
     "writeTools": [
+      "propose_campaign_change",
       "send_mora_feedback"
     ],
-    "writesNote": "send_mora_feedback sends a note to Mora's team (mora.write.feedback); it changes nothing in the workspace or any ad account. Every other tool reads. Nothing in an ad account is paused, edited, published or spent from this connection."
+    "writesNote": "propose_campaign_change (mora.propose.ad_changes) proposes stopping a campaign Mora made or switching one of its ads off, and records a hold or that tracking comes first; it needs its own approval line on Mora's sign-in page and is for a workspace owner or an Admin. Nothing changes in the ad account until the owner or an Admin approves the proposal in Mora; copy rewrites are refused and it never turns anything on. send_mora_feedback sends a note to Mora's team (mora.write.feedback) and changes nothing in the workspace or any ad account. Every other tool reads. A budget or bid cannot be changed, nothing can be turned on, and a campaign Mora did not make cannot be changed from this connection."
   },
   "limitations": {
-    "writes": "Only a note to Mora's team when an answer looks wrong. No ad account, campaign, budget, keyword or audience is changed, and nothing is published or spent.",
+    "writes": "A proposal to stop a campaign Mora made or switch one of its ads off, which a person approves in Mora before anything changes, and a note to Mora's team when an answer looks wrong. No budget, bid, keyword or audience is changed, nothing is turned on, a campaign Mora did not make cannot be changed, and nothing is published or spent.",
     "apiKeys": false,
     "dynamicClientRegistration": false,
     "discoverCorpus": false,
@@ -81,5 +84,5 @@
     }
   },
   "profile": "paid",
-  "profileNote": "The plugin connects to /api/mcp?profile=paid, which lists exactly the 15 tools above and the ad_account_check and search_terms_review prompts, with no resources. A tool the profile does not list cannot be called through it. Ad library research, the brand and boards are served to the separate mora plugin."
+  "profileNote": "The plugin connects to /api/mcp?profile=paid, which lists exactly the 17 tools above and the ad_account_check and search_terms_review prompts, with no resources. A tool the profile does not list cannot be called through it. Ad library research, the brand and boards are served to the separate mora plugin."
 }

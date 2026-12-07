@@ -1,8 +1,8 @@
 {
   "name": "mora-paid-ads",
   "displayName": "Mora AI - Paid Ads",
-  "version": "0.1.0",
-  "description": "Ask how your Meta, Google and LinkedIn ads did this week or this month and get each channel's spend, results, cost per result and ROAS against the period before, in its own currency. It finds Google search terms that spent without a conversion, Google campaigns held back by budget, and budget or on/off changes on Meta and Google, and sets each Meta ad's opening line and offer beside its results. Read-only: nothing in your ad account is changed from Claude.",
+  "version": "0.2.0",
+  "description": "Ask how your Meta, Google and LinkedIn ads did this week or this month and get each channel's spend, results, cost per result and ROAS against the period before, in its own currency. It finds Google search terms that spent without a conversion, Google campaigns held back by budget, and budget or on/off changes on Meta and Google, and sets each Meta ad's opening line and offer beside its results. Claude can also propose stopping a campaign Mora made or switching off one of its ads; a person approves it in Mora before anything changes in your ad account.",
   "author": {
     "name": "Mora AI - Paid Ads",
     "url": "https://www.mora-marketer.com",
@@ -40,6 +40,6 @@
     "agency",
     "client-reporting",
     "weekly-report",
-    "read-only"
+    "campaign-changes"
   ]
 }

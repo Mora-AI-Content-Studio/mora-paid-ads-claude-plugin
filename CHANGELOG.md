@@ -2,6 +2,12 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugin
 
+## 0.2.0 (2026-12-07)
+
+- Claude can now propose stopping a campaign Mora made, or switching off one of its ads, and can record a hold or that fixing tracking comes first. The proposal waits in Mora until the workspace owner or an Admin approves it, and nothing in the ad account changes before then. It needs its own line on Mora's sign-in page, **Propose stopping campaigns and switching off ads**, which is unticked by default. A budget or a bid cannot be changed, nothing is turned on, ad copy is not rewritten and a campaign Mora did not make cannot be changed from Claude.
+- A new read for ads Mora made: why an ad is not working (a weak hook or offer, a landing page problem, an ad to leave alone, or too early to tell). The connector address now lists 17 tools.
+- The plugin no longer calls itself read-only. The README, the manifest and the skills say what can be proposed and what cannot. ad-account-check, paid-performance-overview, what-changed, daily-check and budget-pacing offer a proposal once, with the campaign review's figures, when the next step is to stop a campaign Mora made. mora-paid-setup explains the new sign-in line and what to do when it is missing. The two agents recommend a proposal but never send one.
+
 ## 0.1.0 (2026-12-06)
 
 - First release. Mora AI - Paid Ads connects to `https://app.mora-marketer.com/api/mcp?profile=paid`, which lists 15 tools: reads of the Meta, Google and LinkedIn ad accounts connected in Mora, a public page's ad tags, Shopify revenue by channel, and a note to Mora's team when an answer looks wrong. Ad reporting is ticked by default on Mora's sign-in page; the setup skill is named mora-paid-setup so it is not confused with the Mora AI plugin's mora-setup.
