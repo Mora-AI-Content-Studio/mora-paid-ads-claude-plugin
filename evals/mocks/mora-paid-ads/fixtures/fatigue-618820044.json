@@ -1,0 +1,34 @@
+{
+ "workspace": {
+  "id": "7c1e4a52-3b9d-4f0e-9a61-2d8f5b7c9e10",
+  "name": "Fernhill Coffee",
+  "isActive": true,
+  "isDefault": true
+ },
+ "provider": "linkedin-ads",
+ "campaign_id": "618820044",
+ "campaign_name": null,
+ "status": "not_reviewed",
+ "readout_date": null,
+ "thresholds_validated": false,
+ "thresholds": {
+  "frequency_7d": {
+   "prospecting": {
+    "warning": 3.0,
+    "urgent": 4.0
+   },
+   "retargeting": {
+    "warning": 4.5,
+    "urgent": 6.0
+   }
+  },
+  "click_rate_drop_vs_prior_7d_warning": 0.2,
+  "click_rate_drop_from_peak_urgent": 0.3,
+  "cost_per_thousand_rise_14d_warning": 0.3,
+  "depleted_after_urgent_days": 7,
+  "min_impressions_per_window": 500,
+  "source": "Borrowed from the ads-skills creative-fatigue-detection skill; not validated on Mora data."
+ },
+ "ads": [],
+ "note": "Mora has no daily review stored for this campaign in the \"Fernhill Coffee\" workspace, so it has no fatigue read. That is not the same as healthy: the campaign may be new, not reviewed yet, or in another workspace. Use get_creative_performance for its per-ad figures. These bands use thresholds borrowed from an outside ads skill that Mora has not yet checked against its own data. Treat a band as a reason to look at the ad, not as a verdict that it is worn out; quote the figures behind it, and say the thresholds are unvalidated if you pass a band on."
+}

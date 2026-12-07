@@ -1,0 +1,203 @@
+{
+ "workspace": {
+  "id": "9d2b7e83-1f6a-4c58-a0e9-4b3c2d1e7f56",
+  "name": "Brightwell Pet Supply",
+  "isActive": false,
+  "isDefault": false
+ },
+ "window": {
+  "since": "2026-11-30",
+  "until": "2026-12-06",
+  "days": 7,
+  "requested_days": 7,
+  "snapped": false,
+  "window_note": null,
+  "custom": false
+ },
+ "evidence_class": "provider_reported",
+ "withheld_count": 0,
+ "coverage": {
+  "includes": "Provider-reported spend, impressions, clicks, landing page clicks, CTR/CPC/CPM, conversions, conversion value, leads and the objective's own result for this workspace's Google Ads, Meta Ads and LinkedIn Ads campaigns, in each provider's own reported currency, for a trailing window or an explicit since/until, optionally compared with the equal-length window before it. Google rows add purchase-only conversions and value beside the blended figures, search impression share and the bidding strategy type; Meta rows add link clicks. Conversion value is the value set on a provider's conversion rule, not revenue.",
+  "excludes": [
+   "ROAS is the provider's conversion value divided by spend, with the basis named in each row's `roas_basis` (Google: purchase_only when every stored day carries the purchase split, otherwise all_conversions, which counts store visits, calls and installs and reads higher). It is not an attribution-verified return, and CPA is cost per reported result only for Conversions, Leads and Purchases results.",
+   "Per-conversion-action detail, Google store-visit/call/install itemisation, and bidding targets: only the bidding strategy TYPE is returned. Search terms are a separate tool, get_google_search_terms.",
+   "Per-campaign audience/targeting DELIVERY breakdowns (seniority, industry, job function, company size, age, gender) for Google Ads and Meta Ads; this connection does not read those. LinkedIn Ads also carries a lighter-weight version inline: each LinkedIn campaign row here has its own `audience` array (top segments by impressions) — see that field. A LinkedIn campaign's stored targeting setup is not read on this connection.",
+   "Organic engagement — this tool is paid-only. Organic posts are not read on this connection; never sum or blend a provider-reported paid number with an organic engagement count into one 'performance' figure.",
+   "Whether a quiet window means the account is dead vs. simply never synced — each campaign's own `delivery` field states the last real delivery day, and each provider summary's `delivery_status` states the account's stored calendar range; call get_paid_delivery_status directly for a dedicated read of that question."
+  ]
+ },
+ "providers": [
+  {
+   "provider": "google-ads",
+   "connected": true,
+   "campaigns_synced": 2,
+   "campaigns_with_delivery": 2,
+   "connection_health": {
+    "is_healthy": true,
+    "auth_failure_count": 0,
+    "last_error": null,
+    "last_synced_at": "2026-12-07T04:00:00.000Z",
+    "reconnect_url": null
+   },
+   "delivery_status": [
+    {
+     "account_id": "7711002233",
+     "account_name": "Brightwell Pet Supply",
+     "currency": "USD",
+     "first_stored_day": "2026-04-01",
+     "last_delivery_day": "2026-12-06",
+     "last_synced_at": "2026-12-07T04:00:00.000Z",
+     "window_coverage": "measured"
+    }
+   ]
+  }
+ ],
+ "campaigns": [
+  {
+   "provider": "google-ads",
+   "campaign_id": "3011220001",
+   "ad_account_id": "7711002233",
+   "name": "Search - Dog Food Delivery",
+   "status": "ENABLED",
+   "currency": "USD",
+   "spend": 1240.0,
+   "impressions": 49600,
+   "clicks": 1116,
+   "landing_page_clicks": null,
+   "ctr": 2.25,
+   "cpc": 1.11,
+   "cpm": 25.0,
+   "roas": 0.0,
+   "conversions": 0,
+   "conversion_value": 0.0,
+   "cpa": null,
+   "roas_basis": "all_conversions",
+   "roas_note": null,
+   "objective": "SEARCH",
+   "leads": null,
+   "results": {
+    "label": "Conversions",
+    "value": 0
+   },
+   "delivery": {
+    "delivery_rows_in_window": 7,
+    "last_delivery_date": "2026-12-06",
+    "last_synced_at": "2026-12-07T04:00:00.000Z"
+   }
+  },
+  {
+   "provider": "google-ads",
+   "campaign_id": "3011220002",
+   "ad_account_id": "7711002233",
+   "name": "Shopping - All Products",
+   "status": "ENABLED",
+   "currency": "USD",
+   "spend": 600.0,
+   "impressions": 24000,
+   "clicks": 540,
+   "landing_page_clicks": null,
+   "ctr": 2.25,
+   "cpc": 1.11,
+   "cpm": 25.0,
+   "roas": 0.0,
+   "conversions": 0,
+   "conversion_value": 0.0,
+   "cpa": null,
+   "roas_basis": "all_conversions",
+   "roas_note": null,
+   "objective": "SEARCH",
+   "leads": null,
+   "results": {
+    "label": "Conversions",
+    "value": 0
+   },
+   "delivery": {
+    "delivery_rows_in_window": 7,
+    "last_delivery_date": "2026-12-06",
+    "last_synced_at": "2026-12-07T04:00:00.000Z"
+   }
+  }
+ ],
+ "provider_totals": [
+  {
+   "provider": "google-ads",
+   "currency": "USD",
+   "campaign_count": 2,
+   "delivered_campaign_count": 2,
+   "spend": 1840.0,
+   "impressions": 73600,
+   "clicks": 1656,
+   "conversions": 0,
+   "conversion_value": 0.0,
+   "purchase_conversions": null,
+   "purchase_conversion_value": null,
+   "roas": 0.0,
+   "roas_basis": "all_conversions",
+   "note": null
+  }
+ ],
+ "comparison": {
+  "window": {
+   "since": "2026-11-23",
+   "until": "2026-11-29"
+  },
+  "days": 7,
+  "note": "Each change is current minus previous in the metric's own unit; change_pct is relative to the previous value and null when that is zero or missing.",
+  "totals": [
+   {
+    "provider": "google-ads",
+    "currency": "USD",
+    "spend": {
+     "current": 1840.0,
+     "previous": 1902.5,
+     "change": -62.5,
+     "change_pct": -3.3
+    },
+    "impressions": {
+     "current": 73600,
+     "previous": 78001,
+     "change": -4401,
+     "change_pct": -5.6
+    },
+    "clicks": {
+     "current": 1656,
+     "previous": 1750,
+     "change": -94,
+     "change_pct": -5.4
+    },
+    "conversions": {
+     "current": 0,
+     "previous": 38,
+     "change": -38,
+     "change_pct": -100.0
+    },
+    "conversion_value": {
+     "current": 0.0,
+     "previous": 2990.0,
+     "change": -2990.0,
+     "change_pct": -100.0
+    },
+    "roas": {
+     "current": 0.0,
+     "previous": 1.57,
+     "change": -1.57,
+     "change_pct": -100.0
+    },
+    "note": null
+   }
+  ],
+  "campaigns": [],
+  "dropped_campaigns": [],
+  "dropped_campaigns_withheld_count": 0
+ },
+ "totals_by_currency": [
+  {
+   "currency": "USD",
+   "spend": 1840.0,
+   "conversion_value": 0.0,
+   "leads": null
+  }
+ ],
+ "leads_total": null,
+ "note": "Both campaigns spent every day of the window and reported 0 conversions; the week before they reported 38."
+}

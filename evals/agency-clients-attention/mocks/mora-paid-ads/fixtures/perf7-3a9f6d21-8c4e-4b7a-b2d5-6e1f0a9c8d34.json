@@ -1,0 +1,202 @@
+{
+ "workspace": {
+  "id": "3a9f6d21-8c4e-4b7a-b2d5-6e1f0a9c8d34",
+  "name": "Saltmarsh Skincare",
+  "isActive": false,
+  "isDefault": false
+ },
+ "window": {
+  "since": "2026-11-30",
+  "until": "2026-12-06",
+  "days": 7,
+  "requested_days": 7,
+  "snapped": false,
+  "window_note": null,
+  "custom": false
+ },
+ "evidence_class": "provider_reported",
+ "withheld_count": 0,
+ "coverage": {
+  "includes": "Provider-reported spend, impressions, clicks, landing page clicks, CTR/CPC/CPM, conversions, conversion value, leads and the objective's own result for this workspace's Google Ads, Meta Ads and LinkedIn Ads campaigns, in each provider's own reported currency, for a trailing window or an explicit since/until, optionally compared with the equal-length window before it. Google rows add purchase-only conversions and value beside the blended figures, search impression share and the bidding strategy type; Meta rows add link clicks. Conversion value is the value set on a provider's conversion rule, not revenue.",
+  "excludes": [
+   "ROAS is the provider's conversion value divided by spend, with the basis named in each row's `roas_basis` (Google: purchase_only when every stored day carries the purchase split, otherwise all_conversions, which counts store visits, calls and installs and reads higher). It is not an attribution-verified return, and CPA is cost per reported result only for Conversions, Leads and Purchases results.",
+   "Per-conversion-action detail, Google store-visit/call/install itemisation, and bidding targets: only the bidding strategy TYPE is returned. Search terms are a separate tool, get_google_search_terms.",
+   "Per-campaign audience/targeting DELIVERY breakdowns (seniority, industry, job function, company size, age, gender) for Google Ads and Meta Ads; this connection does not read those. LinkedIn Ads also carries a lighter-weight version inline: each LinkedIn campaign row here has its own `audience` array (top segments by impressions) — see that field. A LinkedIn campaign's stored targeting setup is not read on this connection.",
+   "Organic engagement — this tool is paid-only. Organic posts are not read on this connection; never sum or blend a provider-reported paid number with an organic engagement count into one 'performance' figure.",
+   "Whether a quiet window means the account is dead vs. simply never synced — each campaign's own `delivery` field states the last real delivery day, and each provider summary's `delivery_status` states the account's stored calendar range; call get_paid_delivery_status directly for a dedicated read of that question."
+  ]
+ },
+ "providers": [
+  {
+   "provider": "meta-ads",
+   "connected": true,
+   "campaigns_synced": 2,
+   "campaigns_with_delivery": 2,
+   "connection_health": {
+    "is_healthy": true,
+    "auth_failure_count": 0,
+    "last_error": null,
+    "last_synced_at": "2026-12-07T04:00:00.000Z",
+    "reconnect_url": null
+   },
+   "delivery_status": [
+    {
+     "account_id": "2203948811",
+     "account_name": "Saltmarsh Skincare UK",
+     "currency": "GBP",
+     "first_stored_day": "2026-04-01",
+     "last_delivery_day": "2026-12-06",
+     "last_synced_at": "2026-12-07T04:00:00.000Z",
+     "window_coverage": "measured"
+    }
+   ]
+  }
+ ],
+ "campaigns": [
+  {
+   "provider": "meta-ads",
+   "campaign_id": "120219900110001",
+   "ad_account_id": "2203948811",
+   "name": "Night Serum - Prospecting",
+   "status": "ACTIVE",
+   "currency": "GBP",
+   "spend": 2410.2,
+   "impressions": 96408,
+   "clicks": 2169,
+   "landing_page_clicks": null,
+   "ctr": 2.25,
+   "cpc": 1.11,
+   "cpm": 25.0,
+   "roas": 1.61,
+   "conversions": 41,
+   "conversion_value": 3890.0,
+   "cpa": 58.79,
+   "roas_basis": "purchase_value",
+   "roas_note": null,
+   "objective": "OUTCOME_SALES",
+   "leads": null,
+   "results": {
+    "label": "Purchases",
+    "value": 41
+   },
+   "delivery": {
+    "delivery_rows_in_window": 7,
+    "last_delivery_date": "2026-12-06",
+    "last_synced_at": "2026-12-07T04:00:00.000Z"
+   }
+  },
+  {
+   "provider": "meta-ads",
+   "campaign_id": "120219900110002",
+   "ad_account_id": "2203948811",
+   "name": "Retargeting - Site Visitors",
+   "status": "ACTIVE",
+   "currency": "GBP",
+   "spend": 710.2,
+   "impressions": 28408,
+   "clicks": 639,
+   "landing_page_clicks": null,
+   "ctr": 2.25,
+   "cpc": 1.11,
+   "cpm": 25.0,
+   "roas": 2.15,
+   "conversions": 23,
+   "conversion_value": 1530.4,
+   "cpa": 30.88,
+   "roas_basis": "purchase_value",
+   "roas_note": null,
+   "objective": "OUTCOME_SALES",
+   "leads": null,
+   "results": {
+    "label": "Purchases",
+    "value": 23
+   },
+   "delivery": {
+    "delivery_rows_in_window": 7,
+    "last_delivery_date": "2026-12-06",
+    "last_synced_at": "2026-12-07T04:00:00.000Z"
+   }
+  }
+ ],
+ "provider_totals": [
+  {
+   "provider": "meta-ads",
+   "currency": "GBP",
+   "campaign_count": 2,
+   "delivered_campaign_count": 2,
+   "spend": 3120.4,
+   "impressions": 124816,
+   "clicks": 2808,
+   "conversions": 64,
+   "conversion_value": 5420.4,
+   "purchase_conversions": 64,
+   "purchase_conversion_value": 5420.4,
+   "roas": 1.74,
+   "roas_basis": "purchase_value",
+   "note": null
+  }
+ ],
+ "comparison": {
+  "window": {
+   "since": "2026-11-23",
+   "until": "2026-11-29"
+  },
+  "days": 7,
+  "note": "Each change is current minus previous in the metric's own unit; change_pct is relative to the previous value and null when that is zero or missing.",
+  "totals": [
+   {
+    "provider": "meta-ads",
+    "currency": "GBP",
+    "spend": {
+     "current": 3120.4,
+     "previous": 2010.15,
+     "change": 1110.25,
+     "change_pct": 55.2
+    },
+    "impressions": {
+     "current": 124816,
+     "previous": 82416,
+     "change": 42400,
+     "change_pct": 51.4
+    },
+    "clicks": {
+     "current": 2808,
+     "previous": 1848,
+     "change": 960,
+     "change_pct": 51.9
+    },
+    "conversions": {
+     "current": 64,
+     "previous": 61,
+     "change": 3,
+     "change_pct": 4.9
+    },
+    "conversion_value": {
+     "current": 5420.4,
+     "previous": 5112.7,
+     "change": 307.7,
+     "change_pct": 6.0
+    },
+    "roas": {
+     "current": 1.74,
+     "previous": 2.54,
+     "change": -0.8,
+     "change_pct": -31.5
+    },
+    "note": null
+   }
+  ],
+  "campaigns": [],
+  "dropped_campaigns": [],
+  "dropped_campaigns_withheld_count": 0
+ },
+ "totals_by_currency": [
+  {
+   "currency": "GBP",
+   "spend": 3120.4,
+   "conversion_value": 5420.4,
+   "leads": null
+  }
+ ],
+ "leads_total": null
+}

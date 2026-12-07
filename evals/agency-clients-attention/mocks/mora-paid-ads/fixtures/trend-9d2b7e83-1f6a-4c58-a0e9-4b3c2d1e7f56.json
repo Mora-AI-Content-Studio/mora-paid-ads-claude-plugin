@@ -1,0 +1,162 @@
+{
+ "workspace": {
+  "id": "9d2b7e83-1f6a-4c58-a0e9-4b3c2d1e7f56",
+  "name": "Brightwell Pet Supply",
+  "isActive": false,
+  "isDefault": false
+ },
+ "window": {
+  "since": "2026-11-30",
+  "until": "2026-12-06",
+  "days": 7,
+  "requested_days": 7,
+  "snapped": false,
+  "granularity": "daily"
+ },
+ "prior_window": {
+  "since": "2026-11-23",
+  "until": "2026-11-29"
+ },
+ "evidence_class": "provider_reported",
+ "coverage": {
+  "zero_fill_rule": "A day is zero-filled only inside each (provider, currency) pair's synced coverage.",
+  "excludes": []
+ },
+ "providers": [
+  {
+   "provider": "google-ads",
+   "connected": true,
+   "connection_health": {
+    "is_healthy": true,
+    "auth_failure_count": 0,
+    "last_error": null,
+    "last_synced_at": "2026-12-07T04:00:00.000Z",
+    "reconnect_url": null
+   },
+   "currencies": [
+    {
+     "currency": "USD",
+     "first_stored_day": "2026-04-01",
+     "last_delivery_day": "2026-12-06",
+     "synced_through_day": "2026-12-06"
+    }
+   ]
+  }
+ ],
+ "series": [
+  {
+   "provider": "google-ads",
+   "currency": "USD",
+   "buckets": [
+    {
+     "spend": 262.0,
+     "impressions": 10480,
+     "clicks": 235,
+     "landing_page_clicks": null,
+     "leads": 0,
+     "purchases": 0,
+     "bucket_start": "2026-11-30",
+     "bucket_end": "2026-11-30"
+    },
+    {
+     "spend": 265.1,
+     "impressions": 10604,
+     "clicks": 238,
+     "landing_page_clicks": null,
+     "leads": 0,
+     "purchases": 0,
+     "bucket_start": "2026-12-01",
+     "bucket_end": "2026-12-01"
+    },
+    {
+     "spend": 259.8,
+     "impressions": 10392,
+     "clicks": 233,
+     "landing_page_clicks": null,
+     "leads": 0,
+     "purchases": 0,
+     "bucket_start": "2026-12-02",
+     "bucket_end": "2026-12-02"
+    },
+    {
+     "spend": 264.4,
+     "impressions": 10576,
+     "clicks": 237,
+     "landing_page_clicks": null,
+     "leads": 0,
+     "purchases": 0,
+     "bucket_start": "2026-12-03",
+     "bucket_end": "2026-12-03"
+    },
+    {
+     "spend": 262.9,
+     "impressions": 10516,
+     "clicks": 236,
+     "landing_page_clicks": null,
+     "leads": 0,
+     "purchases": 0,
+     "bucket_start": "2026-12-04",
+     "bucket_end": "2026-12-04"
+    },
+    {
+     "spend": 263.3,
+     "impressions": 10532,
+     "clicks": 236,
+     "landing_page_clicks": null,
+     "leads": 0,
+     "purchases": 0,
+     "bucket_start": "2026-12-05",
+     "bucket_end": "2026-12-05"
+    },
+    {
+     "spend": 262.5,
+     "impressions": 10500,
+     "clicks": 236,
+     "landing_page_clicks": null,
+     "leads": 0,
+     "purchases": 0,
+     "bucket_start": "2026-12-06",
+     "bucket_end": "2026-12-06"
+    }
+   ]
+  }
+ ],
+ "totals": [
+  {
+   "provider": "google-ads",
+   "currency": "USD",
+   "current": {
+    "spend": 1840.0,
+    "impressions": 73600,
+    "clicks": 1651,
+    "landing_page_clicks": null,
+    "leads": 0,
+    "purchases": 0
+   },
+   "prior": {
+    "spend": 1902.5,
+    "impressions": 78002,
+    "clicks": 1750,
+    "landing_page_clicks": null,
+    "leads": 0,
+    "purchases": 38
+   },
+   "delta": {
+    "spend": -62.5,
+    "impressions": -4402,
+    "clicks": -99,
+    "landing_page_clicks": null,
+    "leads": 0,
+    "purchases": -38
+   },
+   "pct_change": {
+    "spend": -3.3,
+    "impressions": -5.6,
+    "clicks": -5.7,
+    "landing_page_clicks": null,
+    "leads": null,
+    "purchases": -100.0
+   }
+  }
+ ]
+}
