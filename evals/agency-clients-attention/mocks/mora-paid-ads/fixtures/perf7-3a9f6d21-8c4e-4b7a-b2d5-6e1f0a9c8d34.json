@@ -155,15 +155,15 @@
     },
     "impressions": {
      "current": 124816,
-     "previous": 124816,
-     "change": 0,
-     "change_pct": 0.0
+     "previous": 82416,
+     "change": 42400,
+     "change_pct": 51.4
     },
     "clicks": {
      "current": 2808,
-     "previous": 2808,
-     "change": 0,
-     "change_pct": 0.0
+     "previous": 1848,
+     "change": 960,
+     "change_pct": 51.9
     },
     "conversions": {
      "current": 64,
