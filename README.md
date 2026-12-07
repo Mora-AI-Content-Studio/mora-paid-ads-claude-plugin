@@ -2,7 +2,7 @@
 
 Ask Claude how your Meta, Google and LinkedIn ads are doing and get an answer with the figures behind it. Mora for Paid Ads reads the ad accounts you connected in Mora (mora-marketer.com): what an account check finds, which Google search terms spent money, which ads Mora's review flags for fatigue, and which budget and on/off changes on Meta and Google were made in Mora or outside it. Money is reported per channel and per currency, never added across them.
 
-Everything is a read. Nothing in your ad account is changed from Claude.
+Every tool reads, apart from an optional note to Mora's team when an answer looks wrong. Nothing in your ad account is changed from Claude.
 
 ## What you can ask
 
@@ -16,11 +16,13 @@ Claude answers with your own numbers, one channel and one currency at a time, an
 
 - A Mora account. Signing up is free.
 - At least one ad account (Meta Ads, Google Ads or LinkedIn Ads) connected in Mora, under **Settings** > **Connections** in the workspace you want read. Mora syncs it; figures appear after the first sync.
-- Your approval for ad reporting on Mora's sign-in screen. It only reads.
+- **Also read ad reporting** left ticked on Mora's sign-in screen. It is ticked by default and only reads.
+
+Two reads work before any ad account is connected: which ad tags a public page carries (`check_site_tracking`) and, with a Shopify store connected in Mora, store revenue by channel (`get_revenue_attribution`).
 
 ## Install and connect
 
-Install Mora for Paid Ads from Claude's plugin directory. Then open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors**. In Claude Code, run `/mcp` and sign in to the server. Mora's sign-in opens in your browser: tick the workspaces Claude may read and select **Allow**. No API key or token is pasted anywhere.
+Install Mora for Paid Ads from Claude's plugin directory. Then open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors**. In Claude Code, run `/mcp` and sign in to the server. Mora's sign-in opens in your browser. With several workspaces, tick the ones Claude may read and select **Continue**; with one, Mora uses it. On **Review access**, leave **Also read ad reporting** ticked. The other lines start unticked and this plugin needs none of them, except **Report answers that look wrong** if you want Claude to be able to tell Mora's team about a wrong answer. Then select **Allow**. No API key or token is pasted anywhere.
 
 The connector address, for adding it by hand:
 
@@ -32,7 +34,7 @@ https://app.mora-marketer.com/api/mcp?profile=paid
 
 | Skill                     | Run in Claude Code                         | What it does                                                                                                        |
 | ------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Setup                     | `/mora-paid-ads:mora-setup`                | Connecting the plugin and an ad account, and a first read                                                           |
+| Setup                     | `/mora-paid-ads:mora-paid-setup`           | Connecting the plugin and an ad account, and a first read                                                           |
 | Ad account check          | `/mora-paid-ads:ad-account-check`          | Mora's account scorecard, tired ads and what carries a campaign                                                     |
 | Paid performance overview | `/mora-paid-ads:paid-performance-overview` | Spend, results and ROAS per channel and currency, against the period before                                         |
 | Wasted search spend       | `/mora-paid-ads:wasted-search-spend`       | Google search terms that spent without converting, and negatives to review (search terms exist only on Google)      |
@@ -53,7 +55,7 @@ In Cowork and Claude Code the plugin also adds two read-only agents: `paid-accou
 - Add figures across currencies or channels.
 - Say who made a change outside Mora: Mora sees that a budget or status changed, not who changed it. LinkedIn is not watched for changes.
 
-It also does not read organic posts, your brand profile or landing pages, and it does not make ads. For ad research and drafts, use the `mora` plugin (Mora AI).
+It also does not read organic posts or your brand profile, does not check whether a landing page carries an ad's offer, and does not make ads. For ad research and drafts, use the `mora` plugin (Mora AI).
 
 ## What it sends and fetches
 

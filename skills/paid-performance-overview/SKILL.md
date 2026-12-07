@@ -9,10 +9,10 @@ The first question most people ask: how are the ads doing. Answer it with one sh
 
 ## First run
 
-- **No Mora tools in this chat:** the connector is not connected. Say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-setup skill has the full steps. Give no figure until it is connected.
+- **Mora for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure until it is connected.
 - **Several workspaces:** call `list_workspaces` and use the one the person named; ask when unsure.
-- **No ad account connected in Mora:** the tool's note carries a link per channel to connect one in Mora (Settings > Connections, with the right workspace chosen first). Pass the link on and stop.
-- **A request for ad-reporting approval:** Mora needs the person to approve ad reporting, which only reads. Once they approve, retry the same call once.
+- **No ad account connected in Mora:** the tool's note carries a link per channel to connect one in Mora (Settings > Connections, with the right workspace chosen first). Pass the link on. If the person asked what the ads earned and a Shopify store is connected, step 5 still works without an ad account; otherwise stop.
+- **A 403 asking for ad reporting:** not a failure. The connection was approved without **Also read ad reporting**. Mora's sign-in opens again; the person ticks that line (it only reads) and selects **Allow**, then retry the same call once.
 - **Connected, no spend in the window:** read each provider's `delivery_status`. `unknown` or `partial` means Mora has not stored that window: write "not measured", not "no delivery". If it is synced and quiet, say the account delivered nothing in the window and offer `days: 365`.
 - **A channel missing:** report the connected channels and name the missing one once.
 
@@ -25,7 +25,7 @@ The first question most people ask: how are the ads doing. Answer it with one sh
 2. Read `time_zone_notes`: Google and Meta days follow the ad account's time zone, so the last day can be partial.
 3. Read `connection_health` per provider. An unhealthy connection carries a reconnect link; offer it instead of reporting the gap as zero.
 4. For a shape over time, `get_paid_trend` with the same channel and `days` (7, 30, 90, 180 or 365; `granularity` daily, weekly or monthly). Describe only the change the series shows.
-5. If the person asks what the ads earned and a Shopify store is connected, `get_revenue_attribution` with `days` (1 to 365) and `attribution_model` `first_touch` or `last_touch`. Name the model: it is Mora's attribution from Shopify orders, not the ad platforms' own count.
+5. If the person asks what the ads earned and a Shopify store is connected, `get_revenue_attribution` with `days` (1 to 365) and `attribution_model` `first_touch` or `last_touch`. Name the model: it is Mora's attribution from Shopify orders, not the ad platforms' own count. Each channel appears once per currency; never add `revenue_cents` across currencies. With no store in the workspace, its note says so.
 6. If a channel's cost per result jumped, `get_conversion_setup` before calling it weak: no working conversion is a tracking gap.
 
 ## What this cannot do
@@ -36,7 +36,7 @@ The first question most people ask: how are the ads doing. Answer it with one sh
 
 ## Rules
 
-- Report each channel and each currency on its own; read `totals_by_currency`. Never add spend across currencies or channels. Different result labels (Leads, Purchases, Landing page clicks) are different units; `leads_total` is the only cross-channel sum the tool gives.
+- Report each channel and each currency on its own; read `provider_totals` (one row per channel and currency). `totals_by_currency` adds channels together within a currency, so never use it for a per-channel figure. Never add spend across currencies or channels. Different result labels (Leads, Purchases, Landing page clicks) are different units; `leads_total` is the only cross-channel sum the tool gives.
 - A null figure is "not reported", never zero.
 - Quote `roas_basis` with every ROAS. A Google ROAS on `all_conversions` counts store visits, calls and installs, and reads far higher than purchases alone.
 - `cpa` exists only for Conversions, Leads and Purchases results.

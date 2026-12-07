@@ -9,10 +9,10 @@ In Cowork and Claude Code, hand this to the portfolio-analyst agent. In chat, fo
 
 ## First run
 
-- **No Mora tools in this chat:** the connector is not connected. Say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-setup skill has the full steps. Give no figure until it is connected.
+- **Mora for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure until it is connected.
 - **Only one workspace:** say so and run the weekly-briefing skill for it instead.
 - **A workspace with no ad account connected:** put it under **Not read** with the reason, and carry on with the rest. The tool's note carries a connect link; list it beside that workspace.
-- **A request for ad-reporting approval:** Mora needs the person to approve ad reporting, which only reads. Once they approve, retry once. If a workspace the person expected is missing or refused, they may not have approved it for Claude at sign-in; say so.
+- **A 403 asking for ad reporting:** not a failure. The connection was approved without **Also read ad reporting**. Mora's sign-in opens again; the person ticks that line (it only reads) and selects **Allow**, then retry once. If a workspace the person expected is missing or refused, it was not ticked for Claude at sign-in; to add it, the person reconnects Mora and ticks it.
 - **Connected, no spend in the window:** `unknown` or `partial` coverage from `get_paid_delivery_status` means "not measured", not "no spend". Put a synced, quiet account in the table with its zero spend and no flag.
 
 ## Steps

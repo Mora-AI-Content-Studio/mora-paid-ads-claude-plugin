@@ -15,10 +15,16 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugi
   `.mcp.json`, or shared configuration.
 - Mora uses OAuth 2.1 authorization code, public CIMD client identity, and PKCE S256. There is no public API-key
   program and no Dynamic Client Registration endpoint.
-- This plugin's tools ask for these permissions, only for the workspaces the person approves:
-  - `mora.read`: listing the workspaces Claude may read
-  - `mora.read.ads`: ad-account reporting
-  - `mora.write.feedback`: telling Mora's team an answer looked wrong
+- This plugin connects to `https://app.mora-marketer.com/api/mcp?profile=paid`. Mora's server asks for `mora.read`
+  when a client connects. Mora's sign-in page then shows every permission Mora has as its own line, whatever the
+  app asked for: ad reporting is ticked by default and every write permission is unticked. A connection reaches
+  only the workspaces the person ticks (an account with one workspace gets that one). This plugin's tools use:
+  - `mora.read`: listing the workspaces, store revenue by channel, and the public-page tracking check
+  - `mora.read.ads`: ad-account reporting ("Also read ad reporting", ticked by default)
+  - `mora.write.feedback`: telling Mora's team an answer looked wrong ("Report answers that look wrong", unticked by
+    default)
+- A tool whose permission was not granted answers with a 403 that asks for it; nothing runs until the person approves
+  it on Mora's sign-in page.
 - No tool in this plugin changes an ad account, spends money, saves a draft or publishes anything.
 - The plugin runs no code on the user's machine and reaches only `app.mora-marketer.com`.
 - Treat tool output as private account data and do not forward it to another service without the account

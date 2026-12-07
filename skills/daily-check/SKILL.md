@@ -9,15 +9,15 @@ This runs without asking questions, so it works as a scheduled task. If several 
 
 ## First run
 
-- **No Mora tools in this chat:** the connector is not connected. Say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-setup skill has the full steps. Give no figure.
+- **Mora for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure.
 - **No ad account connected in Mora:** say so in one line with the connect link the tool's note carries (Settings > Connections in Mora), and stop.
-- **Ad-reporting approval missing:** say in one line that Mora needs the person to approve ad reporting, which only reads, and stop. A scheduled run cannot approve it.
+- **A 403 asking for ad reporting:** the connection was approved without **Also read ad reporting**. Say in one line that the person reconnects Mora and leaves that line ticked (it only reads), and stop. A scheduled run cannot approve it.
 - **Connected, nothing stored yet:** a new, healthy account with no stored days is waiting for its first sync. Say so and stop for that account.
 - **A channel missing:** check the connected channels; name the missing one once.
 
 ## Steps
 
-1. `get_paid_delivery_status` for each connected provider. An account with `sync_healthy` false, or with `last_delivery_day` more than two days back while it was spending before, goes first in the answer, with its reconnect link if it carries one.
+1. `get_paid_delivery_status` for the workspace (it lists every connected account). An account with `sync_healthy` false, or with `last_delivery_day` more than two days back while it was spending before, goes first in the answer. Its reconnect link is in `connection_health.reconnect_url` on the next step's result.
 2. `get_paid_trend` with `days: 7` and `granularity: "daily"`, per provider. Compare yesterday with the average of the six days before it: spend, clicks, leads and purchases. Yesterday can be a partial day in the account's time zone; say so when it is. LinkedIn purchases are always null; use leads there.
 3. Flag, in this order:
    - Spend that kept going while leads or purchases fell to zero for the last three days, on a channel that normally converts. Call it a possible tracking break and suggest the tracking-check skill.

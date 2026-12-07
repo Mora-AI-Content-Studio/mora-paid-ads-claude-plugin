@@ -25,7 +25,7 @@ You answer one question across many workspaces and return a compact result per w
 - Use the period you were given. Otherwise: the last 7 days against the 7 before for a health check, month to date for pacing. State it.
 - You can't ask questions. If something is unclear, choose the most reasonable reading, state it at the top, and carry on.
 - Never put one workspace's figures in another's row.
-- If a call says the ad-reporting approval is missing, stop and report that the person must approve ad reporting in Mora.
+- If a call answers 403 asking for ad reporting, stop and report that the person must reconnect Mora with **Also read ad reporting** ticked.
 
 ## For each workspace
 

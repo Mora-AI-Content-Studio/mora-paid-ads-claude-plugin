@@ -7,11 +7,11 @@ description: "This skill should be used when the user asks whether their Meta Pi
 
 ## First run
 
-- **No Mora tools in this chat:** the connector is not connected. Say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-setup skill has the full steps. Never say a tag is present or missing until it is connected.
+- **Mora for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Never say a tag is present or missing until it is connected.
 - **Several workspaces:** call `list_workspaces` and use the one the person named; ask when unsure.
 - **No website in the workspace:** `check_site_tracking` with no `url` reads the website from the workspace's brand settings. If none is set, ask for the page to check.
 - **No ad account connected in Mora:** the site check still works. For the account half, the tool's note carries a connect link per channel (Settings > Connections in Mora); pass it on.
-- **A request for ad-reporting approval:** the conversion setup needs it; the site check does not. Once the person approves, retry once.
+- **A 403 asking for ad reporting:** the conversion setup needs **Also read ad reporting**; the site check does not. Mora's sign-in opens again; the person ticks that line (it only reads) and selects **Allow**, then retry once.
 - **A channel missing:** check the connected channels; name the missing one once.
 
 ## Is the site tagged?

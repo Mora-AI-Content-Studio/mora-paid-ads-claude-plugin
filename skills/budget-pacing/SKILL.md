@@ -7,10 +7,10 @@ description: "This skill should be used when the user asks whether their Meta, G
 
 ## First run
 
-- **No Mora tools in this chat:** the connector is not connected. Say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-setup skill has the full steps. Give no figure until it is connected. If the person has a spend export with budgets, offer to work from it, labelled **From what you pasted, not from Mora**.
+- **Mora for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure until it is connected. If the person has a spend export with budgets, offer to work from it, labelled **From what you pasted, not from Mora**.
 - **Several workspaces:** call `list_workspaces` and use the one the person named; ask when unsure. For every client at once, use the client-portfolio skill.
 - **No ad account connected in Mora:** the tool's note carries a link per channel to connect one (Settings > Connections, with the right workspace chosen first). Pass the link on and stop.
-- **A request for ad-reporting approval:** Mora needs the person to approve ad reporting, which only reads. Once they approve, retry the same call once.
+- **A 403 asking for ad reporting:** not a failure. The connection was approved without **Also read ad reporting**. Mora's sign-in opens again; the person ticks that line (it only reads) and selects **Allow**, then retry the same call once.
 - **The first day of the month:** no completed day exists yet (`until` cannot be today). Say so, and offer last month's full pacing instead.
 - **Connected, no spend this month:** call `get_paid_delivery_status` with the same `since` and `until`. `unknown` or `partial` coverage means "not measured", not "no spend".
 - **A channel missing:** pace the connected channels and name the missing one once.
@@ -21,7 +21,7 @@ Use the monthly budgets the person gave, per channel and currency. If they gave 
 
 ## Steps
 
-1. `get_paid_campaign_performance` with `since` = the first day of this month and `until` = yesterday (both YYYY-MM-DD, UTC days). Read `totals_by_currency` per provider. Read `time_zone_notes`: Google and Meta days follow the account's time zone, so the last day can be partial.
+1. `get_paid_campaign_performance` with `since` = the first day of this month and `until` = yesterday (both YYYY-MM-DD, UTC days). Read `provider_totals`, one row per channel and currency (`totals_by_currency` adds channels together, so it cannot pace one account). Read `time_zone_notes`: Google and Meta days follow the account's time zone, so the last day can be partial.
 2. With no budget given, the same call with `since` and `until` set to last month's first and last day gives the reference.
 3. Days elapsed = the number of days from `since` to `until`, inclusive. Projected month spend = spend to date ÷ days elapsed × days in the month. Flag above 110% or below 90% of budget.
 4. For a flagged Meta or Google account, `get_paid_change_log` with `days` set to the days elapsed (1 to 90) shows budget or on/off changes this month, which often explain a jump. LinkedIn is not watched for changes; say so for a flagged LinkedIn account.
