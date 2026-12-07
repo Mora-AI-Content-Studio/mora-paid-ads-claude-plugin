@@ -9,6 +9,7 @@ Repository: https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugi
 - ad-account-check and budget-pacing read Google impression share: lost to budget means more budget is the lever, lost to rank means it is not. ad-account-check reads tired ads across the five campaigns with the most spend, keeps data checks out of the three fixes, and reaches the Meta opening line and offer comparison from a plain ask.
 - Answers name no field or tool, give a ROAS basis in words, end with one Source line carrying both windows' dates, and list defaults under Open inputs instead of asking first.
 - An eval suite under `evals/` with mocked tools.
+- `docs/mcp-contract.json`, a marketplace manifest for installing from this repository in Claude Code, and a README table naming all 15 tools.
 
 ## 0.1.0 (2026-12-06)
 
