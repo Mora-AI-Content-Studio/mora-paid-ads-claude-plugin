@@ -12,7 +12,7 @@ The first question most people ask: how are the ads doing. Answer it with one sh
 - **Mora for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure until it is connected.
 - **Several workspaces:** call `list_workspaces` and use the one the person named; ask when unsure. For every client at once, use the client-portfolio skill.
 - **No ad account connected in Mora:** the tool's note carries a link per channel to connect one in Mora (Settings > Connections, with the right workspace chosen first). Pass the link on. If the person asked what the ads earned and a Shopify store is connected, step 5 still works without an ad account; otherwise stop.
-- **A 403 asking for ad reporting:** not a failure. The connection was approved without **Also read ad reporting**. Mora's sign-in opens again; the person ticks that line (it only reads) and selects **Allow**, then retry the same call once. Give no figure until then.
+- **A 403 asking for ad reporting:** not a failure. The connection was approved without **Also read ad reporting**. The person reconnects Mora and ticks that line on Mora's sign-in page (it only reads), then selects **Allow**; if the app opens Mora's sign-in by itself, they tick it there. Then retry the same call once. Give no figure until then.
 - **Connected, no spend in the window:** read each provider's `delivery_status`. `unknown` or `partial` means Mora has not stored that window: write "not measured", not "no delivery". If it is synced and quiet, say the account delivered nothing in the window and offer a longer window.
 - **A channel missing:** report the connected channels and name the missing one once.
 
@@ -34,7 +34,7 @@ For "this week", a weekly briefing or a Monday summary, after the steps above lo
 
 - A channel reporting many purchases while Shopify attributes little revenue to it, or the reverse. That can point at tracking and outranks everything else: call `get_conversion_setup`.
 - A channel's share of spend rising faster than its share of results.
-- The ad carrying the biggest campaign starting to tire: `get_ad_fatigue` with that campaign's `provider` and `campaign_id`. A band is a reason to look, never a verdict, and its thresholds are not yet checked on Mora's own data; say so. A `status` of `not_reviewed` or `no_bands` means Mora has no fatigue read for that campaign, never that it is healthy. When the next step is a fresh ad, name the tired ad's opening line and say the new version is made in Mora (app.mora-marketer.com) or with the `mora` plugin.
+- The ad carrying the biggest campaign starting to tire: `get_ad_fatigue` with that campaign's `provider` and `campaign_id`. A band is a reason to look, never a verdict, and its thresholds are not yet checked on Mora's own data; say so. A `status` of `not_reviewed` or `no_bands` means Mora has no fatigue read for that campaign, never that it is healthy: the daily review skips a campaign that is paused with no spend in the window or ended two or more days ago, and a newly connected account has no review until the next daily run. When the next step is a fresh ad, name the tired ad by its name (`get_creative_performance` gives it; on Meta that read carries no wording, so quote an opening line only after reading it from `get_ad_breakdown_results`) and say the new version is made in Mora (app.mora-marketer.com) or with the `mora` plugin.
 - Spend that jumped on Meta or Google: `get_paid_change_log` with `days: 7` for budget or on/off changes. Mora does not watch LinkedIn for changes.
 
 ## What this cannot do
@@ -45,10 +45,10 @@ For "this week", a weekly briefing or a Monday summary, after the steps above lo
 
 ## Rules
 
-- Report each channel and each currency on its own; build each channel's row from `provider_totals` (one row per channel and currency). `totals_by_currency` adds channels together within a currency, so never use it for a per-channel figure.
+- Report each channel and each currency on its own; build each channel's row from `provider_totals` (one row per channel and currency). `totals_by_currency` adds channels together within a currency, so never use it for a per-channel figure; its spend may be quoted once as the labelled total for that currency, and its other figures are not quoted.
 - Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels. Never convert between currencies or give a combined figure at an assumed exchange rate; if the person wants one number, give each currency's total and ask which rate they use. Different result labels (Leads, Purchases, Landing page clicks) are different units.
 - A null figure is "not reported", never zero.
-- Give the ROAS basis with every ROAS, in words: a Google ROAS on `all_conversions` "counts every Google conversion, including calls, store visits and add-to-carts, not only purchases" and reads far higher than purchases alone; `purchase_only` or `purchase_value` counts purchases.
+- Give the ROAS basis with every ROAS, in words. Google purchases only (`purchase_only`) counts purchases. Google all conversions (`all_conversions`) "counts every Google conversion, including calls, store visits and app installs, not only purchases" and reads far higher than purchases alone. Meta (`purchase_value`) counts the purchase value Meta reports. LinkedIn (`conversion_rule_value`) counts the value the advertiser set on each conversion rule, which is not revenue.
 - Cost per result exists only for Conversions, Leads and Purchases results.
 - A change on fewer than about 10 conversions, or under 1,000 impressions, is noise; say so.
 - Never print a field name or a tool name in the answer unless the person asks. Write for the brand, not "I": agencies forward these answers.

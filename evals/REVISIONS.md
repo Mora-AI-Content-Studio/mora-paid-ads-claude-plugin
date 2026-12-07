@@ -59,3 +59,13 @@ which is left failing on purpose rather than invented.
   (it did not call the review), google-generic-weak 2/3 (it read the new Google review in all three runs). The failing
   run's answer gave the ROAS basis in words and the add-to-cart tracking fix but opened "The campaign is weak", backed by
   purchase-only ROAS of 0.66; the judge split 1 to 2. Read as a borderline judgement, not a plugin fault; no skill changed.
+
+## Rev 7: fixes from a cold review ($3.15)
+
+- The Meta creative read carries each ad's name and status but no wording, so the suite mock for
+  `get_creative_performance` now returns `copy: null` on Meta, as the server does. fatigue-band-prospecting's grader
+  `names-opening-line` became `names-tired-ad`: it accepts the ad's name or its opening line, since the skill now names a
+  tired ad by its name and quotes an opening line only from the Meta breakdown.
+- The consent-403 mocks carry the refusal that leads with reconnecting.
+- One run each, 20 cases (a `--case` list ran 19 before the cost ceiling stopped it, then review-not-found-pmax alone): all passed;
+  offer-openings-meta and listing-monday-summary were rerun alone after the ceiling skipped one judge each.

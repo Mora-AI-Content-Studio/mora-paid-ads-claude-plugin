@@ -10,7 +10,7 @@ description: "This skill should be used when the user asks what changed in their
 - **Mora for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure until it is connected.
 - **Several workspaces:** call `list_workspaces` and use the one the person named; ask when unsure.
 - **No Meta or Google account connected in Mora:** the tool's note carries a link to connect one (Settings > Connections, with the right workspace chosen first). Pass the link on and stop.
-- **A 403 asking for ad reporting:** not a failure. The connection was approved without **Also read ad reporting**. Mora's sign-in opens again; the person ticks that line (it only reads) and selects **Allow**, then retry the same call once.
+- **A 403 asking for ad reporting:** not a failure. The connection was approved without **Also read ad reporting**. The person reconnects Mora and ticks that line on Mora's sign-in page (it only reads), then selects **Allow**; if the app opens Mora's sign-in by itself, they tick it there. Then retry the same call once.
 - **An empty change list:** read `watched_since` per account. When it is null, Mora has not started watching that account, so an empty list proves nothing; say that, not "nothing changed". The watch starts after an account is connected, so a new account has no history yet.
 - **Only LinkedIn connected:** say Mora does not watch LinkedIn for budget or on/off changes, and offer the spend trend instead (step 3).
 

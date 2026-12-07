@@ -55,7 +55,7 @@ The connector address lists 15 tools. Every one reads, apart from the note to Mo
 | `get_paid_campaign_performance` | Spend, results, cost per result and ROAS per campaign, channel and currency, with the period before |
 | `get_paid_trend` | Spend, clicks, leads and purchases by day, week or month |
 | `get_creative_performance` | Each ad's figures inside one campaign |
-| `get_campaign_review` | Mora's daily review of one campaign |
+| `get_campaign_review` | One campaign's review from Mora's stored figures: 30 days of readouts, its ads, target and past changes |
 | `get_ad_fatigue` | Ads Mora's review marks for fatigue, as a reason to look |
 | `get_ad_breakdown_results` | Each Meta ad's opening line and offer beside its results |
 | `get_paid_change_log` | Budget and on/off changes on Meta and Google, made in Mora or outside it |
@@ -72,7 +72,7 @@ The server also offers two prompts, `ad_account_check` and `search_terms_review`
 | Skill                     | Run in Claude Code                         | What it does                                                                                                        |
 | ------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | Setup                     | `/mora-paid-ads:mora-paid-setup`           | Connecting the plugin and an ad account, and a first read                                                           |
-| Ad account check          | `/mora-paid-ads:ad-account-check`          | Mora's account scorecard, tired ads, Google campaigns held back by budget, and Meta openings and offers by result   |
+| Ad account check          | `/mora-paid-ads:ad-account-check`          | Mora's account scorecard, tired ads, Google campaigns held back by budget, and whether Meta ads that state an offer do better |
 | Paid performance overview | `/mora-paid-ads:paid-performance-overview` | Spend, results and ROAS per channel and currency against the period before; a weekly summary with one priority      |
 | Wasted search spend       | `/mora-paid-ads:wasted-search-spend`       | Google search terms that spent without converting, and negatives to review (search terms exist only on Google)      |
 | What changed              | `/mora-paid-ads:what-changed`              | Budget and on/off changes on Meta and Google, made in Mora or outside it (Mora does not watch LinkedIn for changes) |
@@ -81,7 +81,7 @@ The server also offers two prompts, `ad_account_check` and `search_terms_review`
 | Tracking check            | `/mora-paid-ads:tracking-check`            | Pixel and tags on the site, and conversion setup in each account                                                    |
 | Client portfolio          | `/mora-paid-ads:client-portfolio`          | One row per client workspace, with the ones that need attention                                                     |
 
-In Cowork and Claude Code the plugin also adds two read-only agents: `paid-account-analyst` (one brand's accounts, in depth) and `portfolio-analyst` (every client workspace). Neither can run commands or edit files.
+In Cowork and Claude Code the plugin also adds two agents: `paid-account-analyst` (one brand's accounts, in depth) and `portfolio-analyst` (every client workspace). Neither can run commands or edit files, and both are told to only read. Nothing in an ad account can be changed on this connection; the only write it carries is the note to Mora's team when an answer looks wrong.
 
 ## What it never does
 

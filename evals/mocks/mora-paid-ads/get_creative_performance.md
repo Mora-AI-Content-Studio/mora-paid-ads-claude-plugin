@@ -21,12 +21,7 @@
    "creative_id": "120214455670011",
    "name": "Gift card unboxing - 9x16",
    "status": "ACTIVE",
-   "copy": {
-    "headline": "Give a year of fresh coffee",
-    "body": "Fresh-roasted beans at their door every month. Gift a subscription in two minutes.",
-    "cta": "SHOP_NOW",
-    "landing_url": "https://fernhillcoffee.com/gift"
-   },
+   "copy": null,
    "currency": "USD",
    "spend": 2980.4,
    "impressions": 221000,
@@ -42,12 +37,7 @@
    "creative_id": "120214455670012",
    "name": "Roaster video - 1x1",
    "status": "ACTIVE",
-   "copy": {
-    "headline": "Meet the people who roast your beans",
-    "body": "Small-batch roasting in Guelph, shipped within 48 hours of roasting.",
-    "cta": "SHOP_NOW",
-    "landing_url": "https://fernhillcoffee.com/gift"
-   },
+   "copy": null,
    "currency": "USD",
    "spend": 1640.25,
    "impressions": 128900,
@@ -63,12 +53,7 @@
    "creative_id": "120214455670013",
    "name": "Holiday 20% off - carousel",
    "status": "ACTIVE",
-   "copy": {
-    "headline": "20% off every holiday gift subscription",
-    "body": "This week only: 20% off any 3, 6 or 12 month gift subscription.",
-    "cta": "SHOP_NOW",
-    "landing_url": "https://fernhillcoffee.com/gift"
-   },
+   "copy": null,
    "currency": "USD",
    "spend": 619.53,
    "impressions": 62400,
