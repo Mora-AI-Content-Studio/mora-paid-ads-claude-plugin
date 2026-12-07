@@ -1,0 +1,85 @@
+{
+  "contractVersion": "2026-12-07",
+  "endpoint": "https://app.mora-marketer.com/api/mcp",
+  "serverCard": "https://app.mora-marketer.com/.well-known/mcp/server-card.json",
+  "authorization": {
+    "protectedResourceMetadata": "https://app.mora-marketer.com/.well-known/oauth-protected-resource",
+    "authorizationServerMetadata": "https://app.mora-marketer.com/.well-known/oauth-authorization-server",
+    "flow": "authorization_code",
+    "clientIdentification": "client_id_metadata_document",
+    "pkce": "S256",
+    "scope": "mora.read",
+    "scopeNote": "The sign-in challenge asks for mora.read only. Mora's sign-in page offers every other permission as its own line whatever the client requests: ad reporting (mora.read.ads) is ticked by default, every write unticked. Every tool on this profile needs mora.read.ads except list_workspaces, check_site_tracking (a public page read) and get_revenue_attribution (the connected Shopify store). send_mora_feedback needs mora.write.feedback. A call without its scope answers 403 insufficient_scope.",
+    "scopesSupported": [
+      "mora.read",
+      "mora.read.ads",
+      "mora.write.knowledge",
+      "mora.write.reach",
+      "mora.write.drafts",
+      "mora.write.briefs",
+      "mora.write.post_drafts",
+      "mora.write.feedback",
+      "mora.write.ad_drafts",
+      "mora.publish.linkedin",
+      "mora.propose.ad_changes",
+      "mora.publish.social"
+    ],
+    "accessToken": "opaque_bearer"
+  },
+  "tools": [
+    "list_workspaces",
+    "get_paid_delivery_status",
+    "audit_paid_account",
+    "get_paid_campaign_performance",
+    "get_paid_trend",
+    "get_creative_performance",
+    "get_campaign_review",
+    "get_ad_fatigue",
+    "get_ad_breakdown_results",
+    "get_paid_change_log",
+    "get_google_search_terms",
+    "get_conversion_setup",
+    "check_site_tracking",
+    "get_revenue_attribution",
+    "send_mora_feedback"
+  ],
+  "resources": [],
+  "prompts": [
+    "ad_account_check",
+    "search_terms_review"
+  ],
+  "scope": {
+    "readOnly": false,
+    "accountScoped": true,
+    "writeTools": [
+      "send_mora_feedback"
+    ],
+    "writesNote": "send_mora_feedback sends a note to Mora's team (mora.write.feedback); it changes nothing in the workspace or any ad account. Every other tool reads. Nothing in an ad account is paused, edited, published or spent from this connection."
+  },
+  "limitations": {
+    "writes": "Only a note to Mora's team when an answer looks wrong. No ad account, campaign, budget, keyword or audience is changed, and nothing is published or spent.",
+    "apiKeys": false,
+    "dynamicClientRegistration": false,
+    "discoverCorpus": false,
+    "getStream": false,
+    "sessionTeardown": false
+  },
+  "clientCompatibility": {
+    "_note": "Auth is the gate, not UI rendering. This server issues client_id as a CIMD (Client ID Metadata Document) URL and has no /register endpoint, so any client that still depends on Dynamic Client Registration cannot complete authorization here, independent of tool/resource/prompt support.",
+    "verified": {},
+    "verifiedNote": "No client has been verified against /api/mcp?profile=paid yet. The plugin's eval suite (evals/) runs Claude Code against mocked tools, which tests the skills but not the connection. The full server's verified clients are recorded in the mora plugin's contract.",
+    "unverified": [
+      "claude-code",
+      "claude-web",
+      "claude-desktop",
+      "codex-cli",
+      "vscode",
+      "cursor"
+    ],
+    "blockedByDesign": {
+      "windsurf": "Windsurf's remote MCP support is API-key only as of this writing; this server has no API-key program, OAuth only"
+    }
+  },
+  "profile": "paid",
+  "profileNote": "The plugin connects to /api/mcp?profile=paid, which lists exactly the 15 tools above and the ad_account_check and search_terms_review prompts, with no resources. A tool the profile does not list cannot be called through it. Ad library research, the brand and boards are served to the separate mora plugin."
+}

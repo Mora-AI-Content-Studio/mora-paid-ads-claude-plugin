@@ -1,0 +1,15 @@
+{
+  "name": "mora-paid-ads",
+  "description": "Ask how your Meta, Google and LinkedIn ads did against the period before, per channel and per currency. Read-only: nothing in your ad account is changed from Claude.",
+  "owner": {
+    "name": "Mora AI",
+    "url": "https://www.mora-marketer.com"
+  },
+  "plugins": [
+    {
+      "name": "mora-paid-ads",
+      "source": "./",
+      "description": "Ask how your Meta, Google and LinkedIn ads did against the period before, per channel and per currency. Read-only: nothing in your ad account is changed from Claude."
+    }
+  ]
+}

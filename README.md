@@ -24,11 +24,48 @@ Two reads work before any ad account is connected: which ad tags a public page c
 
 Install Mora for Paid Ads from Claude's plugin directory. Then open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors**. In Claude Code, run `/mcp` and sign in to the server. Mora's sign-in opens in your browser. With several workspaces, tick the ones Claude may read and select **Continue**; with one, Mora uses it. On **Review access**, leave **Also read ad reporting** ticked. The other lines start unticked and this plugin needs none of them, except **Report answers that look wrong** if you want Claude to be able to tell Mora's team about a wrong answer. Then select **Allow**. No API key or token is pasted anywhere.
 
+In Claude Code you can also install it from this repository:
+
+```text
+claude plugin marketplace add https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugin
+claude plugin install mora-paid-ads
+```
+
+On Claude Code 2.1.275 or later, one line in a session does both:
+
+```text
+/plugin install mora-paid-ads --marketplace Mora-AI-Content-Studio/mora-paid-ads-claude-plugin
+```
+
 The connector address, for adding it by hand:
 
 ```text
 https://app.mora-marketer.com/api/mcp?profile=paid
 ```
+
+## What Claude can read
+
+The connector address lists 15 tools. Every one reads, apart from the note to Mora's team.
+
+| Tool | What it answers |
+| --- | --- |
+| `list_workspaces` | Which workspaces (brands or clients) the connection can read |
+| `get_paid_delivery_status` | Which ad accounts are connected and which days Mora has stored for each |
+| `audit_paid_account` | Mora's account scorecard: data, delivery, conversion signal, Google auction, structure |
+| `get_paid_campaign_performance` | Spend, results, cost per result and ROAS per campaign, channel and currency, with the period before |
+| `get_paid_trend` | Spend, clicks, leads and purchases by day, week or month |
+| `get_creative_performance` | Each ad's figures inside one campaign |
+| `get_campaign_review` | Mora's daily review of one campaign |
+| `get_ad_fatigue` | Ads Mora's review marks for fatigue, as a reason to look |
+| `get_ad_breakdown_results` | Each Meta ad's opening line and offer beside its results |
+| `get_paid_change_log` | Budget and on/off changes on Meta and Google, made in Mora or outside it |
+| `get_google_search_terms` | Google search terms by spend, and terms to review |
+| `get_conversion_setup` | Conversion tracking set up in each ad account |
+| `check_site_tracking` | Which ad tags a public page carries (no ad account needed) |
+| `get_revenue_attribution` | Shopify revenue by channel (no ad account needed) |
+| `send_mora_feedback` | Sends Mora's team a note when an answer looks wrong |
+
+The server also offers two prompts, `ad_account_check` and `search_terms_review`. Developer details: https://www.mora-marketer.com/developers/mcp
 
 ## Skills
 
