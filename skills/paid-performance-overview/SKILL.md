@@ -1,6 +1,6 @@
 ---
 name: paid-performance-overview
-description: "This skill should be used when the user asks how their Meta, Google or LinkedIn ads are doing in Mora, how a channel did in the last 7, 30 or 90 days against the period before, for a weekly briefing or Monday summary, what to focus on this week, how spend, clicks, leads or purchases moved over time, or what Shopify revenue each channel brought in. It reports spend, results, cost per result and ROAS per channel and per currency against the period before; a week's ask gets one priority, what is working and what to ignore. Paid only: organic posts are not read. Not for an audit or tired ads (ad-account-check), Google search terms (wasted-search-spend), or which budget and on/off changes explain a move (what-changed)."
+description: "This skill should be used when the user asks how their Meta, Google or LinkedIn ads are doing in Mora, what they spent on ads in total, how a channel did in the last 7, 30 or 90 days against the period before, for a weekly briefing or Monday summary, what to focus on this week, how spend, clicks, leads or purchases moved over time, or what Shopify revenue each channel brought in. It reports spend, results, cost per result and ROAS per channel and per currency against the period before; a week's ask gets one priority, what is working and what to ignore. Paid only: organic posts are not read. Not for an audit or tired ads (ad-account-check), Google search terms (wasted-search-spend), or which budget and on/off changes explain a move (what-changed)."
 ---
 
 # Paid performance overview
@@ -46,7 +46,7 @@ For "this week", a weekly briefing or a Monday summary, after the steps above lo
 ## Rules
 
 - Report each channel and each currency on its own; build each channel's row from `provider_totals` (one row per channel and currency). `totals_by_currency` adds channels together within a currency, so never use it for a per-channel figure.
-- Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels. Different result labels (Leads, Purchases, Landing page clicks) are different units.
+- Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels. Never convert between currencies or give a combined figure at an assumed exchange rate; if the person wants one number, give each currency's total and ask which rate they use. Different result labels (Leads, Purchases, Landing page clicks) are different units.
 - A null figure is "not reported", never zero.
 - Give the ROAS basis with every ROAS, in words: a Google ROAS on `all_conversions` "counts every Google conversion, including calls, store visits and add-to-carts, not only purchases" and reads far higher than purchases alone; `purchase_only` or `purchase_value` counts purchases.
 - Cost per result exists only for Conversions, Leads and Purchases results.

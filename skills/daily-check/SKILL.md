@@ -34,7 +34,7 @@ If the person is not running this on a schedule yet, offer once: Claude can run 
 
 ## Rules
 
-- Each channel and each currency on its own. Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels.
+- Each channel and each currency on its own. Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels. Never convert between currencies or give a combined figure at an assumed exchange rate; if the person wants one number, give each currency's total and ask which rate they use.
 - A null figure is "not reported", never zero. A window Mora has not stored is "not measured".
 - A move on fewer than about 10 conversions, or under 1,000 impressions, is noise.
 - Never print a field name or a tool name in the answer unless the person asks. Write for the brand, not "I".

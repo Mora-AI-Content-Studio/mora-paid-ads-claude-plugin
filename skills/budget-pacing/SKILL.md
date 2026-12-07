@@ -34,7 +34,7 @@ Use the monthly budgets the person gave, per channel and currency. Mora does not
 
 ## Rules
 
-- Each channel and each currency on its own. Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels.
+- Each channel and each currency on its own. Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels. Never convert between currencies or give a combined figure at an assumed exchange rate; if the person wants one number, give each currency's total and ask which rate they use.
 - A null figure is "not reported", never zero. A window Mora has not stored is "not measured".
 - In the first week of a month the projection swings with every day; say so when fewer than 7 days have elapsed.
 - Never print a field name or a tool name in the answer unless the person asks. Write for the brand, not "I".

@@ -51,7 +51,7 @@ Who a campaign reached by job title, seniority, company size or gender, a Linked
 
 ## Rules
 
-- Report each channel and each currency on its own. Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels.
+- Report each channel and each currency on its own. Never add spend across currencies. Within one currency, total spend across channels may be given once, labelled as a total. Never add results, conversions or ROAS across channels. Never convert between currencies or give a combined figure at an assumed exchange rate; if the person wants one number, give each currency's total and ask which rate they use.
 - `null` means not reported, never zero.
 - Give the ROAS basis with every ROAS, in words (for example "counts every Google conversion, not only purchases").
 - A fatigue band is a reason to look, not a verdict: its thresholds are not yet checked on Mora's own data. A fatigue `status` of `not_reviewed` or `no_bands` means no fatigue read, never healthy.
