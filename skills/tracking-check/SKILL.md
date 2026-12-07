@@ -7,7 +7,7 @@ description: "This skill should be used when the user asks whether their Meta Pi
 
 ## First run
 
-- **Mora for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Never say a tag is present or missing until it is connected.
+- **Mora AI - Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora AI - Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Never say a tag is present or missing until it is connected.
 - **Several workspaces:** call `list_workspaces` and use the one the person named; ask when unsure.
 - **No website in the workspace:** `check_site_tracking` with no `url` reads the website from the workspace's brand settings. If none is set, ask for the page to check.
 - **No ad account connected in Mora:** the site check still works. For the account half, the tool's note carries a connect link per channel (Settings > Connections in Mora); pass it on.

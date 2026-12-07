@@ -1,4 +1,4 @@
-# Mora for Paid Ads
+# Mora AI - Paid Ads
 
 Ask how your Meta, Google and LinkedIn ads did this week or this month and get each channel's spend, results, cost per result and ROAS against the period before, in its own currency. It finds Google search terms that spent without a conversion, Google campaigns held back by budget, and budget or on/off changes on Meta and Google, and sets each Meta ad's opening line and offer beside its results. Read-only: nothing in your ad account is changed from Claude. Money is never added across currencies.
 
@@ -22,7 +22,7 @@ Two reads work before any ad account is connected: which ad tags a public page c
 
 ## Install and connect
 
-Install Mora for Paid Ads from Claude's plugin directory. Then open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors**. In Claude Code, run `/mcp` and sign in to the server. Mora's sign-in opens in your browser. With several workspaces, tick the ones Claude may read and select **Continue**; with one, Mora uses it. On **Review access**, leave **Also read ad reporting** ticked. The other lines start unticked and this plugin needs none of them, except **Report answers that look wrong** if you want Claude to be able to tell Mora's team about a wrong answer. Then select **Allow**. No API key or token is pasted anywhere.
+Install Mora AI - Paid Ads from Claude's plugin directory. Then open **Customize** > **Plugins** > **Mora AI - Paid Ads** and select **Connect** under **Connectors**. In Claude Code, run `/mcp` and sign in to the server. Mora's sign-in opens in your browser. With several workspaces, tick the ones Claude may read and select **Continue**; with one, Mora uses it. On **Review access**, leave **Also read ad reporting** ticked. The other lines start unticked and this plugin needs none of them, except **Report answers that look wrong** if you want Claude to be able to tell Mora's team about a wrong answer. Then select **Allow**. No API key or token is pasted anywhere.
 
 In Claude Code you can also install it from this repository:
 

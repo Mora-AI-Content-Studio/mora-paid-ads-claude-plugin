@@ -1,18 +1,18 @@
 ---
 name: mora-paid-setup
-description: "This skill should be used when the user asks how to connect Mora for Paid Ads, why Mora's ad reporting tools are missing, how to connect a Meta, Google or LinkedIn ad account to Mora, what this plugin can read from an ad account, or what to ask it first. It walks through the sign-in and its ad reporting line, connecting an ad account in Mora, and a first read of what is connected. Not for the ad library, brand or boards (the separate Mora AI plugin) or for reading results (ad-account-check, paid-performance-overview)."
+description: "This skill should be used when the user asks how to connect Mora AI - Paid Ads, why Mora's ad reporting tools are missing, how to connect a Meta, Google or LinkedIn ad account to Mora, what this plugin can read from an ad account, or what to ask it first. It walks through the sign-in and its ad reporting line, connecting an ad account in Mora, and a first read of what is connected. Not for the ad library, brand or boards (the separate Mora AI plugin) or for reading results (ad-account-check, paid-performance-overview)."
 ---
 
-# Connect Mora for Paid Ads
+# Connect Mora AI - Paid Ads
 
-Mora for Paid Ads lets Claude read the Meta, Google and LinkedIn ad accounts a person has connected in Mora (mora-marketer.com) and answer with the figures behind each point. It reads only. Nothing in an ad account is changed from Claude: no budget, bid, keyword or on/off change, and no spending.
+Mora AI - Paid Ads lets Claude read the Meta, Google and LinkedIn ad accounts a person has connected in Mora (mora-marketer.com) and answer with the figures behind each point. It reads only. Nothing in an ad account is changed from Claude: no budget, bid, keyword or on/off change, and no spending.
 
 ## Step 1: connect the plugin
 
 When `get_paid_campaign_performance` is not available in the chat, this plugin's connector is not connected. (`list_workspaces` alone does not prove it: the separate Mora AI plugin has that tool too.) Say so in one line, then give the step for their app:
 
-- **Claude on the web, Desktop or Cowork:** open **Customize** > **Plugins** > **Mora for Paid Ads** and select **Connect** under **Connectors**. If the plugin is not installed, install it from Claude's plugin directory first.
-- **Claude Code:** run `/mcp`, select the Mora for Paid Ads server and sign in.
+- **Claude on the web, Desktop or Cowork:** open **Customize** > **Plugins** > **Mora AI - Paid Ads** and select **Connect** under **Connectors**. If the plugin is not installed, install it from Claude's plugin directory first.
+- **Claude Code:** run `/mcp`, select the Mora AI - Paid Ads server and sign in.
 
 Mora's sign-in opens in the browser. Walk the person through it:
 
