@@ -1,6 +1,22 @@
 # Mora AI - Paid Ads: tools and data
 
-The detail behind the [README](../README.md): every tool, what Claude can propose, and common questions.
+The detail behind the [README](../README.md): every skill and tool, what Claude can propose, and common questions.
+
+## Skills
+
+| Skill                     | Run in Claude Code                         | What it does                                                                                                        |
+| ------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Setup                     | `/mora-paid-ads:mora-paid-setup`           | Connecting the plugin and an ad account, and a first read                                                           |
+| Ad account check          | `/mora-paid-ads:ad-account-check`          | Mora's account scorecard, tired ads, Google campaigns held back by budget, and whether Meta ads that state an offer do better |
+| Paid performance overview | `/mora-paid-ads:paid-performance-overview` | Spend, results and ROAS per channel and currency against the period before; a weekly summary with one priority      |
+| Wasted search spend       | `/mora-paid-ads:wasted-search-spend`       | Google search terms that spent without converting, and negatives to review (search terms exist only on Google)      |
+| What changed              | `/mora-paid-ads:what-changed`              | Budget and on/off changes on Meta and Google, made in Mora or outside it (Mora does not watch LinkedIn for changes) |
+| Daily check               | `/mora-paid-ads:daily-check`               | Yesterday against the 6 days before; safe to run as a scheduled task                                                |
+| Budget pacing             | `/mora-paid-ads:budget-pacing`             | Month-to-date spend against budget, and the month-end projection                                                    |
+| Tracking check            | `/mora-paid-ads:tracking-check`            | Pixel and tags on the site, and conversion setup in each account                                                    |
+| Client portfolio          | `/mora-paid-ads:client-portfolio`          | One row per client workspace, with the ones that need attention                                                     |
+
+In Cowork and Claude Code the plugin also adds two agents: `paid-account-analyst` (one brand's accounts, in depth) and `portfolio-analyst` (every client workspace). Neither can run commands or edit files. They analyse and recommend; they do not send proposals. Claude's main conversation does that, with your say-so.
 
 ## Tools
 

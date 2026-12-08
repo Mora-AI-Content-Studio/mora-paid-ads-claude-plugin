@@ -16,7 +16,7 @@ No API keys to paste. You sign in with your Mora account; signing up is free. MI
 | "What budget or on/off changes happened on Meta and Google this week?" | What changed |
 | "Anything unusual yesterday?" (safe to run every morning) | Daily check |
 | "Will we overspend this month?" | Budget pacing |
-| "Is my pixel firing, and is conversion tracking set up?" | Tracking check |
+| "Which ad tags does my site carry, and is conversion tracking set up?" | Tracking check |
 | "Which of my clients needs attention?" | Client portfolio |
 | "Stop the Cold Brew Kit campaign, it has spent for weeks with no results." | Proposes the stop for you to approve in Mora |
 
@@ -34,10 +34,10 @@ Then run `/mcp` and sign in. Connect at least one ad account in Mora under **Set
 
 ## What it sends and fetches
 
-The plugin is Markdown and JSON and runs no code on your computer. Claude sends each question's inputs (workspace, channel, dates, campaign) to Mora's server at `app.mora-marketer.com`, signed in over OAuth, for the workspaces you approve. Mora fetches a public page only when you ask Claude to check a site's tracking. A proposal waits in Mora for the workspace owner or an Admin to approve it. Claude never changes a budget, bid, keyword or audience, never turns anything on and never spends money.
+The plugin is Markdown and JSON and runs no code on your computer. Claude sends each question's inputs (workspace, channel, dates, campaign) to Mora's server at `app.mora-marketer.com`, signed in over OAuth, for the workspaces you approve. Mora fetches a public page only when you ask Claude to check a site's tracking. A proposal waits in Mora for the workspace owner or an Admin to approve it. If you ask Claude to report a wrong answer, it sends Mora's team a note with emails and phone numbers removed. Claude never changes a budget, bid, keyword or audience, never turns anything on and never spends money.
 
 Every tool, the full data table and common questions: [docs/tools-and-data.md](docs/tools-and-data.md).
 
 ## More
 
-Setup guide: https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora. Support: support@mora-marketer.com. For ad research, briefs and copy, use the Mora AI - Ad Library plugin.
+Setup guide: https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora. Support: support@mora-marketer.com. For ad research, briefs and copy, use the `mora` plugin (Mora AI).
