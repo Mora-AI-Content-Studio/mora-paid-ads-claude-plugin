@@ -1,5 +1,7 @@
 # Mora AI - Paid Ads
 
+[![Mora AI MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Mora-AI-Content-Studio/mora)
+
 Ask Claude how your Meta, Google and LinkedIn ads are doing, and get answers from your own ad accounts.
 
 Each answer gives spend, results, cost per result and ROAS per channel, in each account's own currency, compared with the period before. Claude finds Google search terms that spent without a conversion, ads that have gone stale and budget changes made outside Mora. When a campaign Mora made should stop, Claude proposes it, and nothing changes until a person approves it in Mora.
