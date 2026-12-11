@@ -2,6 +2,11 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugin
 
+## 0.1.1 (2026-12-11)
+
+- The plugin is named Mora AI for Paid Ads, and its author is Mora AI, the publisher of the Mora plugin.
+- The listing no longer leads with "read-only". What each skill reads and the setup steps are unchanged.
+
 ## 0.1.0 (2026-12-06)
 
 - First release. Mora AI - Paid Ads connects to `https://app.mora-marketer.com/api/mcp?profile=paid`, which lists 15 tools: reads of the Meta, Google and LinkedIn ad accounts connected in Mora, a public page's ad tags, Shopify revenue by channel, and a note to Mora's team when an answer looks wrong. Ad reporting is ticked by default on Mora's sign-in page; the setup skill is named mora-paid-setup so it is not confused with the Mora AI plugin's mora-setup.

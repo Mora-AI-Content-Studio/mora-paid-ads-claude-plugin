@@ -9,7 +9,7 @@ This runs without asking questions, so it works as a scheduled task. If several 
 
 ## First run
 
-- **Mora AI - Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora AI - Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure.
+- **Mora AI for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora AI for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure.
 - **No ad account connected in Mora:** say so in one line with the connect link the tool's note carries (Settings > Connections in Mora), and stop.
 - **A 403 asking for ad reporting:** the connection was approved without **Also read ad reporting**. Say in one line that the person reconnects Mora and leaves that line ticked (it only reads), and stop. A scheduled run cannot approve it.
 - **Connected, nothing stored yet:** a new, healthy account with no stored days is waiting for its first sync. Say so and stop for that account.
