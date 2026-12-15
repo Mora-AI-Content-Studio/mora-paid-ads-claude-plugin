@@ -11,8 +11,8 @@ Mora AI for Paid Ads lets Claude read the Meta, Google and LinkedIn ad accounts 
 
 When `get_paid_campaign_performance` is not available in the chat, this plugin's connector is not connected. (`list_workspaces` alone does not prove it: the separate Mora AI plugin has that tool too.) Say so in one line, then give the step for their app:
 
-- **Claude on the web, Desktop or Cowork:** open **Customize** > **Plugins** > **Mora AI for Paid Ads** and select **Connect** under **Connectors**. If the plugin is not installed, install it from Claude's plugin directory first.
-- **Claude Code:** run `/mcp`, select the Mora AI for Paid Ads server and sign in.
+- **Claude on the web, Desktop or Cowork:** open **Customize** > **Plugins** > **Mora AI for Paid Ads** and select **Connect** under **Connectors**. If the plugin is not installed, add Mora AI's marketplace first: **Customize** > **Plugins** > **Add** > **Add marketplace**, paste `Mora-AI-Content-Studio/mora-plugins`, then add **Mora AI for Paid Ads**.
+- **Claude Code:** run `/mcp`, select the Mora AI for Paid Ads server and sign in. If the plugin is not installed: `/plugin marketplace add Mora-AI-Content-Studio/mora-plugins`, then `/plugin install mora-paid-ads@mora-ai`.
 
 Mora's sign-in opens in the browser. Walk the person through it:
 

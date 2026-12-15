@@ -2,6 +2,11 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugin
 
+## 0.1.2 (2026-12-14)
+
+- Install from Mora AI's plugin marketplace, `Mora-AI-Content-Studio/mora-plugins` (`/plugin install mora-paid-ads@mora-ai`), in Claude Code and the Claude app. The README and the setup skill no longer send people to Claude's directory, which doesn't list this plugin.
+- The README links each skill, says to pick this plugin or Mora (which includes these reports), and moves the tool list, what the plugin sends and the questions to `docs/tools-and-data.md`.
+
 ## 0.1.1 (2026-12-11)
 
 - The plugin is named Mora AI for Paid Ads, and its author is Mora AI, the publisher of the Mora plugin.
