@@ -41,7 +41,7 @@ Offer three that fit what is connected:
 - "Which Google search terms spent money in the last 30 days without a conversion?" (wasted-search-spend; search terms exist only on Google)
 - "Give me a Monday summary of Meta, Google and LinkedIn: what moved, why, and the one thing to fix." (paid-performance-overview)
 
-Other skills: daily-check, budget-pacing, what-changed (Meta and Google; Mora does not watch LinkedIn for changes), tracking-check, client-portfolio (agencies with several workspaces).
+Other skills: daily-check, budget-pacing, what-changed (Meta and Google; Mora does not watch LinkedIn for changes), tracking-check, client-portfolio (agencies with several workspaces), plan-a-paid-test (how many ads a budget carries and when to judge the cost).
 
 The server also offers two named prompts, `ad_account_check` and `search_terms_review`.
 

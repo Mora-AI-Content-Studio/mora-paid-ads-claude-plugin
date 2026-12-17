@@ -63,6 +63,7 @@ Each skill is a workflow Claude follows with Mora's tools. Open one to read exac
 | [Budget pacing](skills/budget-pacing/SKILL.md) | `/mora-paid-ads:budget-pacing` | Month-to-date spend against budget, and the month-end projection |
 | [Tracking check](skills/tracking-check/SKILL.md) | `/mora-paid-ads:tracking-check` | Pixel and tags on the site, and conversion setup in each account |
 | [Client portfolio](skills/client-portfolio/SKILL.md) | `/mora-paid-ads:client-portfolio` | One row per client workspace, with the ones that need attention |
+| [Plan a paid test](skills/plan-a-paid-test/SKILL.md) | `/mora-paid-ads:plan-a-paid-test` | How many ads a budget carries, when it has bought enough results to judge a cost, and when to stop an ad |
 
 In Cowork and Claude Code the plugin also adds two agents: `paid-account-analyst` (one brand's accounts, in depth) and `portfolio-analyst` (every client workspace). Neither can run commands or edit files, and both are told to only read. Nothing in an ad account can be changed on this connection; the only write it carries is the note to Mora's team when an answer looks wrong.
 

@@ -2,6 +2,12 @@
 
 Repository: https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugin
 
+## 0.1.3 (2026-12-17)
+
+- A new skill, plan-a-paid-test, sizes a paid test before money is spent: how many ads and ad sets a daily budget carries, the date the budget has bought about 40 results and a cost can be judged, the stop rule in dollars, and whether to send people to a form or a website. It shows its sums and labels the multiples as practitioner defaults, not the platforms' rules.
+- For a campaign already spending it reads `judge_after` from `get_campaign_review`: the day the daily budget has bought about 40 results, and whether the campaign runs more ads than it can feed. It checks `get_conversion_setup` or `check_site_tracking` first, because a campaign with no working conversion has a tracking gap, not a cost to judge.
+- `judge_after` needs Mora's server from the 17 Dec 21:05 build or later; before it, the skill works the sums by hand.
+
 ## 0.1.2 (2026-12-14)
 
 - Install from Mora AI's plugin marketplace, `Mora-AI-Content-Studio/mora-plugins` (`/plugin install mora-paid-ads@mora-ai`), in Claude Code and the Claude app. The README and the setup skill no longer send people to Claude's directory, which doesn't list this plugin.
