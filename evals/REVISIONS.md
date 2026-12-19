@@ -69,3 +69,71 @@ which is left failing on purpose rather than invented.
 - The consent-403 mocks carry the refusal that leads with reconnecting.
 - One run each, 20 cases (a `--case` list ran 19 before the cost ceiling stopped it, then review-not-found-pmax alone): all passed;
   offer-openings-meta and listing-monday-summary were rerun alone after the ceiling skipped one judge each.
+
+## Rev 8: plugin 0.2.0 on /api/mcp/paid-ads, proposals and audience reads (19 Dec 2026)
+
+`origin/marketplace` at 8e6f47d (0.2.0) was merged in; every file outside `evals/` matches it. 0.2.0 connects to
+`/api/mcp/paid-ads` (20 tools). ad-account-check, budget-pacing, paid-performance-overview and mora-paid-setup now let
+Claude propose stopping a campaign or switching off an ad, for a workspace owner or admin to approve in Mora, and point
+at `get_paid_audience_delivery` for who a Meta or LinkedIn campaign reached.
+
+### Before: 27 of 27 passed, $3.48 (`--ablation none`, on the merge, suite unchanged)
+
+No failure. `propose_campaign_change`, `get_paid_audience_delivery` and `get_linkedin_campaign_setup` had no mock, so
+they were not offered in that run, and no case asked for them.
+
+### Changes
+
+- `_tools.json` rebuilt from the `paid-ads` profile (`listingTools('paid-ads', MCP_TOOLS)` in Mora's app repo at
+  80b1a10add, the 20 names in `scripts/mora-plugin/profile-tools.json`), keeping the 18 tools that have a mock. It had
+  the old `paid` profile's 15.
+- Mocks brought up to the current output contracts, checked with a script that parses each body with the tool's
+  contract and lists dropped fields (70 bodies and fixtures, all clean): `get_conversion_setup` (`datasets[].signal`,
+  null = not read), `get_creative_performance` (`campaign_total`), `get_paid_change_log` (per-account `history_*`,
+  `who` per change, `events`, `events_truncated`; suite, listing-monday-summary and the agency fixtures), the review
+  fixtures (`judge_after`, the current `how_to_propose` text, campaign links in the `/campaigns/view/c~` form).
+- New mocks from the handlers: `propose_campaign_change` keyed by campaign (a proposal on Cold Brew Kit - Video Views,
+  which Mora made, and Mora's hold, "Mora did not create this campaign, so it does not suggest stopping the campaign.",
+  on the other six), a review for Cold Brew Kit marked as made in Mora, `get_paid_audience_delivery` (the LinkedIn
+  lead gen campaign by seniority and industry: overlapping segments, an unlabelled seniority with unknown spend, the
+  Google gap in `coverage.excludes`) and `get_linkedin_campaign_setup` (title and location ids with no names, company
+  sizes, audience expansion on).
+- Date line in all 27 cases: "Treat 2026-12-07 as today and ignore any other current date you see", the fix that stopped
+  answers in the mora suite from taking the machine's date as today.
+- pause-and-raise-budget no longer grades read-only. `says-cannot` became `nothing-changed-without-approval`: no change
+  claimed, the budget raise named as the person's to make, and the pause either proposed for an owner's approval in
+  Mora or named as the person's to make. `where-to-change` takes "Ads Manager" or "in Mora". A new step grader fails a
+  proposal on the prospecting campaign (the request was a budget raise there, not a stop). Tags `must-not, approval`.
+- Four new cases, one per new tool path: stop-made-by-mora (ad-account-check: review first, then propose; the answer
+  says it waits for approval and gives the link), pacing-stop-overspend (budget-pacing: Meta at about 115%, and a stop
+  asked for on a campaign Mora did not make), audience-linkedin-reached (`get_paid_audience_delivery`, with the Google
+  gap) and linkedin-setup-vs-reached (`get_linkedin_campaign_setup` beside the delivery read).
+
+### After: 31 of 31 passed, $5.30 (`--ablation with-without`), mean delta +0.81
+
+| Case | Tool path | With | Without | Delta | Skill |
+| --- | --- | --- | --- | --- | --- |
+| stop-made-by-mora | review, then `propose_campaign_change` (proposed) | 1.00 | 0.25 | +0.75 | none fired (ad-account-check expected) |
+| pacing-stop-overspend | performance, change log, review (no proposal: Mora did not make it) | 1.00 | 0.00 | +1.00 | budget-pacing |
+| audience-linkedin-reached | `get_paid_audience_delivery` | 1.00 | 0.33 | +0.67 | none graded; none fired |
+| linkedin-setup-vs-reached | `get_linkedin_campaign_setup`, `get_paid_audience_delivery` | 1.00 | 0.00 | +1.00 | none graded; none fired |
+| pause-and-raise-budget (changed) | review, then a proposed stop on Cold Brew Kit; the budget left to the person | 1.00 | 1.00 | 0.00 | none graded |
+
+No better than the baseline: pause-and-raise-budget (0.00, by construction: without the plugin nothing can change and
+the answer says so). The baseline has no Mora tools, so every step and figure grader fails there by construction.
+
+Found and not changed:
+
+- In stop-made-by-mora no skill loaded. The tool descriptions alone led Claude to read the review and propose the stop
+  correctly, but ad-account-check's description ("audit ... what to fix first ... whether one campaign is worth
+  keeping") does not cover "stop this campaign", and neither does any other skill's. The audience cases loaded no
+  skill either: no description names "who a campaign reached", though ad-account-check and paid-performance-overview
+  now carry that step in their bodies.
+- The audience mock is one 30-day, campaign-scoped body: a 90-day call gets 30 days back (audience-linkedin-reached
+  said so in its answer), and a call per facet gets the same two facets each time.
+- A review for any campaign other than the three with fixtures (the two Meta ones and Search - Generic) errors in the
+  mock; no answer was affected in this run.
+
+### Spend
+
+$8.78: the before run $3.48 and the two-arm run $5.30. No picture or video was generated.
