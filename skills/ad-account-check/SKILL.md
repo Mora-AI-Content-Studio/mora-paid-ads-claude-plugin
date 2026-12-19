@@ -36,7 +36,7 @@ When the next step is a fresh ad (an ad in a fatigue band, a stopped campaign), 
 
 ## Who a campaign reached
 
-1. `get_paid_audience_delivery` with the workspace and the campaign's name (`campaign_name` matches loosely; leave it out for the whole account). It gives who the platform says the ads reached: seniority, industry, job function, company size and country on LinkedIn; age, gender, country, placement and device on Meta. Google has no such breakdown; say so.
+1. `get_paid_audience_delivery` with the workspace and the campaign's name (`campaign_name` matches loosely; leave it out for the whole account). It gives who the platform says the ads reached: seniority, industry, job function, company size and country on LinkedIn; age, gender, country, placement and device on Meta. Google has no such breakdown: whenever the account runs Google ads, or the person asks about every channel, say in one line that Google's ads are not broken down by who they reached (the tool lists it under `coverage.excludes`), never leave Google out silently.
 2. For a LinkedIn campaign, `get_linkedin_campaign_setup` gives who it was set to reach. Put the setup beside who it reached when the person asks whether the targeting worked.
 3. Print each LinkedIn value's `display_label`, never a guessed name. When `segments_overlap` is true the values overlap: compare each one's click rate and cost per click, never shares that add to 100%. Each LinkedIn group covers one stored window (`as_of`); say which. A connected channel with no rows is not proof of no delivery.
 
