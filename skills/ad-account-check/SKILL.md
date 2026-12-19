@@ -1,6 +1,6 @@
 ---
 name: ad-account-check
-description: "This skill should be used when the user asks to audit a Meta, Google or LinkedIn ad account connected to Mora, or asks what to fix first in it, which ads are tired, which Google campaigns are held back by budget, whether their Meta ads that state an offer do better (with each ad's opening line quoted), why a campaign's cost per result went up, or whether one campaign is worth keeping. It runs Mora's account scorecard, then reads one campaign in depth: its review, ad fatigue, which ads carry it, and whether conversions are tracked. Not for a quick read of how the ads did in a window (paid-performance-overview), Google search terms (wasted-search-spend), or recent budget and on/off changes (what-changed)."
+description: "This skill should be used when the user asks to audit a Meta, Google or LinkedIn ad account connected to Mora, or asks what to fix first in it, which ads are tired, which Google campaigns are held back by budget, whether their Meta ads that state an offer do better (with each ad's opening line quoted), why a campaign's cost per result went up, or whether one campaign is worth keeping; also when the user asks to stop or pause a campaign or switch off an ad (Claude proposes it for an owner or admin to approve in Mora), who a campaign reached (job function, seniority, industry or company size on LinkedIn; age, gender, country or placement on Meta), or how a LinkedIn campaign is targeted. It runs Mora's account scorecard, then reads one campaign in depth: its review, ad fatigue, which ads carry it, who it reached, and whether conversions are tracked. Not for a quick read of how the ads did in a window (paid-performance-overview), Google search terms (wasted-search-spend), or recent budget and on/off changes (what-changed)."
 ---
 
 # Ad account check
@@ -33,6 +33,19 @@ description: "This skill should be used when the user asks to audit a Meta, Goog
 7. **Budget or on/off changes:** `get_paid_change_log` (`days` 1 to 90). Meta and Google only; Mora does not watch LinkedIn for changes.
 
 When the next step is a fresh ad (an ad in a fatigue band, a stopped campaign), name the ad by its name (quote its opening line only if `get_ad_breakdown_results` returned it) and say the new version is made in Mora (app.mora-marketer.com) or with the `mora` plugin.
+
+## Who a campaign reached
+
+1. `get_paid_audience_delivery` with the workspace and the campaign's name (`campaign_name` matches loosely; leave it out for the whole account). It gives who the platform says the ads reached: seniority, industry, job function, company size and country on LinkedIn; age, gender, country, placement and device on Meta. Google has no such breakdown; say so.
+2. For a LinkedIn campaign, `get_linkedin_campaign_setup` gives who it was set to reach. Put the setup beside who it reached when the person asks whether the targeting worked.
+3. Print each LinkedIn value's `display_label`, never a guessed name. When `segments_overlap` is true the values overlap: compare each one's click rate and cost per click, never shares that add to 100%. Each LinkedIn group covers one stored window (`as_of`); say which. A connected channel with no rows is not proof of no delivery.
+
+## Stop a campaign or switch off an ad
+
+1. Find the campaign (`get_paid_campaign_performance`) and read `get_campaign_review` first. Only a campaign Mora made (`created_by_mora`) can be proposed for a stop; for any other, say so and name where the person stops it (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+2. Call `propose_campaign_change` once, with one decision in the shape the review describes, citing its figures.
+3. Say what the result shows: a proposal waits on the campaign's page in Mora until a workspace owner or admin approves it, and nothing changes in the ad account before then. Mora may hold a stop the evidence doesn't carry; say so if it does. Never say the campaign is stopped.
+4. A 403 asking for approval is not a failure: the person reconnects Mora and ticks **Propose stopping campaigns and switching off ads** on Mora's sign-in page, then retry once.
 
 ## Tracking before verdicts
 

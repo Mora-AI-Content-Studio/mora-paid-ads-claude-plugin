@@ -2,6 +2,12 @@
 
 Repository: https://github.com/mora-marketer/mora-paid-ads-claude-plugin
 
+## 0.2.1 (2026-12-18)
+
+- The ad-account-check skill now loads for "stop this campaign", "switch off this ad", "who did this campaign reach"
+  and "how is this LinkedIn campaign targeted", with steps for each: who it reached, beside its LinkedIn setup, and a
+  stop proposed for an owner or admin to approve in Mora (only for a campaign Mora made).
+
 ## 0.2.0 (2026-12-18)
 
 - Connects to `https://app.mora-marketer.com/api/mcp/paid-ads`, the same address as the "Mora AI - Paid Ads"
