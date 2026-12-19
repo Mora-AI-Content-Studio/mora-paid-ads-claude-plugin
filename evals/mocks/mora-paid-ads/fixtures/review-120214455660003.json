@@ -1,0 +1,136 @@
+{
+ "workspace_id": "7c1e4a52-3b9d-4f0e-9a61-2d8f5b7c9e10",
+ "created_by_mora": true,
+ "campaign_url": "https://app.mora-marketer.com/campaigns/view/c~meta-ads%3Ac41f0a2e-6b1d-4e8a-9f3c-2a7d5e8b1c90%3Ae5a2b7c1-3d4f-4a6b-8c9d-0e1f2a3b4c5d%3A1029384756%3A120214455660003",
+ "delivery_signals": [
+  "Ad sets bid for reach; no conversion event is counted on this campaign, so it is judged on reach and cost per thousand, not on sales."
+ ],
+ "judge_after": null,
+ "packet": {
+  "version": 1,
+  "builtAt": "2026-12-07T05:00:00.000Z",
+  "runDate": "2026-12-06",
+  "workspaceId": "7c1e4a52-3b9d-4f0e-9a61-2d8f5b7c9e10",
+  "campaign": {
+   "provider": "meta-ads",
+   "id": "120214455660003",
+   "name": "Cold Brew Kit - Video Views",
+   "adAccountId": "1029384756",
+   "status": "ACTIVE",
+   "objective": "OUTCOME_AWARENESS",
+   "currencyCode": "USD",
+   "endDate": null,
+   "syncedAt": "2026-12-07T04:12:00.000Z",
+   "dailyBudget": {
+    "value": 2000,
+    "unit": "money_minor",
+    "source": "meta_ads_campaigns daily_budget",
+    "window": null
+   },
+   "createdByMora": true
+  },
+  "brief": {
+   "target": null,
+   "resultNoun": "impression"
+  },
+  "notJudgedFrom": "2026-12-05",
+  "lastSettledDay": "2026-12-04",
+  "latest": {
+   "readoutDate": "2026-12-06",
+   "judgementState": "no_target",
+   "gate": null,
+   "basis": "Awareness campaign with no target set: impressions and spend are reported, no cost per result is judged.",
+   "window": "2026-11-07..2026-12-04",
+   "spend": {
+    "value": 56420,
+    "unit": "money_minor",
+    "source": "meta_ads_campaign_daily (meta-ads reported)",
+    "window": "2026-11-07..2026-12-04"
+   },
+   "results": {
+    "value": 279400,
+    "unit": "count",
+    "source": "meta_ads_campaign_daily (meta-ads reported)",
+    "window": "2026-11-07..2026-12-04"
+   },
+   "costPerResult": null,
+   "target": null
+  },
+  "campaignDays": {
+   "note": "30 daily readouts stored; spend about 20 USD a day, impressions about 9,900 a day, no conversion counted (awareness objective)."
+  },
+  "ads": {
+   "120214455680031": {
+    "name": "Cold brew in 12 hours - 9x16",
+    "status": "ACTIVE",
+    "recent": {
+     "spend": {
+      "value": 56420,
+      "unit": "money_minor",
+      "source": "meta_ads_ad_daily (meta-ads reported)",
+      "window": "2026-11-07..2026-12-04"
+     },
+     "impressions": {
+      "value": 279400,
+      "unit": "count",
+      "source": "meta_ads_ad_daily (meta-ads reported)",
+      "window": "2026-11-07..2026-12-04"
+     }
+    }
+   }
+  },
+  "runningAdCount": 1,
+  "proposals": {
+   "open": null,
+   "past": []
+  },
+  "lastEdits": {
+   "moraLastChangeAt": "2026-10-28T16:02:00.000Z",
+   "channelLastEditAt": null,
+   "channelEditSource": null,
+   "daysSinceLastEdit": {
+    "value": 40,
+    "unit": "days",
+    "source": "mora_commands",
+    "window": null
+   }
+  },
+  "delivery": {
+   "bidFor": "REACH",
+   "bidEvents": null,
+   "byPlacement": [
+    {
+     "placement": "instagram_reels",
+     "spendShare": 0.58
+    },
+    {
+     "placement": "facebook_reels",
+     "spendShare": 0.27
+    },
+    {
+     "placement": "instagram_stories",
+     "spendShare": 0.15
+    }
+   ],
+   "byAge": [
+    {
+     "age": "25-34",
+     "spendShare": 0.44
+    },
+    {
+     "age": "18-24",
+     "spendShare": 0.29
+    },
+    {
+     "age": "35-44",
+     "spendShare": 0.19
+    },
+    {
+     "age": "other",
+     "spendShare": 0.08
+    }
+   ]
+  }
+ },
+ "how_to_propose": "To suggest a change, call propose_campaign_change with one decision: a diagnosis whose evidence cites figures from this packet by dotted path (for example latest.spend, or ads.<adId>.recent.costPerResult) with their value, unit and window; a move (hold, fix_tracking, stop, switch_off_ad) on this campaign; the expected effect; your confidence; and the four plain lines the person reads. Mora checks every cited figure against this packet and holds any move the evidence does not carry. On Meta, read delivery_signals and packet.delivery first: what the ad sets bid for (delivery.bidFor) and how many of it Meta counted (delivery.bidEvents), beside Meta's lead action (delivery.leadActions), and where spend went by age and placement; name every signal, and a tracking signal makes the move fix_tracking. This campaign was made in Mora, so a stop or a switch-off can be proposed. Nothing changes in the ad account until an owner or Admin approves it in Mora."
+}

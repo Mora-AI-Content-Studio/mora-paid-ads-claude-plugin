@@ -11,6 +11,8 @@
   "days": 7
  },
  "truncated": false,
+ "events": [],
+ "events_truncated": false,
  "not_covered": [
   "LinkedIn Ads: the watch does not read LinkedIn budgets or statuses.",
   "Who made an outside change in the ad tool: Meta activities and Google change history are not read yet.",
@@ -22,7 +24,10 @@
    "provider": "meta-ads",
    "account_id": "2203948811",
    "account_name": "Saltmarsh Skincare UK",
-   "watched_since": "2026-10-02T06:00:00.000Z"
+   "watched_since": "2026-10-02T06:00:00.000Z",
+   "history_complete_since": null,
+   "history_status": "not_read",
+   "history_last_read_at": null
   }
  ],
  "changes": [
@@ -40,7 +45,8 @@
    "made_by": "outside_mora",
    "seen_after": "2026-12-01T04:00:00.000Z",
    "seen_by": "2026-12-01T10:00:00.000Z",
-   "sentence": "The daily budget of \"Night Serum - UK women 25-44\" changed from 200.00 GBP to 350.00 GBP, outside Mora."
+   "sentence": "The daily budget of \"Night Serum - UK women 25-44\" changed from 200.00 GBP to 350.00 GBP, outside Mora.",
+   "who": null
   }
  ],
  "note": "Each change was seen between two syncs (seen_after to seen_by), so its time is a range. Budgets are in each account's own currency and unit and are never added together."

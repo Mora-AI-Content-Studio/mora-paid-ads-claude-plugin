@@ -11,6 +11,8 @@
   "days": 7
  },
  "truncated": false,
+ "events": [],
+ "events_truncated": false,
  "not_covered": [
   "LinkedIn Ads: the watch does not read LinkedIn budgets or statuses.",
   "Who made an outside change in the ad tool: Meta activities and Google change history are not read yet.",

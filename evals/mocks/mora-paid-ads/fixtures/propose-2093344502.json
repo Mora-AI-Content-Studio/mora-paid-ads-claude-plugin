@@ -1,0 +1,11 @@
+{
+ "outcome": "not_proposed",
+ "verdict": "hold",
+ "proposal_id": null,
+ "campaign_url": "https://app.mora-marketer.com/campaigns/view/c~google-ads%3Ad7b3c9e2-1a4f-4b6c-8d0e-5f6a7b8c9d01%3A4829137720%3A2093344502",
+ "reasons": [
+  "Mora did not create this campaign, so it does not suggest stopping the campaign."
+ ],
+ "second_check": null,
+ "next_step": "Nothing was proposed. Tell the person why, in the reasons above, and that the campaign is unchanged."
+}

@@ -15,13 +15,19 @@
    "provider": "meta-ads",
    "account_id": "1029384756",
    "account_name": "Fernhill Coffee US",
-   "watched_since": "2026-10-02T06:00:00.000Z"
+   "watched_since": "2026-10-02T06:00:00.000Z",
+   "history_complete_since": null,
+   "history_status": "not_read",
+   "history_last_read_at": null
   },
   {
    "provider": "google-ads",
    "account_id": "4829137720",
    "account_name": "Fernhill Coffee Canada",
-   "watched_since": "2026-10-02T06:00:00.000Z"
+   "watched_since": "2026-10-02T06:00:00.000Z",
+   "history_complete_since": null,
+   "history_status": "not_read",
+   "history_last_read_at": null
   }
  ],
  "changes": [
@@ -39,7 +45,8 @@
    "made_by": "outside_mora",
    "seen_after": "2026-12-05T10:05:00.000Z",
    "seen_by": "2026-12-05T16:05:00.000Z",
-   "sentence": "The daily budget of \"Holiday Gift Subscriptions - Prospecting\" changed from $150.00 to $250.00, outside Mora."
+   "sentence": "The daily budget of \"Holiday Gift Subscriptions - Prospecting\" changed from $150.00 to $250.00, outside Mora.",
+   "who": null
   },
   {
    "provider": "google-ads",
@@ -55,7 +62,8 @@
    "made_by": "outside_mora",
    "seen_after": "2026-11-30T04:00:00.000Z",
    "seen_by": "2026-11-30T10:00:00.000Z",
-   "sentence": "\"Search - Generic Coffee Subscription\" went from PAUSED to ENABLED, outside Mora."
+   "sentence": "\"Search - Generic Coffee Subscription\" went from PAUSED to ENABLED, outside Mora.",
+   "who": null
   },
   {
    "provider": "google-ads",
@@ -71,7 +79,8 @@
    "made_by": "mora",
    "seen_after": "2026-11-28T16:00:00.000Z",
    "seen_by": "2026-11-28T22:00:00.000Z",
-   "sentence": "\"Search - Generic Coffee Subscription\" went from ENABLED to PAUSED, by Mora."
+   "sentence": "\"Search - Generic Coffee Subscription\" went from ENABLED to PAUSED, by Mora.",
+   "who": null
   },
   {
    "provider": "google-ads",
@@ -87,10 +96,13 @@
    "made_by": "outside_mora",
    "seen_after": "2026-11-18T04:00:00.000Z",
    "seen_by": "2026-11-18T10:00:00.000Z",
-   "sentence": "The daily budget of \"Search - Brand\" changed from 40.00 CAD to 55.00 CAD, outside Mora."
+   "sentence": "The daily budget of \"Search - Brand\" changed from 40.00 CAD to 55.00 CAD, outside Mora.",
+   "who": null
   }
  ],
  "truncated": false,
+ "events": [],
+ "events_truncated": false,
  "not_covered": [
   "LinkedIn Ads: the watch does not read LinkedIn budgets or statuses.",
   "Who made an outside change in the ad tool: Meta activities and Google change history are not read yet.",

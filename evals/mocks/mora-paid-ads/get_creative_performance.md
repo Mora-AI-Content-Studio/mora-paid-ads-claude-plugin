@@ -66,6 +66,18 @@
    "note": null
   }
  ],
+ "campaign_total": {
+  "currency": "USD",
+  "spend": 5397.39,
+  "impressions": 420546,
+  "clicks": 6226,
+  "results": {
+   "label": "Purchases",
+   "value": 145
+  },
+  "conversion_value": 14292.69,
+  "note": "Ad rows do not add up to their campaign's total: the ad-level figures usually run a few percent lower than the campaign's own, and results of different action types are not additive across ads. Give the campaign total and the ad figures side by side, name which is which, and never present the ad rows' sum as the campaign's figure."
+ },
  "withheld_count": 0,
  "coverage": {
   "excludes": [

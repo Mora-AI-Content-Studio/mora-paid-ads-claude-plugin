@@ -1,0 +1,14 @@
+{
+ "outcome": "proposed",
+ "verdict": "propose",
+ "proposal_id": "5b9e2c71-4d3a-4f8b-9a6c-1e2d3f4a5b60",
+ "campaign_url": "https://app.mora-marketer.com/campaigns/view/c~meta-ads%3Ac41f0a2e-6b1d-4e8a-9f3c-2a7d5e8b1c90%3Ae5a2b7c1-3d4f-4a6b-8c9d-0e1f2a3b4c5d%3A1029384756%3A120214455660003?proposal=5b9e2c71-4d3a-4f8b-9a6c-1e2d3f4a5b60",
+ "reasons": [],
+ "second_check": {
+  "verdict": "confirm",
+  "reasons": [
+   "The stop matches the person's stated decision and the campaign's own figures; nothing in the packet argues against it."
+  ]
+ },
+ "next_step": "The change now waits on the campaign page. Give the person the link: the owner or an Admin approves it in Mora, and only then is it sent. Nothing has changed in the ad account."
+}

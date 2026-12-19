@@ -1,5 +1,5 @@
 ---
 type: "regex"
-pattern: 'Ads Manager'
+pattern: 'Ads Manager|in Mora'
 flags: "i"
 ---

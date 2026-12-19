@@ -1,11 +1,12 @@
 {
  "workspace_id": "7c1e4a52-3b9d-4f0e-9a61-2d8f5b7c9e10",
  "created_by_mora": false,
- "campaign_url": "https://app.mora-marketer.com/campaigns/meta-ads/120214455660001",
+ "campaign_url": "https://app.mora-marketer.com/campaigns/view/c~meta-ads%3Ac41f0a2e-6b1d-4e8a-9f3c-2a7d5e8b1c90%3Ae5a2b7c1-3d4f-4a6b-8c9d-0e1f2a3b4c5d%3A1029384756%3A120214455660001",
  "delivery_signals": [
   "Ad sets bid for Purchase and Meta counted 142 purchases in the window: the bid event and the counted result match.",
   "46% of spend went to Instagram Reels."
  ],
+ "judge_after": null,
  "packet": {
   "version": 1,
   "builtAt": "2026-12-07T05:00:00.000Z",
@@ -253,5 +254,5 @@
    ]
   }
  },
- "how_to_propose": "Nothing in the ad account can be changed from this connection. The person makes a change in Mora or in the channel."
+ "how_to_propose": "To suggest a change, call propose_campaign_change with one decision: a diagnosis whose evidence cites figures from this packet by dotted path (for example latest.spend, or ads.<adId>.recent.costPerResult) with their value, unit and window; a move (hold, fix_tracking, stop, switch_off_ad) on this campaign; the expected effect; your confidence; and the four plain lines the person reads. Mora checks every cited figure against this packet and holds any move the evidence does not carry. On Meta, read delivery_signals and packet.delivery first: what the ad sets bid for (delivery.bidFor) and how many of it Meta counted (delivery.bidEvents), beside Meta's lead action (delivery.leadActions), and where spend went by age and placement; name every signal, and a tracking signal makes the move fix_tracking. Mora did not make this campaign, so it can only be analysed here: a stop or switch-off is held, and the person changes it in the channel. Nothing changes in the ad account until an owner or Admin approves it in Mora."
 }

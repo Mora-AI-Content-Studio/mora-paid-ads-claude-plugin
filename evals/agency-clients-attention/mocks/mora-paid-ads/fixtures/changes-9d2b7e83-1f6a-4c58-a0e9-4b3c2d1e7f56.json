@@ -11,6 +11,8 @@
   "days": 7
  },
  "truncated": false,
+ "events": [],
+ "events_truncated": false,
  "not_covered": [
   "LinkedIn Ads: the watch does not read LinkedIn budgets or statuses.",
   "Who made an outside change in the ad tool: Meta activities and Google change history are not read yet.",
@@ -22,7 +24,10 @@
    "provider": "google-ads",
    "account_id": "7711002233",
    "account_name": "Brightwell Pet Supply",
-   "watched_since": "2026-10-02T06:00:00.000Z"
+   "watched_since": "2026-10-02T06:00:00.000Z",
+   "history_complete_since": null,
+   "history_status": "not_read",
+   "history_last_read_at": null
   }
  ],
  "changes": [],

@@ -60,7 +60,8 @@
      "last_event_at": "2026-12-07T03:58:00.000Z",
      "activity_state": "receiving",
      "event_status": "Receiving: last fired 2026-12-07.",
-     "activity_checked_at": "2026-12-07T04:12:00.000Z"
+     "activity_checked_at": "2026-12-07T04:12:00.000Z",
+     "signal": null
     }
    ],
    "note": "Custom conversions carry name, type and status only; no campaign association, attribution window or value is stored. Conversions API health and event match quality are not tracked."
