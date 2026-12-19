@@ -1,27 +1,27 @@
 ---
 name: mora-paid-setup
-description: "This skill should be used when the user asks how to connect Mora AI - Paid Ads, why Mora's ad reporting tools are missing, how to connect a Meta, Google or LinkedIn ad account to Mora, what this plugin can read from an ad account, or what to ask it first. It walks through the sign-in and its ad reporting line, connecting an ad account in Mora, and a first read of what is connected. Not for the ad library, brand or boards (the separate Mora AI plugin) or for reading results (ad-account-check, paid-performance-overview)."
+description: "This skill should be used when the user asks how to connect Mora AI for Paid Ads, why Mora's ad reporting tools are missing, how to connect a Meta, Google or LinkedIn ad account to Mora, what this plugin can read from an ad account, or what to ask it first. It walks through the sign-in and its ad reporting line, connecting an ad account in Mora, and a first read of what is connected. Not for the ad library, brand or boards (the separate Mora AI plugin) or for reading results (ad-account-check, paid-performance-overview)."
 ---
 
-# Connect Mora AI - Paid Ads
+# Connect Mora AI for Paid Ads
 
-Mora AI - Paid Ads lets Claude read the Meta, Google and LinkedIn ad accounts a person has connected in Mora (mora-marketer.com) and answer with the figures behind each point. It reads only. Nothing in an ad account is changed from Claude: no budget, bid, keyword or on/off change, and no spending.
+Mora AI for Paid Ads lets Claude read the Meta, Google and LinkedIn ad accounts a person has connected in Mora (mora-marketer.com) and answer with the figures behind each point. It reads, with two exceptions: it can propose stopping a campaign or switching off an ad, which happens only after a workspace owner or admin approves it in Mora, and it can send Mora's team a note when an answer looks wrong. It never changes a budget, bid, keyword or audience, never switches anything on, and never spends money.
 
 ## Step 1: connect the plugin
 
 When `get_paid_campaign_performance` is not available in the chat, this plugin's connector is not connected. (`list_workspaces` alone does not prove it: the separate Mora AI plugin has that tool too.) Say so in one line, then give the step for their app:
 
-- **Claude on the web, Desktop or Cowork:** open **Customize** > **Plugins** > **Mora AI - Paid Ads** and select **Connect** under **Connectors**. If the plugin is not installed, install it from Claude's plugin directory first.
-- **Claude Code:** run `/mcp`, select the Mora AI - Paid Ads server and sign in.
+- **Claude on the web, Desktop or Cowork:** open **Customize** > **Plugins** > **Mora AI for Paid Ads** and select **Connect** under **Connectors**. If the plugin is not installed, add Mora AI's marketplace first: **Customize** > **Plugins** > **Add** > **Add marketplace**, paste `mora-marketer/plugins`, then add **Mora AI for Paid Ads**.
+- **Claude Code:** run `/mcp`, select the Mora AI for Paid Ads server and sign in. If the plugin is not installed: `/plugin marketplace add mora-marketer/plugins`, then `/plugin install mora-paid-ads@mora-ai`.
 
 Mora's sign-in opens in the browser. Walk the person through it:
 
 1. Sign in, or create a free account. A new account selects **Create workspace and continue**.
 2. **Choose workspaces:** with one workspace, Mora uses it without asking. With several, tick each brand or client Claude may read and select **Continue**. Claude cannot see a workspace left unticked.
-3. **Review access:** leave **Also read ad reporting** ticked. It is ticked already and only reads. Every other line starts unticked. This plugin uses only one of them: **Report answers that look wrong**, which lets Claude send Mora's team a note when an answer looks wrong. The rest are for other Mora connections.
+3. **Review access:** leave **Also read ad reporting** ticked. It is ticked already and only reads. Every other line starts unticked. This plugin uses two of them: **Propose stopping campaigns and switching off ads**, which lets Claude propose a stop for an owner or admin to approve in Mora, and **Report answers that look wrong**, which lets Claude send Mora's team a note when an answer looks wrong. Both are optional. The rest are for other Mora connections.
 4. Select **Allow**. No API key or token is ever pasted.
 
-Address, for anyone adding it by hand: `https://app.mora-marketer.com/api/mcp?profile=paid`
+Address, for anyone adding it by hand: `https://app.mora-marketer.com/api/mcp/paid-ads`
 
 ## Step 2: connect an ad account in Mora
 
@@ -47,9 +47,8 @@ The server also offers two named prompts, `ad_account_check` and `search_terms_r
 
 ## What this plugin cannot do
 
-- Change, pause, publish or spend anything in an ad account.
+- Change a budget, bid, keyword or audience, switch anything on, publish, or spend anything in an ad account. Stopping a campaign or switching off an ad is only proposed, and waits for a workspace owner or admin to approve it in Mora.
 - Read organic posts, the brand profile, products or audiences, judge a landing page, or make ads. The separate Mora AI plugin (`mora`) covers the ad library, the brand and boards.
-- Say who a campaign reached by job title, seniority or company size. On Meta, one campaign's review carries spend by age and placement.
 
 ## Windows the tools accept
 

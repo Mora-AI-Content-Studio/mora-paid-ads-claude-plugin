@@ -9,7 +9,7 @@ In Cowork and Claude Code, hand this to the portfolio-analyst agent in the foreg
 
 ## First run
 
-- **Mora AI - Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora AI - Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure until it is connected.
+- **Mora AI for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora AI for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure until it is connected.
 - **Only one workspace:** say so and run the paid-performance-overview skill's weekly shape for it instead.
 - **A workspace with no ad account connected:** put it under **Not read** with the reason, and carry on with the rest. The tool's note carries a connect link; list it beside that workspace.
 - **A 403 asking for ad reporting:** not a failure. The connection was approved without **Also read ad reporting**. The person reconnects Mora and ticks that line on Mora's sign-in page (it only reads), then selects **Allow**; if the app opens Mora's sign-in by itself, they tick it there. Then retry once. If a workspace the person expected is missing or refused, it was not ticked for Claude at sign-in; to add it, the person reconnects Mora and ticks it.

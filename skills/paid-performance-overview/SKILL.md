@@ -9,7 +9,7 @@ The first question most people ask: how are the ads doing. Answer it with one sh
 
 ## First run
 
-- **Mora AI - Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora AI - Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure until it is connected.
+- **Mora AI for Paid Ads not connected** (no `get_paid_campaign_performance` tool in this chat): say so in one line: open **Customize** > **Plugins** > **Mora AI for Paid Ads** and select **Connect** under **Connectors** (in Claude Code, run `/mcp`). The mora-paid-setup skill has the full steps. Give no figure until it is connected.
 - **Several workspaces:** call `list_workspaces` and use the one the person named; ask when unsure. For every client at once, use the client-portfolio skill.
 - **No ad account connected in Mora:** the tool's note carries a link per channel to connect one in Mora (Settings > Connections, with the right workspace chosen first). Pass the link on. If the person asked what the ads earned and a Shopify store is connected, step 5 still works without an ad account; otherwise stop.
 - **A 403 asking for ad reporting:** not a failure. The connection was approved without **Also read ad reporting**. The person reconnects Mora and ticks that line on Mora's sign-in page (it only reads), then selects **Allow**; if the app opens Mora's sign-in by itself, they tick it there. Then retry the same call once. Give no figure until then.
@@ -40,8 +40,8 @@ For "this week", a weekly briefing or a Monday summary, after the steps above lo
 ## What this cannot do
 
 - Organic posts are not read on this connection. Say the overview covers paid alone.
-- Who a campaign reached by job title, seniority or company size is not read here. On Meta, the ad-account-check skill reads one campaign's spend by age and placement.
-- Nothing is changed in any ad account. Name where the person makes each change (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+- Who a campaign reached is not part of the overview. When asked, `get_paid_audience_delivery` reads it for Meta and LinkedIn campaigns (not Google).
+- Nothing is changed from the overview. Name where the person makes each change (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager); stopping a campaign or switching off an ad can be proposed with `propose_campaign_change`, for a workspace owner or admin to approve in Mora.
 
 ## Rules
 
