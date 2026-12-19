@@ -10,6 +10,8 @@ Repository: https://github.com/mora-marketer/mora-paid-ads-claude-plugin
   proposal to stop a campaign or switch off an ad, which waits for a workspace owner or admin to approve it in Mora.
   Copies on the older address get the same 20 tools from Mora's server.
 - Links follow the GitHub organization's new name, `mora-marketer`.
+- The skills and the account analyst say what 0.2.0 can do: who a Meta or LinkedIn campaign reached, a LinkedIn
+  campaign's setup, and proposing a stop for an owner's approval, instead of calling those out of reach.
 
 ## 0.1.2 (2026-12-14)
 

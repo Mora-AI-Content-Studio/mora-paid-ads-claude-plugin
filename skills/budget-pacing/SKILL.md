@@ -29,7 +29,7 @@ Use the monthly budgets the person gave, per channel and currency. Mora does not
 
 ## What this cannot do
 
-- Change a budget or pause a campaign. Name where the person does it (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+- Change a budget. Name where the person does it (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager). To stop an overspending campaign, `propose_campaign_change` proposes the stop; it happens only after a workspace owner or admin approves it in Mora.
 - Know a planned spend shift later in the month. The projection assumes the daily rate so far continues; say so.
 
 ## Rules

@@ -5,7 +5,7 @@ description: "This skill should be used when the user asks how to connect Mora A
 
 # Connect Mora AI for Paid Ads
 
-Mora AI for Paid Ads lets Claude read the Meta, Google and LinkedIn ad accounts a person has connected in Mora (mora-marketer.com) and answer with the figures behind each point. It reads only. Nothing in an ad account is changed from Claude: no budget, bid, keyword or on/off change, and no spending.
+Mora AI for Paid Ads lets Claude read the Meta, Google and LinkedIn ad accounts a person has connected in Mora (mora-marketer.com) and answer with the figures behind each point. It reads, with two exceptions: it can propose stopping a campaign or switching off an ad, which happens only after a workspace owner or admin approves it in Mora, and it can send Mora's team a note when an answer looks wrong. It never changes a budget, bid, keyword or audience, never switches anything on, and never spends money.
 
 ## Step 1: connect the plugin
 
@@ -18,7 +18,7 @@ Mora's sign-in opens in the browser. Walk the person through it:
 
 1. Sign in, or create a free account. A new account selects **Create workspace and continue**.
 2. **Choose workspaces:** with one workspace, Mora uses it without asking. With several, tick each brand or client Claude may read and select **Continue**. Claude cannot see a workspace left unticked.
-3. **Review access:** leave **Also read ad reporting** ticked. It is ticked already and only reads. Every other line starts unticked. This plugin uses only one of them: **Report answers that look wrong**, which lets Claude send Mora's team a note when an answer looks wrong. The rest are for other Mora connections.
+3. **Review access:** leave **Also read ad reporting** ticked. It is ticked already and only reads. Every other line starts unticked. This plugin uses two of them: **Propose stopping campaigns and switching off ads**, which lets Claude propose a stop for an owner or admin to approve in Mora, and **Report answers that look wrong**, which lets Claude send Mora's team a note when an answer looks wrong. Both are optional. The rest are for other Mora connections.
 4. Select **Allow**. No API key or token is ever pasted.
 
 Address, for anyone adding it by hand: `https://app.mora-marketer.com/api/mcp/paid-ads`
@@ -47,9 +47,8 @@ The server also offers two named prompts, `ad_account_check` and `search_terms_r
 
 ## What this plugin cannot do
 
-- Change, pause, publish or spend anything in an ad account.
+- Change a budget, bid, keyword or audience, switch anything on, publish, or spend anything in an ad account. Stopping a campaign or switching off an ad is only proposed, and waits for a workspace owner or admin to approve it in Mora.
 - Read organic posts, the brand profile, products or audiences, judge a landing page, or make ads. The separate Mora AI plugin (`mora`) covers the ad library, the brand and boards.
-- Say who a campaign reached by job title, seniority or company size. On Meta, one campaign's review carries spend by age and placement.
 
 ## Windows the tools accept
 

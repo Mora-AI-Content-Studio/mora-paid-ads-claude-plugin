@@ -47,7 +47,7 @@ If a tool says no ad account is connected, return the connect link from its note
 
 ## What you cannot read
 
-Who a campaign reached by job title, seniority, company size or gender, a LinkedIn campaign's targeting setup, organic posts, or whether a landing page carries an ad's offer. Say so when the task asks for them. On Meta, one campaign's review does carry spend by age and placement.
+Organic posts, whether a landing page carries an ad's offer, and who a Google campaign reached. Say so when the task asks for them. Who a Meta or LinkedIn campaign reached comes from `get_paid_audience_delivery`, and a LinkedIn campaign's targeting setup from `get_linkedin_campaign_setup`. You only read: you never propose a change; if one is warranted, say so in the readout and leave the proposal to the main conversation.
 
 ## Rules
 

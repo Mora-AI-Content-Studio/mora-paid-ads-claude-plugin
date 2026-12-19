@@ -40,8 +40,8 @@ For "this week", a weekly briefing or a Monday summary, after the steps above lo
 ## What this cannot do
 
 - Organic posts are not read on this connection. Say the overview covers paid alone.
-- Who a campaign reached by job title, seniority or company size is not read here. On Meta, the ad-account-check skill reads one campaign's spend by age and placement.
-- Nothing is changed in any ad account. Name where the person makes each change (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager).
+- Who a campaign reached is not part of the overview. When asked, `get_paid_audience_delivery` reads it for Meta and LinkedIn campaigns (not Google).
+- Nothing is changed from the overview. Name where the person makes each change (Meta Ads Manager, Google Ads, LinkedIn Campaign Manager); stopping a campaign or switching off an ad can be proposed with `propose_campaign_change`, for a workspace owner or admin to approve in Mora.
 
 ## Rules
 
