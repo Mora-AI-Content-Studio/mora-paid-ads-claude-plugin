@@ -2,7 +2,7 @@
 
 Ask how your Meta, Google and LinkedIn ads did this week or this month and get each channel's spend, results, cost per result and ROAS against the period before, in its own currency. It finds Google search terms that spent without a conversion, Google campaigns held back by budget, and budget or on/off changes on Meta and Google, and sets each Meta ad's opening line and offer beside its results. Money is never added across currencies.
 
-Every tool reads, apart from an optional note to Mora's team when an answer looks wrong. Nothing in your ad account is changed from Claude.
+Every tool reads, apart from two. Claude can propose stopping a campaign or switching off an ad, and nothing changes until a workspace owner or admin approves it in Mora. It can also send Mora's team a note when an answer looks wrong. It never changes a budget, bid or audience, and never spends money.
 
 ## What you can ask
 
@@ -25,7 +25,7 @@ Two reads work before any ad account is connected: which ad tags a public page c
 **Claude Code.** Add Mora AI's plugin marketplace, then install the plugin:
 
 ```
-/plugin marketplace add Mora-AI-Content-Studio/mora-plugins
+/plugin marketplace add mora-marketer/plugins
 /plugin install mora-paid-ads@mora-ai
 ```
 
@@ -33,20 +33,21 @@ Claude Code doesn't update plugins from marketplaces outside Anthropic's own by 
 `/plugin marketplace update mora-ai`, or turn on auto-update for `mora-ai` under `/plugin` > **Marketplaces**.
 
 **Claude on the web, Desktop and Cowork.** Open **Customize** > **Plugins** > **Add** > **Add marketplace**, paste
-`Mora-AI-Content-Studio/mora-plugins`, add **Mora AI for Paid Ads**, then select **Connect** under **Connectors**.
+`mora-marketer/plugins`, add **Mora AI for Paid Ads**, then select **Connect** under **Connectors**.
 
 Mora's sign-in opens in your browser. With several workspaces, tick the ones Claude may read and select **Continue**;
 with one, Mora uses it. On **Review access**, leave **Also read ad reporting** ticked. The other lines start unticked
-and this plugin needs none of them, except **Report answers that look wrong** if you want Claude to be able to tell
+and this plugin needs none of them, except **Propose stopping campaigns and switching off ads** if you want Claude to
+be able to propose a stop for your approval, and **Report answers that look wrong** if you want it to be able to tell
 Mora's team about a wrong answer. Then select **Allow**. No API key or token is pasted anywhere.
 
-**Pick this or Mora, not both.** The [Mora plugin](https://github.com/Mora-AI-Content-Studio/mora-claude-plugin)
+**Pick this or Mora, not both.** The [Mora plugin](https://github.com/mora-marketer/mora-claude-plugin)
 already includes every paid report here, plus your brand, posts and the ad library. Install this one if you only want
 paid reporting.
 
 This repository is also a marketplace on its own (`/plugin install mora-paid-ads --marketplace
-Mora-AI-Content-Studio/mora-paid-ads-claude-plugin`). The connector address, for adding it by hand:
-`https://app.mora-marketer.com/api/mcp?profile=paid`.
+mora-marketer/mora-paid-ads-claude-plugin`). The connector address, for adding it by hand:
+`https://app.mora-marketer.com/api/mcp/paid-ads`.
 
 ## Skills
 
@@ -64,13 +65,13 @@ Each skill is a workflow Claude follows with Mora's tools. Open one to read exac
 | [Tracking check](skills/tracking-check/SKILL.md) | `/mora-paid-ads:tracking-check` | Pixel and tags on the site, and conversion setup in each account |
 | [Client portfolio](skills/client-portfolio/SKILL.md) | `/mora-paid-ads:client-portfolio` | One row per client workspace, with the ones that need attention |
 
-In Cowork and Claude Code the plugin also adds two agents: `paid-account-analyst` (one brand's accounts, in depth) and `portfolio-analyst` (every client workspace). Neither can run commands or edit files, and both are told to only read. Nothing in an ad account can be changed on this connection; the only write it carries is the note to Mora's team when an answer looks wrong.
+In Cowork and Claude Code the plugin also adds two agents: `paid-account-analyst` (one brand's accounts, in depth) and `portfolio-analyst` (every client workspace). Neither can run commands or edit files, and both are told to only read. On this connection nothing in an ad account changes unless a workspace owner or admin approves a proposal in Mora.
 
-The 15 tools behind these skills, what the plugin sends and fetches, and common questions: [docs/tools-and-data.md](docs/tools-and-data.md).
+The 20 tools behind these skills, what the plugin sends and fetches, and common questions: [docs/tools-and-data.md](docs/tools-and-data.md).
 
 ## What it never does
 
-- Change, pause or switch on a campaign, ad set or ad.
+- Change, pause or switch on a campaign, ad set or ad by itself. It can only propose stopping a campaign or switching off an ad, which waits for a workspace owner or admin to approve it in Mora.
 - Change a budget, bid, keyword, negative keyword or audience.
 - Spend money or publish anything.
 - Add money across currencies, or add results, conversions or ROAS across channels. Within one currency, a total of spend across channels is given once and labelled as a total.
@@ -82,4 +83,4 @@ It also does not read organic posts or your brand profile, does not check whethe
 
 Setup guide: https://www.mora-marketer.com/help/ai-assistants/connect-claude-to-mora. Support: support@mora-marketer.com. See also [docs/tools-and-data.md](docs/tools-and-data.md), [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
-This repository (https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugin) holds the connector settings, skills and agents. The server runs inside Mora and is not published here. MIT licensed.
+This repository (https://github.com/mora-marketer/mora-paid-ads-claude-plugin) holds the connector settings, skills and agents. The server runs inside Mora and is not published here. MIT licensed.

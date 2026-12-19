@@ -1,14 +1,14 @@
 {
   "name": "mora-paid-ads",
   "displayName": "Mora AI for Paid Ads",
-  "version": "0.1.2",
-  "description": "Ask how your Meta, Google and LinkedIn ads did this week or this month and get each channel's spend, results, cost per result and ROAS against the period before, in its own currency. It finds Google search terms that spent without a conversion, Google campaigns held back by budget, and budget or on/off changes on Meta and Google, and sets each Meta ad's opening line and offer beside its results.",
+  "version": "0.2.0",
+  "description": "Ask how your Meta, Google and LinkedIn ads did this week or this month and get each channel's spend, results, cost per result and ROAS against the period before, in its own currency. It finds Google search terms that spent without a conversion, Google campaigns held back by budget, and budget or on/off changes on Meta and Google, and sets each Meta ad's opening line and offer beside its results. It can propose stopping a campaign or switching off an ad, which happens only after a workspace owner or admin approves it in Mora.",
   "author": {
     "name": "Mora AI",
     "url": "https://www.mora-marketer.com"
   },
   "homepage": "https://www.mora-marketer.com",
-  "repository": "https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugin",
+  "repository": "https://github.com/mora-marketer/mora-paid-ads-claude-plugin",
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.mora-marketer.com/legal/privacy-policy",

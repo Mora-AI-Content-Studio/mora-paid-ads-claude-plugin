@@ -1,10 +1,19 @@
 # Changelog
 
-Repository: https://github.com/Mora-AI-Content-Studio/mora-paid-ads-claude-plugin
+Repository: https://github.com/mora-marketer/mora-paid-ads-claude-plugin
+
+## 0.2.0 (2026-12-18)
+
+- Connects to `https://app.mora-marketer.com/api/mcp/paid-ads`, the same address as the "Mora AI - Paid Ads"
+  connector, so the two share one sign-in. It lists 20 tools: the 15 before, plus who a campaign reached, a LinkedIn
+  campaign's stored setup, one question asked of Meta or Google directly, a fresh read of an ad account, and a
+  proposal to stop a campaign or switch off an ad, which waits for a workspace owner or admin to approve it in Mora.
+  Copies on the older address get the same 20 tools from Mora's server.
+- Links follow the GitHub organization's new name, `mora-marketer`.
 
 ## 0.1.2 (2026-12-14)
 
-- Install from Mora AI's plugin marketplace, `Mora-AI-Content-Studio/mora-plugins` (`/plugin install mora-paid-ads@mora-ai`), in Claude Code and the Claude app. The README and the setup skill no longer send people to Claude's directory, which doesn't list this plugin.
+- Install from Mora AI's plugin marketplace, `mora-marketer/plugins` (`/plugin install mora-paid-ads@mora-ai`), in Claude Code and the Claude app. The README and the setup skill no longer send people to Claude's directory, which doesn't list this plugin.
 - The README links each skill, says to pick this plugin or Mora (which includes these reports), and moves the tool list, what the plugin sends and the questions to `docs/tools-and-data.md`.
 
 ## 0.1.1 (2026-12-11)

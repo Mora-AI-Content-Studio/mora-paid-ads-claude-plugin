@@ -11,8 +11,8 @@ Mora AI for Paid Ads lets Claude read the Meta, Google and LinkedIn ad accounts 
 
 When `get_paid_campaign_performance` is not available in the chat, this plugin's connector is not connected. (`list_workspaces` alone does not prove it: the separate Mora AI plugin has that tool too.) Say so in one line, then give the step for their app:
 
-- **Claude on the web, Desktop or Cowork:** open **Customize** > **Plugins** > **Mora AI for Paid Ads** and select **Connect** under **Connectors**. If the plugin is not installed, add Mora AI's marketplace first: **Customize** > **Plugins** > **Add** > **Add marketplace**, paste `Mora-AI-Content-Studio/mora-plugins`, then add **Mora AI for Paid Ads**.
-- **Claude Code:** run `/mcp`, select the Mora AI for Paid Ads server and sign in. If the plugin is not installed: `/plugin marketplace add Mora-AI-Content-Studio/mora-plugins`, then `/plugin install mora-paid-ads@mora-ai`.
+- **Claude on the web, Desktop or Cowork:** open **Customize** > **Plugins** > **Mora AI for Paid Ads** and select **Connect** under **Connectors**. If the plugin is not installed, add Mora AI's marketplace first: **Customize** > **Plugins** > **Add** > **Add marketplace**, paste `mora-marketer/plugins`, then add **Mora AI for Paid Ads**.
+- **Claude Code:** run `/mcp`, select the Mora AI for Paid Ads server and sign in. If the plugin is not installed: `/plugin marketplace add mora-marketer/plugins`, then `/plugin install mora-paid-ads@mora-ai`.
 
 Mora's sign-in opens in the browser. Walk the person through it:
 
@@ -21,7 +21,7 @@ Mora's sign-in opens in the browser. Walk the person through it:
 3. **Review access:** leave **Also read ad reporting** ticked. It is ticked already and only reads. Every other line starts unticked. This plugin uses only one of them: **Report answers that look wrong**, which lets Claude send Mora's team a note when an answer looks wrong. The rest are for other Mora connections.
 4. Select **Allow**. No API key or token is ever pasted.
 
-Address, for anyone adding it by hand: `https://app.mora-marketer.com/api/mcp?profile=paid`
+Address, for anyone adding it by hand: `https://app.mora-marketer.com/api/mcp/paid-ads`
 
 ## Step 2: connect an ad account in Mora
 

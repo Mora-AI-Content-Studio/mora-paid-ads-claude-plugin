@@ -4,7 +4,7 @@ The reference behind the [README](../README.md): every tool the plugin's connect
 
 ## What Claude can read
 
-The connector address lists 15 tools. Every one reads, apart from the note to Mora's team.
+The connector address lists 20 tools. Every one reads, apart from the proposal to stop a campaign and the note to Mora's team.
 
 | Tool | What it answers |
 | --- | --- |
@@ -22,6 +22,11 @@ The connector address lists 15 tools. Every one reads, apart from the note to Mo
 | `get_conversion_setup` | Conversion tracking set up in each ad account |
 | `check_site_tracking` | Which ad tags a public page carries (no ad account needed) |
 | `get_revenue_attribution` | Shopify revenue by channel (no ad account needed) |
+| `get_paid_audience_delivery` | Who a Meta or LinkedIn campaign reached: age, gender, seniority, industry, job function, company size |
+| `get_linkedin_campaign_setup` | How one LinkedIn campaign was built: its targeting and settings as stored |
+| `query_ad_insights` | One question asked of Meta or Google directly, for a date range, breakdown or attribution window Mora hasn't stored |
+| `refresh_ad_account` | Asks Mora to read a connected ad account again now, so a new campaign shows up (limited to a few reads a day) |
+| `propose_campaign_change` | Proposes stopping a campaign or switching off an ad; nothing changes until a workspace owner or admin approves it in Mora |
 | `send_mora_feedback` | Sends Mora's team a note when an answer looks wrong |
 
 The server also offers two prompts, `ad_account_check` and `search_terms_review`. Developer details: https://www.mora-marketer.com/developers/mcp
@@ -35,6 +40,8 @@ The plugin is Markdown and JSON. It runs no code on your computer. Everything go
 | Each tool call's inputs (workspace, channel, dates, campaign) | Mora's server                                                             | Each time Claude calls a Mora tool                |
 | A web address you give, or your workspace's website           | Mora fetches that one public page (`check_site_tracking`)                 | When Claude checks a site's tracking              |
 | A note that an answer looked wrong                            | Mora's team (`send_mora_feedback`), with emails and phone numbers removed | Only when you ask Claude to report a wrong answer |
+| A question for Meta or Google                                 | Mora asks the ad platform once, with your connected account (`query_ad_insights`) | When the stored figures can't answer it |
+| A proposal to stop a campaign or switch off an ad             | Mora, where a workspace owner or admin approves or declines it (`propose_campaign_change`) | Only when you ask for one |
 
 What comes back is your own account's data: campaign figures, search terms, conversion setup, change history and, with a Shopify store connected, revenue by channel. Mora's privacy policy: https://www.mora-marketer.com/legal/privacy-policy
 
