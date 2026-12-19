@@ -137,3 +137,11 @@ Found and not changed:
 ### Spend
 
 $8.78: the before run $3.48 and the two-arm run $5.30. No picture or video was generated.
+
+## Revision 9 (19 Dec 2026): 0.2.1 descriptions (marketplace 6fb796a)
+
+Merged marketplace 6fb796a (ad-account-check triggers on stop/pause and on who a campaign reached). Three runs each,
+single arm: stop-made-by-mora 3/3, pacing-stop-overspend 3/3 (the stop asked on a campaign Mora did not make names
+Ads Manager, no proposal), audience-linkedin-reached 2/3 (one judge fail on reached-and-google-gap, votes FAIL FAIL
+PASS), linkedin-setup-vs-reached 3/3. Traces kept for one run of stop-made-by-mora, audience-linkedin-reached and
+linkedin-setup-vs-reached: each loaded mora-paid-ads:ad-account-check, which none did on 0.2.0. Cost $2.58.
