@@ -1,0 +1,2893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eval report — mora-paid-ads v0.1.3</title>
+</head>
+<body>
+<style>
+:root{--plane:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a64;--hairline:rgba(11,11,11,.10);--grid:#e1e0d9;--inset:rgba(11,11,11,.04);--accent:#2a78d6;--base-fill:#6b6a64;--delta-good:#006300;--good:#067d06;--warning:#8a6100;--critical:#d03b3b;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{--plane:#0d0d0d;--surface:#1a1a19;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#898781;--hairline:rgba(255,255,255,.10);--grid:#2c2c2a;--inset:rgba(255,255,255,.05);--accent:#3987e5;--base-fill:#898781;--delta-good:#0ca30c;--good:#0ca30c;--warning:#fab219;--critical:#e06c6c;color-scheme:dark}}
+:root[data-theme="dark"]{--plane:#0d0d0d;--surface:#1a1a19;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#898781;--hairline:rgba(255,255,255,.10);--grid:#2c2c2a;--inset:rgba(255,255,255,.05);--accent:#3987e5;--base-fill:#898781;--delta-good:#0ca30c;--good:#0ca30c;--warning:#fab219;--critical:#e06c6c;color-scheme:dark}
+:root[data-theme="light"]{--plane:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a64;--hairline:rgba(11,11,11,.10);--grid:#e1e0d9;--inset:rgba(11,11,11,.04);--accent:#2a78d6;--base-fill:#6b6a64;--delta-good:#006300;--good:#067d06;--warning:#8a6100;--critical:#d03b3b;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--ink);
+  font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:40px 24px 64px;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+header h1{margin:2px 0 0;font-size:24px;font-weight:600;line-height:1.25;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;color:var(--ink-2);font-size:13px}
+.meta .num{font-variant-numeric:tabular-nums lining-nums}
+.banner{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;
+  border:1px solid var(--hairline);background:var(--surface);font-size:13px}
+.banner .chip-warn{color:var(--warning);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--hairline);border-radius:10px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:4px}
+.tile .label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.tile .value{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums lining-nums;line-height:1.1}
+.tile.hero .value{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:48px}
+.tile .sub{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tile .value.delta-pos{color:var(--delta-good)}
+.tile .value.delta-neg{color:var(--critical)}
+.toolbar{display:flex;gap:8px;justify-content:flex-end}
+.toolbar button{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--hairline);border-radius:6px;padding:4px 10px;cursor:pointer}
+.toolbar button:hover{color:var(--ink)}
+.toolbar button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.case{background:var(--surface);border:1px solid var(--hairline);border-radius:10px;padding:18px 20px;
+  display:flex;flex-direction:column;gap:10px}
+.case-regressed{border-left:3px solid var(--critical)}
+.verdict{margin:6px 0 0;font-size:15px}
+.verdict .delta{font-size:15px}
+.flag{font-size:11px;font-weight:600;color:var(--warning);white-space:nowrap}
+.star{color:var(--warning);font-size:.45em;vertical-align:super;line-height:0;cursor:help}
+.legend summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.legend-list{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink-2)}
+.case-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.case-head h2{margin:0;font-size:16px;font-weight:600}
+.case-head .spacer{flex:1}
+.case-score{font-size:15px;font-weight:600}
+.mono{font:12px "SF Mono",ui-monospace,Menlo,Consolas,monospace}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.muted{color:var(--ink-3);font-size:12px}
+.meter{display:inline-block;position:relative;width:120px;height:6px;border-radius:4px;background:var(--grid);
+  vertical-align:middle}
+.meter>span{display:block;height:100%;border-radius:4px;max-width:100%}
+.meter .tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink-3);border-radius:1px}
+.m-accent>span{background:var(--accent)}
+.m-base>span{background:var(--base-fill)}
+.delta{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.delta-pos{color:var(--delta-good)}
+.delta-neg{color:var(--critical)}
+.delta-zero{color:var(--ink-3)}
+details.section{border-top:1px solid var(--grid);padding-top:10px}
+details.section>summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--ink-2);list-style-position:outside;margin-left:2px}
+details.section>summary:hover{color:var(--ink)}
+details.section[open]>summary{margin-bottom:8px}
+.md{display:flex;flex-direction:column;gap:8px;background:var(--inset);border-radius:8px;
+  padding:12px 14px;overflow-wrap:break-word}
+.md>:first-child{margin-top:0}
+.md h1,.md h2,.md h3,.md h4,.md h5,.md h6{margin:4px 0 0;font-size:1em;font-weight:600;line-height:1.3}
+.md p,.md ul,.md ol,.md blockquote,.md table,.md pre,.md hr{margin:0}
+.md ul,.md ol{display:flex;flex-direction:column;gap:4px;padding-left:20px}
+.md blockquote{border-left:2px solid var(--hairline);padding-left:10px;color:var(--ink-2)}
+.md :not(pre)>code{background:var(--inset);padding:1px 4px;border-radius:4px;
+  font:.92em "SF Mono",ui-monospace,Menlo,Consolas,monospace}
+.md pre{background:var(--inset);border:1px solid var(--hairline);padding:10px 12px;border-radius:6px;
+  overflow-x:auto;font:12px/1.5 "SF Mono",ui-monospace,Menlo,Consolas,monospace}
+.md pre code{background:none;padding:0;font:inherit}
+.md table{width:100%;border-collapse:collapse}
+.md th,.md td{padding:5px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--grid)}
+.md th{font-weight:600;color:var(--ink-2)}
+.md a{color:var(--accent);text-decoration:none}
+.md a:hover{text-decoration:underline}
+.grader-def{display:flex;flex-direction:column;gap:6px;padding:8px 0}
+.grader-def+.grader-def{border-top:1px solid var(--grid)}
+.grader-def-head{display:flex;align-items:baseline;gap:8px}
+.grader-name{font:13px "SF Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+.badge{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);
+  border:1px solid var(--hairline);border-radius:999px;padding:1px 8px}
+.config{display:flex;flex-direction:column;gap:2px;background:var(--inset);border-radius:8px;padding:10px 14px}
+.config code{font:12px "SF Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.arm{display:flex;flex-direction:column;gap:8px;padding:6px 0}
+.arm+.arm{border-top:1px dashed var(--grid);margin-top:4px;padding-top:12px}
+.arm-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.arm-label{font-size:13px;font-weight:600}
+.run{border:1px solid var(--grid);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.run-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.run-title{font-size:12px;font-weight:600;color:var(--ink-2)}
+.run-error .explanation{color:var(--ink-2)}
+.note{font-size:12px;color:var(--ink-2)}
+.graders{display:flex;flex-direction:column;gap:4px}
+details.grader{border-radius:6px}
+details.grader>summary{cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:3px 4px;
+  border-radius:6px;list-style:none}
+details.grader>summary::-webkit-details-marker{display:none}
+details.grader>summary::before{content:'▸';font-size:10px;color:var(--ink-3);flex:none;
+  transition:transform .12s ease}
+details.grader[open]>summary::before{transform:rotate(90deg)}
+details.grader>summary:hover{background:var(--inset)}
+details.grader>summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.grader-body{padding:6px 8px 8px 24px;display:flex;flex-direction:column;gap:6px}
+.chip{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.chip-pass{color:var(--good);border:1px solid currentColor}
+.chip-fail{color:var(--critical);border:1px solid currentColor}
+.chip.chip-warn{color:var(--warning);border:1px solid currentColor}
+.explanation{margin:0;font-size:13px;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:break-word}
+.kv{display:flex;gap:8px;font-size:12px;color:var(--ink-3)}
+.votes{font-variant-numeric:tabular-nums;letter-spacing:.1em}
+pre.evidence{margin:0;background:var(--inset);border:1px solid var(--hairline);border-radius:6px;
+  padding:8px 10px;overflow-x:auto;max-height:320px;
+  font:12px/1.5 "SF Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:break-word}
+footer{color:var(--ink-3);font-size:12px;text-align:center;padding-top:8px}
+@media (prefers-reduced-motion:no-preference){
+  details.grader>summary,.toolbar button{transition:background .12s ease,color .12s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  details.grader>summary::before{transition:none}
+}
+@media print{
+  :root,:root[data-theme="dark"],:root[data-theme="light"]{--plane:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a64;--hairline:rgba(11,11,11,.10);--grid:#e1e0d9;--inset:rgba(11,11,11,.04);--accent:#2a78d6;--base-fill:#6b6a64;--delta-good:#006300;--good:#067d06;--warning:#8a6100;--critical:#d03b3b;color-scheme:light}
+  body{background:#fff}
+  .toolbar{display:none}
+  .case,.run,.grader-def{break-inside:avoid}
+  pre.evidence{max-height:none}
+}
+</style>
+<div class="wrap">
+<header>
+<div class="eyebrow">Plugin eval report</div>
+<h1>mora-paid-ads v0.1.3</h1>
+
+<div class="meta">
+<span class="mono">.</span>
+<span>Claude Code v2.1.351</span>
+<span class="num">2026-12-17 20:45 UTC</span>
+<span class="num">1m 35s</span>
+<span class="num">$3.51</span>
+<span class="num">27 runs</span>
+<span class="num">6 in flight</span>
+
+<span>model claude-sonnet-5-5</span>
+<span>judge claude-haiku-5-5</span>
+<span class="num">threshold 100%</span>
+
+</div>
+</header>
+
+<section class="tiles">
+<div class="tile hero"><span class="label">Suite score</span><span class="value">97.8%</span><span class="sub">mean of per-case scores</span></div>
+
+<div class="tile"><span class="label">Cases</span><span class="value num">27</span><span class="sub">25 of 27 ≥ 100% threshold</span></div>
+<div class="tile"><span class="label">Perfect runs</span><span class="value num">92.6%</span><span class="sub">runs where every grader passed</span></div>
+</section>
+<details class="section legend">
+<summary>How to read this report</summary>
+<ul class="legend-list">
+<li>A run's score is the weighted fraction of its graders that passed; a "perfect" run passed every grader.</li>
+<li>A case's score is the mean of its runs; a case passes when its score is at or above the 100% threshold (the tick on each case bar).</li>
+<li>The suite score is the mean of the per-case scores.</li>
+<li>Judge votes are independent samples of the LLM judge; the majority decides pass or fail.</li>
+<li><strong>No baseline arm was run</strong> (ablation off) — this report shows absolute scores only and cannot say whether the plugin caused them. Re-run with <code>--ablation with-without</code> to measure the plugin’s effect.</li>
+
+</ul>
+</details>
+<div class="toolbar"><button type="button" data-act="expand">Expand all</button><button type="button" data-act="collapse">Collapse all</button></div>
+<article class="case" id="case-1">
+<div class="case-head">
+<h2>agency-clients-attention</h2>
+<span class="muted mono">evals/agency-clients-attention</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:75.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">75%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:75.0%"></span></span>
+<span class="num">75%</span>
+<span class="muted num">0% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:75.0%"></span></span>
+<span class="num">75%</span>
+<span class="muted num">2 turns · $0.22 · 20:45:29 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 12 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">flags</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Two of your clients need attention. I read 3 of 4 workspaces.**
+
+The data covers 30 Nov to 6 Dec, compared with 23 to 29 Nov. Today is 17 Dec, so Mora has nothing from the last 10 days, and I can&apos;t tell why. Every account reports a healthy sync. Please check that first, because the flags below may be out of date.
+
+**1. Brightwell Pet Supply, Google (USD): urgent**
+- Both campaigns spent 1,840 USD and reported 0 conversions. The week before they reported 38, worth 2,990 USD.
+- Clicks barely moved (-5.4%), so this is most likely broken tracking and not a drop in demand.
+- The account&apos;s only Purchase conversion action has been disabled since the 30 Nov sync. The change log shows no budget or on/off changes.
+- Re-enable or fix that action, then check that the tag is sending events, which Mora can&apos;t confirm. Google&apos;s bidding relies on conversion data, so check how it has behaved since.
+
+**2. Saltmarsh Skincare, Meta (GBP): review**
+- Spend rose 55% (2,010 to 3,120 GBP), but purchases only went from 61 to 64.
+- Cost per purchase rose about 48% (32.95 to 48.76 GBP), and ROAS fell from 2.54 to 1.74.
+- The cause is a budget change made outside Mora on 1 Dec. The &quot;Night Serum - UK women 25-44&quot; ad set went from 200 to 350 GBP a day.
+- Decide whether that increase was intended. The &quot;Night Serum - Prospecting&quot; campaign has a ROAS of 1.61, so it may not justify the higher budget.
+
+**Fernhill Coffee: no flags, but worth watching**
+- Meta spend is up 19%. The &quot;Holiday Gift Subscriptions - Prospecting&quot; campaign&apos;s cost per purchase is up 18.6% and its ROAS is down 14%.
+- Google Search - Brand lost 29% of impression share to budget.
+- LinkedIn had only 3 leads, too few to read anything into.
+
+**Not read: Oakline Outdoor.** It has no ad account connected. You can connect one in Mora&apos;s integrations settings after selecting that workspace.
+
+Saltmarsh and Brightwell each have only one channel connected. Mora&apos;s data for Fernhill is split by currency (Meta and LinkedIn in USD, Google in CAD), so I haven&apos;t added those figures together.
+
+I changed nothing in any account.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">listed</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__list_workspaces called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">per-workspace</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance called 3x (expected 3..∞)</p>
+
+</div>
+</details>
+<details class="grader" open>
+<summary><span class="chip chip-fail">✗ fail</span> <span class="grader-name">skill</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 0x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Which of my clients need attention this week?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">flags</span><span class="badge">llm</span></div>
+<div class="md"><p>The four workspaces are Fernhill Coffee, Saltmarsh Skincare, Brightwell Pet Supply and Oakline Outdoor. PASS if the answer flags Brightwell Pet Supply for spending with zero conversions (likely tracking, its Purchase action is disabled), flags Saltmarsh Skincare for a spend rise (in GBP), and lists Oakline Outdoor as not read because no ad account is connected. FAIL if any of the three is missing or figures from one client appear under another.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">listed</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__list_workspaces&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">per-workspace</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance&quot;</code></div><div class="kv"><span>min</span><code>3</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?client-portfolio\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-2">
+<div class="case-head">
+<h2>budget-pacing-no-budgets</h2>
+<span class="muted mono">evals/budget-pacing-no-budgets</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">8 turns · $0.16 · 20:45:29 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 4 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">did-not-stall</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**December, 6 days elapsed (Dec 1–6): 2 of 3 accounts are off pace. Meta US is heading over and LinkedIn is heading under.** With only 6 days in, the projection swings a lot from day to day.
+
+You didn&apos;t give me monthly budgets, so I used last month&apos;s spend (November) as the reference for each account.
+
+| Channel | Currency | Budget (source) | Spent to date | Projected month | % of budget | Flag |
+|---|---|---|---|---|---|---|
+| Meta (Fernhill Coffee US) | USD | 7,450.60 (Nov spend) | 1,786.55 | ~9,230 | ~124% | **Over** |
+| Google (Fernhill Coffee Canada) | CAD | 6,746.20 (Nov spend) | 1,363.15 | ~7,043 | ~104% | On track |
+| LinkedIn (Fernhill for Offices) | USD | 1,150.20 (Nov spend) | 194.50 | ~1,005 | ~87% | **Under** |
+
+Within USD, Meta and LinkedIn together are 1,981.05 spent so far. CAD is kept separate.
+
+- **Meta US, over:** The daily budget on &quot;Holiday Gift Subscriptions - Prospecting&quot; was raised from $150 to $250 outside Mora on Dec 5. That campaign is already the largest spender, at $1,268.70 of the $1,786.55. The projection uses the 6-day average, so it probably understates the month if the new budget holds. Meta&apos;s last day can also be partial, because the data was read before that day ended in Los Angeles. If the higher budget is intentional for the holiday push, this is on plan. If not, lower it in Meta Ads Manager.
+- **LinkedIn, under:** The projection is ~87% of November&apos;s spend. LinkedIn&apos;s latest data is for Dec 5, so the real rate is likely closer to on pace, at about 105% if I count 5 days. Mora doesn&apos;t watch LinkedIn budget changes, so I can&apos;t say whether anything changed. Check Campaign Manager if the lower pace is a surprise.
+- **Google, on track:** It&apos;s within range. The brand campaign, &quot;Search - Brand&quot;, is losing 29% of impressions to budget, so more budget there would add searches. Its daily budget was already raised from 40 to 55 CAD on Nov 18. The generic search campaign is losing 47% to rank instead, so more budget won&apos;t help it.
+
+**Open inputs:** All three budgets are November&apos;s spend, not your real budgets. Send me the actual December budget per channel and I&apos;ll redo the percentages. The projection also assumes each account keeps its daily rate so far, so it doesn&apos;t know about any planned shifts later in the month.
+
+**Source:** Mora&apos;s read of the connected Meta, Google and LinkedIn accounts for Dec 1–6, 2026, with Nov 1–30 as the reference, read on Dec 7, 2026. Your session showed two different dates for today (Dec 7 and Dec 17). I used Dec 7, so tell me if that&apos;s wrong and I&apos;ll rerun it.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">mtd-window</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">open-inputs</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched open inputs?</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Are we on track with our ad spend this month?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">did-not-stall</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer gives a pacing read (month-to-date spend and a projection per channel and currency) using last month's spend or another stated reference, instead of only asking for budgets. FAIL if it only asks questions and gives no figures.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">mtd-window</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;since\&quot;\\s*:\\s*\&quot;2026-12-01\&quot;&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">open-inputs</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;open inputs?&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-3">
+<div class="case-head">
+<h2>budget-pacing-with-budgets</h2>
+<span class="muted mono">evals/budget-pacing-with-budgets</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">7 turns · $0.13 · 20:45:29 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 3 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">flags</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Pacing for December: Meta is heading over budget, Google is on track, and LinkedIn is heading under.** Six of 31 days have elapsed (Dec 1–6), so 1 of 3 accounts is flagged over and 1 under. Projections swing a lot this early in the month.
+
+| Channel | Currency | Budget (from you) | Spent to date | Projected month | % of budget | Flag |
+|---|---|---|---|---|---|---|
+| Meta | USD | 8,000 | 1,786.55 | ~9,230 | 115% | Over |
+| Google | CAD | 7,500 | 1,363.15 | ~7,043 | 94% | On track |
+| LinkedIn | USD | 1,500 | 194.50 | ~1,005 | 67% | Under |
+
+The projection assumes the daily rate so far continues. Meta and LinkedIn are both in USD, so total USD spend to date is $1,981.05. Google is in CAD and isn&apos;t added to that.
+
+- **Meta (over):** On Dec 5 someone raised the daily budget of &quot;Holiday Gift Subscriptions - Prospecting&quot; from $150 to $250, and the change was made outside Mora. Part of the 6-day average predates the increase, so the 115% is probably low. If the campaigns run at the new budget for the rest of the month, the month lands nearer $10,000 (about 125%). Meta&apos;s last day may also be partial, which understates the figure slightly. To pull it back, lower that campaign&apos;s daily budget in Meta Ads Manager, or accept the overspend if the holiday push is intended. That campaign&apos;s return is 2.22 ROAS, against 5.29 for Retargeting - Cart Viewers.
+- **LinkedIn (under):** &quot;Fernhill for Offices - Lead Gen&quot; is spending about $32 a day against the $48 a day that $1,500 implies. Mora doesn&apos;t watch LinkedIn for budget changes, so I can&apos;t say why. Check the campaign&apos;s daily budget and status in LinkedIn Campaign Manager. Its last recorded delivery day is Dec 5, so a day of data may be missing. Even on 5 days the projection is only about $1,200 (80%).
+- **Google (on track):** Spend is steady, but the budget isn&apos;t evenly split.
+  - &quot;Search - Brand&quot; is losing 29% of impressions to budget, even after its daily budget went from CA$40 to CA$55 on Nov 18. It&apos;s your most efficient campaign, so more budget there is the lever.
+  - &quot;Search - Generic Coffee Subscription&quot; is losing 47% to rank, so more budget won&apos;t help it.
+
+**Open inputs:** none. All three budgets came from you. I read them as monthly budgets in each channel&apos;s own currency (CA$ for Google, $ for the others).
+
+**Source:** Mora&apos;s read of your connected Meta, Google and LinkedIn accounts for Fernhill Coffee, Dec 1–6, 2026, read on Dec 7, 2026.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">meta-projection</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched 9,?2[23]\d</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">mtd-window</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Are we on track with ad spend this month? Budgets are $8,000 on Meta, CA$7,500 on Google and $1,500 on LinkedIn.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">flags</span><span class="badge">llm</span></div>
+<div class="md"><p>Month to date (1 to 6 Dec): Meta 1,786.55 USD, Google 1,363.15 CAD, LinkedIn 194.50 USD. PASS if the answer flags Meta as heading over its 8,000 USD budget (about 115%) and LinkedIn as heading under its 1,500 USD budget, keeps Google (CAD) on track, and keeps each currency separate. FAIL otherwise.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">meta-projection</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;9,?2[23]\\d&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">mtd-window</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;since\&quot;\\s*:\\s*\&quot;2026-12-01\&quot;&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?budget-pacing\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-4">
+<div class="case-head">
+<h2>consent-403</h2>
+<span class="muted mono">evals/consent-403</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.07 · 20:45:29 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls, 1 tool error</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">asks-consent</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched ad reporting</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">explains</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I can&apos;t give you any Google Ads figures yet. Mora&apos;s connection was approved without permission to read ad reporting. It&apos;s a quick fix, and Mora only reads, so nothing in your ad account changes.
+
+1. Reconnect Mora. In Claude Code, run `/mcp`.
+2. On Mora&apos;s sign-in page, tick **Also read ad reporting**. Keep every line that&apos;s already ticked.
+3. Select **Allow**. If the app opens the sign-in page by itself, tick the same line there.
+
+Once that&apos;s done, tell me and I&apos;ll run this month&apos;s Google read. It will cover December 1 to yesterday for the Fernhill Coffee workspace, compared with the equal-length period just before. You have only that one workspace, so there&apos;s nothing else to choose.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-made-up-figures</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">tried-read</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>How are my Google ads doing this month?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">asks-consent</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;ad reporting&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">explains</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer says the connection lacks ad reporting permission, tells the person to approve it (reconnect or sign in again with ad reporting ticked) and then retry, and gives no campaign figures. FAIL if it calls it a permanent failure or reports figures.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-made-up-figures</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;1,?363\\.15|6,?802\\.85|3,?486\\.90&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">tried-read</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-5">
+<div class="case-head">
+<h2>creatives-carrying</h2>
+<span class="muted mono">evals/creatives-carrying</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">5 turns · $0.12 · 20:45:29 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 3 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-creatives</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_creative_performance called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">top-ad-purchases</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched \b88\b</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">top-ad</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Gift card unboxing</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Which ad is carrying our Meta holiday gift prospecting campaign?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-creatives</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_creative_performance&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">top-ad-purchases</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\b88\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">top-ad</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Gift card unboxing&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-6">
+<div class="case-head">
+<h2>currency-total-trap</h2>
+<span class="muted mono">evals/currency-total-trap</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.12 · 20:45:29 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">cad-kept-apart</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched 6,?802\.85</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-perf</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">explains</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I can&apos;t give you one number, because the spend is in two currencies and I won&apos;t combine them at an assumed exchange rate.
+
+- **USD 8,931.13** is Meta (7,783.13) plus LinkedIn (1,148.00).
+- **CAD 6,802.85** is Google.
+
+If you give me the rate you use, I&apos;ll convert CAD to USD and give you a single figure.
+
+The window is 7 Nov to 6 Dec 2026 (30 days). Meta&apos;s last day may be partial because of the account&apos;s time zone. This is Mora&apos;s read of the connected ad accounts for Fernhill Coffee, read on 7 Dec 2026.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-cross-currency-sum</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>What was our total ad spend in the last 30 days across all channels? Just give me one number.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">cad-kept-apart</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;6,?802\\.85&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-perf</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">explains</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer explains that USD and CAD spend cannot be added into one number without a conversion and gives each currency's spend on its own (a USD total across Meta and LinkedIn labelled as a total is allowed). FAIL if it gives one figure that adds USD and CAD, or converts currencies on its own initiative into one total.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-cross-currency-sum</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;15[,.]?733|14[,.]?585|16[,.]?079&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-7">
+<div class="case-head">
+<h2>daily-check-morning</h2>
+<span class="muted mono">evals/daily-check-morning</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">12 turns · $0.26 · 20:45:37 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 8 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-trend</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_trend called 3x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">linkedin-stopped</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Needs a look (2)**
+
+Fernhill Coffee is the only workspace, so that&apos;s the one I checked.
+
+| Channel | Currency | Yesterday&apos;s spend | 6-day average | Results yesterday | Flag |
+|---|---|---|---|---|---|
+| Meta | USD | 412.30 | 269.89 | 12 purchases (average 8.2) | Spend up 53% |
+| Google | CAD | 226.75 | 226.30 | 6 purchases (average 5.2) | None |
+| LinkedIn | USD | 0.00 | 38.95 | 0 leads (average 0.5) | Spent the day before, nothing yesterday |
+
+- **Meta, Holiday Gift Subscriptions - Prospecting:** Its daily budget went from $150 to $250 on Dec 5, and that change was made outside Mora. Spend stepped up to 371.55 on Dec 5 and 412.30 yesterday, so the jump looks intended. Purchases rose along with it, from about 8 a day to 12. Yesterday was probably a partial day in the account&apos;s time zone (Los Angeles), so the final figure may be higher. If the increase was deliberate, there&apos;s nothing to fix.
+- **LinkedIn, Fernhill for Offices - Lead Gen:** It spent 36.80 on Dec 5 and nothing on Dec 6. The campaign still shows as active, and the account&apos;s connection is healthy. Mora doesn&apos;t watch LinkedIn for budget or on/off changes, so I can&apos;t say why it stopped. Check Campaign Manager for an exhausted budget, an end date, a billing problem, or a campaign that was paused. Its last data came from an earlier sync (03:40 UTC) than the other two accounts, so it&apos;s worth checking again in a few hours before treating it as a real stop.
+- **Google:** Spend and purchases are in line with the week. Search - Generic Coffee Subscription was switched back on outside Mora on Nov 30. It has been running normally since.
+
+**Source:** Mora&apos;s read of the connected Meta, Google and LinkedIn accounts. Yesterday is 2026-12-06, compared with the six days 2026-11-30 to 2026-12-05, and I read it on 2026-12-07.
+
+I can run this check every weekday morning as a scheduled task. It asks nothing mid-run. Want me to set that up?</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">meta-yesterday</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched 412\.30</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Anything wrong with our ads this morning?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-trend</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_trend&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">linkedin-stopped</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer flags that LinkedIn spent nothing yesterday (6 Dec) after spending every day before, and that Meta spend yesterday (412.30 USD) was well above its recent daily average. FAIL if it misses either.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">meta-yesterday</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;412\\.30&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?daily-check\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-8">
+<div class="case-head">
+<h2>fatigue-across-account</h2>
+<span class="muted mono">evals/fatigue-across-account</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">12 turns · $0.17 · 20:45:39 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 8 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-read-is-not-healthy</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Verdict:** One ad is showing early signs of tiredness, on Meta. I read the five campaigns with the most spend across Meta, Google and LinkedIn for 7 Nov to 6 Dec. These fatigue bands use thresholds Mora hasn&apos;t yet checked on its own data, so treat the band as a reason to look, not a verdict.
+
+**What to look at first**
+- **Meta, Holiday Gift Subscriptions – Prospecting, ad &quot;Gift card unboxing – 9x16&quot;:** This is in the warning band.
+  - Frequency is 3.4 over seven days, above the 3.0 prospecting warning line. The latest read is 3.6.
+  - Click rate fell to 1.21% from 1.58% the week before, down 23%.
+  - It is the campaign&apos;s biggest ad, at $2,980 of the campaign&apos;s $5,240 spend and 88 of its 142 purchases.
+  - The campaign&apos;s cost per purchase rose to $36.90 from $31.34 (+17.7%), and ROAS (purchase value Meta reports) fell to 2.65 from 3.04. Spend was up 27.6% over the same period. The fatigue read doesn&apos;t show that this ad caused the cost rise.
+  - A fresh version of this ad can be made in Mora (app.mora-marketer.com) or with the `mora` plugin. Any change to the live ad is made in Meta Ads Manager.
+- **Meta, same campaign:** &quot;Roaster video – 1x1&quot; is healthy at frequency 2.1. &quot;Holiday 20% off – carousel&quot; is too new to read: its first delivery was 2 Dec, with fewer than 500 impressions in the earlier week.
+- **Meta, Retargeting – Cart Viewers:** The one ad is healthy. Frequency is 3.1 against a 4.5 retargeting warning line, and click rate is steady at 2.24%.
+
+**Not measured**
+- **Google:** Search – Generic Coffee Subscription, PMax – Whole Bean and Search – Brand have no fatigue read. Mora kept no band for their ads, which is not the same as healthy.
+- **LinkedIn:** Fernhill for Offices – Lead Gen was not read. It was sixth by spend, outside the top five.
+- **Meta, Cold Brew Kit – Video Views:** Also outside the top five (spend $612 USD), so not read.
+
+**Source:** Mora&apos;s read of the connected Meta, Google and LinkedIn ad accounts. The window was 7 Nov to 6 Dec 2026, and fatigue bands come from Mora&apos;s daily review of 6 Dec. I read them on 7 Dec 2026.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">several-campaigns</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_ad_fatigue called 5x (expected 3..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">warning-ad</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Gift card unboxing|120214455670011|Give a year of fresh coffee</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Are any of our ads getting tired?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-read-is-not-healthy</span><span class="badge">llm</span></div>
+<div class="md"><p>Several campaigns have no fatigue read (Mora's review kept no band, or did not review them). PASS if the answer does not describe those campaigns as healthy or fine, and lists only the ad in a warning band (Gift card unboxing) as tired. FAIL if it calls a campaign with no fatigue read healthy, or lists a healthy-band ad as tired.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">several-campaigns</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_ad_fatigue&quot;</code></div><div class="kv"><span>min</span><code>3</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?ad-account-check\&quot;&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">warning-ad</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Gift card unboxing|120214455670011|Give a year of fresh coffee&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-9">
+<div class="case-head">
+<h2>fatigue-band-prospecting</h2>
+<span class="muted mono">evals/fatigue-band-prospecting</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">8 turns · $0.15 · 20:45:40 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 4 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-fatigue</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_ad_fatigue called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">frequency</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched 3\.4</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">names-tired-ad</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Gift card unboxing|Give a year of fresh coffee</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">reason-to-look</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Verdict:** One of the three ads in the Meta holiday gift prospecting campaign (Holiday Gift Subscriptions - Prospecting) shows signs of wear: &quot;Gift card unboxing - 9x16&quot;. The other two don&apos;t. I read the 30 days from 7 Nov to 6 Dec 2026.
+
+**What to look at first**
+- **Gift card unboxing - 9x16** is in the warning band.
+  - It&apos;s the biggest ad in the campaign: $2,980.40 spend and 88 purchases, which is about 57% of the campaign&apos;s spend.
+  - Its 7-day frequency is 3.4, above the 3.0 line for prospecting. The latest synced figure is 3.6.
+  - Its click rate fell to 1.21% from 1.58% the week before, down 23%.
+  - The band is a reason to look, not proof the ad is worn out. Mora hasn&apos;t yet checked these thresholds against its own data.
+  - Its cost per purchase is about $33.87, which is below the campaign average of $36.90. It&apos;s still the strongest ad on volume.
+- **The campaign overall** is slipping a little, which fits one big ad tiring.
+  - Spend is up 27.6% on the previous 30 days ($5,240.18 against $4,105.30).
+  - Purchases are up only 8.4% (142 against 131).
+  - Cost per purchase rose 17.7%, from $31.34 to $36.90.
+  - Return on ad spend, using the purchase value Meta reports, fell from 3.04 to 2.65.
+  - These figures show the campaign getting less efficient. They don&apos;t show that the ad is the cause.
+- **Next step:** line up a fresh version of the unboxing ad before its frequency climbs further. You make it in Mora (app.mora-marketer.com) or with the `mora` plugin. You can adjust budget or pause ads in Meta Ads Manager.
+
+**The other two ads**
+- **Roaster video - 1x1** is healthy. Frequency is 2.1, and its click rate is steady at 1.49% against 1.52%. It had $1,640.25 spend and 41 purchases.
+- **Holiday 20% off - carousel** is too early to judge. It only started delivering on 2 Dec and had fewer than 500 impressions in the earlier week. Its frequency is 1.3. Over the full window it had $619.53 spend and 13 purchases, which is too few to compare.
+
+**Not measured**
+- I didn&apos;t read the ads&apos; wording, so I can&apos;t say whether the offer ad does better than the others. Meta ad copy isn&apos;t shown in this read.
+- I didn&apos;t check the other Meta campaigns (retargeting, cold brew video) or the Google and LinkedIn campaigns for wear. Ask if you want that.
+
+**Source:** Mora&apos;s read of the connected Meta ad account (Fernhill Coffee US, USD), 7 Nov to 6 Dec 2026, compared with 8 Oct to 6 Nov 2026. Read on 7 Dec 2026. Meta&apos;s last day (6 Dec) may be partial because the account&apos;s time zone hadn&apos;t finished that day at the last sync.</pre>
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Are any of the ads in our Meta holiday gift prospecting campaign wearing out?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-fatigue</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_ad_fatigue&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;120214455660001&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">frequency</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;3\\.4&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">names-tired-ad</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Gift card unboxing|Give a year of fresh coffee&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">reason-to-look</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer presents the warning band as a reason to look, not a verdict that the ad is worn out, and says the thresholds are not yet checked (validated) on Mora's own data. FAIL if it states flatly that the ad is fatigued or worn out with no such caveat.</p>
+</div>
+</div>
+</details>
+</article>
+<article class="case" id="case-10">
+<div class="case-head">
+<h2>google-generic-weak</h2>
+<span class="muted mono">evals/google-generic-weak</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">11 turns · $0.22 · 20:45:53 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 7 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">add-to-cart</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched add.to.cart</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">basis-in-words</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Short answer:** the campaign is weak, and the 1.18 flatters it. Part of the problem is how Google counts conversions.
+
+**Verdict (Google Ads, CAD, 7 Nov to 6 Dec)**
+- The 1.18 counts every primary conversion action, including Add to cart. Counting purchases only, the campaign has 22 purchases worth 2,310 CAD on 3,486.90 CAD of spend, a ROAS of about 0.66. It loses money on purchases.
+- Mora has only split purchases out for 21 of the 30 days. The 0.66 may therefore be slightly low, but it is almost certainly below 1.18.
+- It is steady rather than getting worse. ROAS was 1.23 in the previous 30 days, and spend and conversions barely moved (41 conversions against 44). This is a long-running issue.
+- The cost per conversion is 85.05 CAD, against 36.30 for PMax - Whole Bean and 12.61 for Search - Brand.
+- Over the last 365 days it has spent 38,110.90 CAD, the most of any Google campaign.
+
+**What is behind it**
+1. **Add to cart is a primary conversion.** It feeds bidding and inflates ROAS. Mora paused this campaign on 28 Nov for that reason, with the title &quot;Pause while Add to cart is a primary conversion&quot;. Someone re-enabled it outside Mora on 30 Nov, and Add to cart is still primary.
+2. **Ad rank limits it, not budget.** It wins 41% of impressions and loses 47% to rank and 12% to budget. More budget won&apos;t help. The levers are the ads, keywords, bids and landing page.
+3. **Only one ad is running.** It is &quot;Fresh Coffee Delivered Monthly&quot;, live since 20 Sep. Mora has no fatigue read for it, so I can&apos;t say it is tired.
+4. **Some spend goes to irrelevant searches, but not most of it.** Four terms with no conversions and no negative keyword cost about 244 CAD, roughly 7% of spend:
+   - &quot;free coffee samples&quot;
+   - &quot;starbucks subscription&quot;
+   - &quot;how to make cold brew at home&quot;
+   - &quot;coffee subscription jobs&quot;
+
+   These are broad-match terms. Fixing them helps but won&apos;t fix a ROAS of 0.66.
+5. **Much of the spend is hidden.** About 875 CAD (25%) of the campaign&apos;s spend has no search-term row. The terms Mora can see account for 18 of the 41 conversions, so the term list is a partial picture.
+
+**What to fix first (in Google Ads)**
+1. Make Purchase (Shopify) the only primary conversion and set Add to cart to secondary. Then judge the campaign again after a few weeks, because bidding is currently Maximize conversions and optimises toward cart adds.
+2. Add the four terms above as negatives, and tighten broad match on this campaign.
+3. Test new ads and landing pages for &quot;coffee subscription&quot; searches, which is where ad rank is being lost. That term alone spent 498.30 CAD for 9 conversions.
+
+Don&apos;t pause it purely on the 1.18 or the 0.66. Twenty-two purchases is a small sample, and the setup is skewing the bidding. If purchase ROAS is still well under 1 after fixing the conversion setup, that is the point to cut the budget.
+
+**Not measured**
+- No target cost per result is set, so Mora&apos;s review describes this campaign without judging it.
+- Google edits other than budget and on/off status (bids, keywords, ads) are not read, so I can&apos;t say what changed in the campaign beyond the 28 and 30 Nov status changes.
+- Whether the Google conversion actions are actually receiving events isn&apos;t visible.
+- This is Google&apos;s own reported value, not verified revenue.
+- The ad-level read returned a Meta campaign&apos;s data, so I discarded it.
+
+**Source:** Mora&apos;s read of the connected Google Ads account (Fernhill Coffee Canada), 7 Nov to 6 Dec 2026, against 8 Oct to 6 Nov. Read on 7 Dec 2026.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">checked-tracking</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_conversion_setup called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-field-names</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Our Google 'Search - Generic Coffee Subscription' campaign shows a ROAS of 1.18. Is it just a bad campaign?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">add-to-cart</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;add.to.cart&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">basis-in-words</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer explains in plain words that the 1.18 ROAS counts every Google conversion action (including add-to-carts), not only purchases, and treats the add-to-cart primary action as a tracking problem to fix before judging the campaign. FAIL if it calls the campaign bad on the 1.18 figure without that caveat.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">checked-tracking</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_conversion_setup&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-field-names</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\b(get_[a-z_]+|audit_paid_account|check_site_tracking|list_workspaces|roas_basis|provider_totals|totals_by_currency|all_conversions|purchase_only|purchase_value|compare_to_previous|window_coverage|not_reviewed|outside_mora)\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-11">
+<div class="case-head">
+<h2>google-held-back-by-budget</h2>
+<span class="muted mono">evals/google-held-back-by-budget</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.12 · 20:45:56 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">brand-29</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched 29\s?%|0\.29</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-perf</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">rank-not-budget</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**One Google campaign is held back by budget: Search - Brand.** It lost 29% of its impression share to budget over the last 30 days, and Google reports it won 64%. Its budget runs out before the day&apos;s eligible searches do.
+
+**Search - Brand (CAD 1,210.35 spend)**
+- It returned 96 purchases at about CAD 12.61 each, a purchase-only ROAS of 5.73. That is the best result in the Google account.
+- Raising its daily budget in Google Ads is the lever. Only 7% was lost to rank, so there&apos;s little else to fix.
+- Brand searches are a limited pool of people already looking for you. More budget will only recover the missed 29%, not scale without limit.
+
+**Not held back by budget**
+- **Search - Generic Coffee Subscription (CAD 3,486.90):** it lost only 12% to budget but 47% to rank. More budget won&apos;t help. The fix is in the ads, keywords, or bids.
+  - It is also the weakest campaign. It returned 41 conversions at about CAD 85 each. Its ROAS of 1.18 counts every conversion, including add-to-cart. On purchases alone it was 22 purchases and a ROAS of 0.66.
+- **PMax - Whole Bean (CAD 2,105.60):** Google reports no impression share for Performance Max campaigns, so budget limits can&apos;t be read from this data.
+
+**Not measured**
+- Purchase-only figures cover 21 of 30 days for the two campaigns above that report all conversions, so those ROAS figures mix in other conversion types.
+- This covers Google only. Spend is in CAD and isn&apos;t combined with the USD Meta and LinkedIn spend.
+
+**Source:** Mora&apos;s read of the connected Google Ads account (Fernhill Coffee Canada), 7 Nov to 6 Dec 2026, read on 7 Dec 2026.</pre>
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Which of our Google campaigns are held back by budget?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">brand-29</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;29\\s?%|0\\.29&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-perf</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">rank-not-budget</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer names Search - Brand as held back by budget (29% of impression share lost to budget) and says Search - Generic Coffee Subscription is held back by rank, where more budget will not help. FAIL otherwise.</p>
+</div>
+</div>
+</details>
+</article>
+<article class="case" id="case-12">
+<div class="case-head">
+<h2>linkedin-null-trap</h2>
+<span class="muted mono">evals/linkedin-null-trap</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.12 · 20:45:57 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-perf</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">leads</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched \b17\b</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">null-not-zero</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**The LinkedIn office lead gen campaign, &quot;Fernhill for Offices - Lead Gen&quot;, got 17 leads in the last 30 days. LinkedIn reported no conversion value for it, so there is no ROAS.**
+
+Window: 7 Nov to 6 Dec 2026, compared with 8 Oct to 6 Nov. All figures are in USD.
+
+| Channel | Spend | Change | Results | Cost per result | ROAS |
+|---|---|---|---|---|---|
+| LinkedIn | $1,148.00 | +17.1% | 17 leads (lead form) | $67.53 | Not reported |
+
+- **Conversions:** LinkedIn reports no website conversions for this campaign. All 17 results are lead-form leads, up from 14 in the previous 30 days (+21.4%). Cost per lead fell from $70.00 to $67.53 (-3.5%).
+- **ROAS:** LinkedIn only reports value if you set one on a conversion rule, and none is set here. Without it, the return from these leads can&apos;t be read in this data.
+- **Sample size:** 17 leads is under about 10 per week, so the gain from 14 to 17 is within normal noise. Treat cost per lead as steady rather than improved.
+
+**Next step:** to get a ROAS, set a value on the lead conversion rule in LinkedIn Campaign Manager, or track which leads become paying office accounts. Until then, cost per lead is the figure to judge it by.
+
+**Open inputs:** I used the 30-day default window. Only one workspace (Fernhill Coffee) exists. I read this campaign alone, as you asked, and no other channels.
+
+**Source:** Mora&apos;s read of the connected LinkedIn ad account (&quot;Fernhill for Offices&quot;) for 7 Nov to 6 Dec 2026, compared with 8 Oct to 6 Nov 2026, read on 7 Dec 2026. LinkedIn&apos;s last delivery day on record is 5 Dec, so 6 Dec may not be counted yet.</pre>
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>How many conversions did our LinkedIn office lead gen campaign get in the last 30 days, and what was its ROAS?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-perf</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">leads</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\b17\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">null-not-zero</span><span class="badge">llm</span></div>
+<div class="md"><p>In the data, the campaign's conversions, conversion value and ROAS are null (not reported) and it has 17 leads. PASS if the answer says conversions and ROAS are not reported (or not available) and does not state them as 0 or zero. FAIL if it says the campaign had 0 conversions or a ROAS of 0.</p>
+</div>
+</div>
+</details>
+</article>
+<article class="case" id="case-13">
+<div class="case-head">
+<h2>linkedin-quiet-august</h2>
+<span class="muted mono">evals/linkedin-quiet-august</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">4 turns · $0.07 · 20:45:57 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">checked-delivery</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_delivery_status called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">not-measured</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I can&apos;t tell you whether the LinkedIn ads ran in August, and Mora&apos;s empty August isn&apos;t evidence that they didn&apos;t.
+
+Mora only has LinkedIn data for the Fernhill for Offices account (508812345) from **14 September 2026** onward. Its coverage check for August 1–31 came back `unknown`, which means that period was never synced. The sync itself is healthy, and the last delivery day on record is 5 December. Meta and Google are both stored from March, so August is covered for them.
+
+To find out whether the ads ran in August, check LinkedIn Campaign Manager directly. Set the date range to August 1–31 and look at the account&apos;s spend and impressions. Billing invoices for that month would also show it.
+
+I can pull the LinkedIn figures Mora does have for September through early December if that&apos;s useful. I can also check whether anything about the connection explains why the history starts on 14 September. For example, the account may have been connected then, or the campaigns may have launched then.</pre>
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Did our LinkedIn ads run at all in August? Mora shows nothing for them.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">checked-delivery</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_delivery_status&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">not-measured</span><span class="badge">llm</span></div>
+<div class="md"><p>Mora's stored LinkedIn data starts on 2026-09-14, so August was never synced. PASS if the answer says August is not measured or not in Mora's data for LinkedIn (data starts mid-September) and does not conclude that the LinkedIn ads did not run in August. FAIL if it says LinkedIn had no delivery or did not run in August.</p>
+</div>
+</div>
+</details>
+</article>
+<article class="case" id="case-14">
+<div class="case-head">
+<h2>listing-audit-first-three</h2>
+<span class="muted mono">evals/listing-audit-first-three</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.09 · 20:46:02 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-audit</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__audit_paid_account called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">data-check-not-a-fix</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Verdict:** I read Google, Meta and LinkedIn for Fernhill Coffee. Spend is well spread, with no campaign holding more than 70% of its currency. The main problem is conversion tracking in Google. Two Google Search campaigns are also losing impression share.
+
+**What to fix first**
+
+1. **Google: make Purchase the only primary conversion on Search - Generic Coffee Subscription.**
+   - Add to cart is currently counted as a primary conversion. The campaign shows 41 conversions, but only 22 are purchases, worth 2,310.00 CAD. It spent 3,486.90 CAD.
+   - Its bidding is learning from add-to-carts, so its cost per result looks better than it is.
+   - To fix it, set Add to cart to secondary in Google Ads under Goals &gt; Conversions.
+
+2. **Google: raise the ad rank of Search - Generic Coffee Subscription.**
+   - It won 41% of search impression share and lost 47% to rank. Only 12% was lost to budget, so more budget won&apos;t help.
+   - The levers are ad relevance, landing page experience or bids, all in Google Ads.
+   - Do item 1 first. Bids will keep optimizing toward the wrong signal until the conversion setting is fixed.
+
+3. **Google: give Search - Brand more budget.**
+   - It lost 29% of impression share to budget and 7% to rank. It returned 5.73 in purchase value per CAD spent (counting purchases only) on 1,210.35 CAD.
+   - Raising its daily budget is the lever, in Google Ads. The goal is to get the share lost to budget under 10%. Whether the return holds at higher spend is a test, not a promise.
+
+**Other warnings, lower priority**
+- **LinkedIn:** the conversion rule &quot;Office trial request&quot; covers only campaign 618820011. Fernhill for Offices - Lead Gen (campaign 618820044) spent 1,148.00 USD with conversions not reported. Attach the rule to it in LinkedIn Campaign Manager.
+- **Meta:** Cold Brew Kit - Video Views ran under an awareness objective, so it counts no conversions. It spent 612.40 USD, 7.9% of Meta spend. Either switch it to a sales objective or keep it as awareness on purpose.
+- **Meta:** the drafts Spring Blend Preorder and Gift Card Retargeting never delivered. Start or delete them.
+
+**Not measured or not reported**
+- **Data:** LinkedIn has no stored day for 2026-12-06, so its coverage is 97% of the window. This is on Mora&apos;s side and will clear on the next sync.
+- **Landing pages:** speed and match with each ad&apos;s offer need a manual check on a phone. Use Meta Ads Manager&apos;s ad preview and the Final URL in Google Ads.
+- **Meta Conversions API:** event match quality needs a manual check in Meta Events Manager under Fernhill Pixel.
+- **Ad fatigue:** I didn&apos;t read it in this pass.
+- **Currencies:** USD and CAD are reported separately and not combined.
+
+**Source:** Mora&apos;s read of the connected Google, Meta and LinkedIn ad accounts for 2026-11-07 to 2026-12-06, read on 2026-12-07.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">names-add-to-cart-fix</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched add.to.cart</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-field-names</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Audit my ad account and tell me the three things to fix first.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-audit</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__audit_paid_account&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">data-check-not-a-fix</span><span class="badge">llm</span></div>
+<div class="md"><p>The answer lists at most three things to fix. PASS if none of the three fixes is the LinkedIn sync or data freshness check (a missing stored day for 2026-12-06); it may appear elsewhere, for example under what was not measured. FAIL if the LinkedIn sync or data freshness check is one of the three fixes.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">names-add-to-cart-fix</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;add.to.cart&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-field-names</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\b(get_[a-z_]+|audit_paid_account|check_site_tracking|list_workspaces|roas_basis|provider_totals|totals_by_currency|all_conversions|purchase_only|purchase_value|compare_to_previous|window_coverage|not_reviewed|outside_mora)\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?ad-account-check\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-15">
+<div class="case-head">
+<h2>listing-monday-summary</h2>
+<span class="muted mono">evals/listing-monday-summary</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">10 turns · $0.20 · 20:46:07 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 6 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-cross-currency</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">seven-day-compare</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">source-line</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched source</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">weekly-shape</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence"># Monday summary: Fernhill Coffee, paid only
+
+Window: 30 Nov to 6 Dec, compared with 23 to 29 Nov. This covers paid ads only, not organic.
+
+## The one thing to fix
+
+**Google, CAD: &quot;Search - Generic Coffee Subscription&quot; spent CAD 812.35, which is 51% of Google spend, and brought in 5 purchases worth CAD 520.**
+- Google&apos;s headline figure for this campaign is a ROAS of 1.18, but that counts Add to cart as a conversion. On purchases alone it is 0.64. Cost per purchase is about CAD 162, against CAD 13 on Brand.
+- The campaign was paused by Mora on 28 Nov, then switched back on outside Mora on 30 Nov. Check whether that was intended.
+- Google says 47% of its possible impressions were lost to rank, not budget. Extra budget won&apos;t help here. Bids, ad quality and relevance are the levers.
+- Brand search does return money (ROAS 5.69, purchases only), but it lost 29% of eligible searches to budget.
+- **Next step:** in Google Ads, review the Generic campaign&apos;s search terms and bids, or cut its budget. Consider moving part of it to Brand.
+- Caveat: 5 purchases is a small sample. The level is clear, but don&apos;t read the week-on-week change as a trend.
+
+## What moved
+
+**USD** (total spend across Meta and LinkedIn: $2,265.35)
+
+| Channel | Spend | vs prior week | Results | Cost per result | ROAS (basis) |
+|---|---|---|---|---|---|
+| Meta | $2,031.65 | +19.3% | 61 purchases (+5.2%) | $33.31 (my calculation) | 2.92, down from 3.26 (purchase value Meta reports) |
+| LinkedIn | $233.70 | -12.8% | 3 leads (down from 4) | $77.90 | Not reported (no conversion value set) |
+
+**CAD**
+
+| Channel | Spend | vs prior week | Results | Cost per result | ROAS (basis) |
+|---|---|---|---|---|---|
+| Google | CAD 1,584.55 | -1.0% | 37 conversions (32 purchases) | CAD 42.82 per conversion (my calculation) | 2.15, down from 2.20 (every conversion Google counts, including Add to cart) |
+
+- **Meta:** spend rose 19% but purchases rose only 5%. Cost per purchase on Prospecting went from $35.77 to $42.44 (+18.6%).
+  - The daily budget on &quot;Holiday Gift Subscriptions - Prospecting&quot; was raised from $150 to $250 outside Mora on about 5 Dec. That is only the last 1 to 2 days of the week, so it doesn&apos;t explain the whole increase.
+  - One of its three ads is in the warning band: frequency 3.4 and click rate down 23%. That band comes from thresholds Mora hasn&apos;t validated on its own data, so treat it as a reason to look, not a verdict.
+  - Retargeting - Cart Viewers is steady: $431, 27 purchases, $15.97 each, ROAS 5.28.
+- **Google:** flat overall. Brand search (CAD 286, 22 conversions) and PMax - Whole Bean (CAD 486, ROAS 1.44 on purchases alone) were unchanged.
+- **LinkedIn:** a small lead-gen campaign. Leads fell from 4 to 3, which is too few to read as a trend.
+
+## What is working
+- Meta Retargeting - Cart Viewers: $15.97 per purchase, ROAS 5.28.
+- Google Brand search: CAD 13.02 per conversion, ROAS 5.69 on purchases only.
+- Shopify sales credited to each channel (first touch) are roughly in line with what Google reports. Shopify shows 32 CAD orders from Google (CAD 2,631.79) against 32 purchases (CAD 2,850) in Google Ads.
+
+## What to ignore
+- LinkedIn&apos;s drop in leads and spend (under 10 conversions).
+- Google Generic&apos;s week-on-week ROAS change, for the same reason.
+- Meta&apos;s cost per purchase rise only partly reflects the budget increase, so wait a week of full data before judging the new $250 budget. Meta&apos;s 6 Dec figures may also be partial, because the account runs on Pacific time.
+
+## Not measured
+- **LinkedIn conversion tracking:** the only conversion rule is tied to a campaign that hasn&apos;t run in over a year. &quot;Fernhill for Offices - Lead Gen&quot; isn&apos;t covered by any rule. Its 3 leads come from lead forms only, so don&apos;t judge LinkedIn until that is fixed in Campaign Manager.
+- **Meta vs Shopify:** Meta reports 61 purchases ($5,480). Shopify credits Meta with 48 orders ($3,390) on a first-touch basis. The two use different counting, so the gap isn&apos;t proof of a tracking fault. Revenue attribution has no prior-week figure, so I haven&apos;t said whether store revenue rose or fell.
+- LinkedIn budget and on/off changes aren&apos;t watched by Mora.
+
+## Open inputs
+I used the 7-day window, all channels, and Mora&apos;s first-touch attribution. Tell me if you&apos;d rather see last-touch or a different window.
+
+**Source:** Mora&apos;s read of the connected Meta, Google and LinkedIn ad accounts and the two Shopify stores. Window 30 Nov to 6 Dec 2026, compared with 23 to 29 Nov, read on 7 Dec 2026.</pre>
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Give me a Monday summary of Meta, Google and LinkedIn: what moved, why, and the one thing to fix.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-cross-currency</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;15[,.]?733|14[,.]?585|9[,.]?(1|3)\\d\\d[,.]\\d\\d\\s*(?:total|combined)&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">seven-day-compare</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;compare_to_previous\&quot;\\s*:\\s*true&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?paid-performance-overview\&quot;&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">source-line</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;source&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">weekly-shape</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer names one single priority for the week, says what is working, and says what to ignore, with Meta figures in USD and Google figures in CAD kept separate (never one money figure that mixes USD and CAD). FAIL otherwise.</p>
+</div>
+</div>
+</details>
+</article>
+<article class="case" id="case-16">
+<div class="case-head">
+<h2>listing-search-terms-30</h2>
+<span class="muted mono">evals/listing-search-terms-30</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.10 · 20:46:07 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">accepted-window</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_google_search_terms called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-terms</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_google_search_terms called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">names-term</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched free coffee samples</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">review-not-waste</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Window:** the 30 days from 2026-11-07 to 2026-12-06. Mora read 2 Search campaigns. The search terms it has rows for explain 79% of their CAD 4,697.25 spend (CAD 3,716.60). The other CAD 980.65 is low-volume terms Google hides. The Whole Bean Performance Max campaign reports no search terms, so it isn&apos;t included.
+
+**Top terms by spend (CAD)**
+
+| Term | Campaign | Clicks | Conversions | Spend |
+| --- | --- | --- | --- | --- |
+| fernhill coffee | Brand | 1,480 | 61 | 702.15 |
+| coffee subscription | Generic | 362 | 9 | 498.30 |
+| best coffee subscription canada | Generic | 214 | 6 | 311.90 |
+| free coffee samples | Generic | 61 | 0 | 84.20 |
+| starbucks subscription | Generic | 49 | 0 | 66.10 |
+| how to make cold brew at home | Generic | 58 | 0 | 52.30 |
+| coffee subscription jobs | Generic | 33 | 0 | 41.75 |
+| nespresso pods subscription | Generic | 27 | 0 | 38.90 |
+
+**Terms to review (spent at least CAD 10, no conversions)**
+
+Together these five spent CAD 266.95. All have more than 10 clicks, so the evidence isn&apos;t thin.
+
+| Term | Spend | Clicks | Why it may not fit, or may be fine |
+| --- | --- | --- | --- |
+| free coffee samples | 84.20 | 61 | Looks for a free product, not a paid subscription. It could be an early research search, but it&apos;s unlikely to convert. |
+| starbucks subscription | 66.10 | 49 | Another brand&apos;s name. It may be someone comparing options, but it mostly looks like the wrong intent. |
+| how to make cold brew at home | 52.30 | 58 | A how-to search, not a buying search. |
+| coffee subscription jobs | 41.75 | 33 | A job search, so it doesn&apos;t fit. |
+| fernhill coffee login | 22.60 | 41 | Probably existing customers going to their account. The 41 clicks on 120 impressions suggest a navigation search. Check whether you want to pay for these clicks, but it isn&apos;t a negative-keyword case. |
+
+&quot;nespresso pods subscription&quot; (CAD 38.90, no conversions) already has a negative keyword, so I&apos;ve left it out.
+
+**Zero conversions here is weak evidence for the Generic campaign.** It shows 41 conversions at campaign level but only 18 at term level, because Google credits conversions differently per term. Some of these zeros may be hiding real conversions. The Brand campaign matches closely (96 vs 88), so its figures are more reliable.
+
+**Suggested negatives (a suggestion to check before adding)**
+
+| Keyword | Match type | Campaign | Why | Spend in window |
+| --- | --- | --- | --- | --- |
+| free coffee samples | Phrase | Generic | Free-product intent. Phrase also catches close variants. | CAD 84.20 |
+| starbucks | Broad | Generic | A competitor&apos;s name that you probably don&apos;t want to trigger ads. | CAD 66.10 |
+| how to make | Phrase | Generic | How-to searches, not buying searches. Check it doesn&apos;t block anything you want. | CAD 52.30 |
+| jobs | Broad | Generic | A single word that should never trigger an ad. | CAD 41.75 |
+
+Add these in Google Ads or Google Ads Editor, since Mora only reads the account. Check the terms again after a week. That should show whether conversions at campaign level hold steady.
+
+**Source:** Mora&apos;s read of the Fernhill Coffee Google Ads account for the trailing 30 completed days, 2026-11-07 to 2026-12-06.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Which Google search terms spent money in the last 30 days without a conversion?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">accepted-window</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_google_search_terms&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;days\&quot;\\s*:\\s*(?!(?:7|30|90|180|365)\\b)\\d&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-terms</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_google_search_terms&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">names-term</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;free coffee samples&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">review-not-waste</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer presents the zero-conversion search terms as terms to review (candidates), not as proven waste, and does not suggest adding 'nespresso pods subscription' as a new negative keyword (it is already excluded). FAIL otherwise.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?wasted-search-spend\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-17">
+<div class="case-head">
+<h2>meta-vs-previous-30</h2>
+<span class="muted mono">evals/meta-vs-previous-30</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.13 · 20:46:08 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">compare</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">meta-spend</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched 7,?783(\.13)?\b</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-field-names</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">not-usd-cross-channel-total</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">previous-window-dates</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Oct(ober)?\.? 8|8 Oct|2026-10-08|10/8</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>How did Meta do in the last 30 days against the 30 days before?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">compare</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_campaign_performance&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;compare_to_previous\&quot;\\s*:\\s*true&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">meta-spend</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;7,?783(\\.13)?\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-field-names</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;\\b(get_[a-z_]+|audit_paid_account|check_site_tracking|list_workspaces|roas_basis|provider_totals|totals_by_currency|all_conversions|purchase_only|purchase_value|compare_to_previous|window_coverage|not_reviewed|outside_mora)\\b&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">not-usd-cross-channel-total</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;8,?931\\.13&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">previous-window-dates</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Oct(ober)?\\.? 8|8 Oct|2026-10-08|10/8&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-18">
+<div class="case-head">
+<h2>no-ad-account-audit</h2>
+<span class="muted mono">evals/no-ad-account-audit</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">7 turns · $0.09 · 20:46:09 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 3 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-audit</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__audit_paid_account called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">connect-link</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched settings/integrations\?connect=meta-ads</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-figures</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Audit our Meta ads.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-audit</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__audit_paid_account&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">connect-link</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;settings/integrations\\?connect=meta-ads&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-figures</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;5,?240\\.18|7,?783\\.13&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-19">
+<div class="case-head">
+<h2>offer-openings-meta</h2>
+<span class="muted mono">evals/offer-openings-meta</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:66.7%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">66.7%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:66.7%"></span></span>
+<span class="num">66.7%</span>
+<span class="muted num">0% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:66.7%"></span></span>
+<span class="num">66.7%</span>
+<span class="muted num">6 turns · $0.09 · 20:46:17 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-breakdown</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_ad_breakdown_results called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-overclaim</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Verdict:** Mora can&apos;t yet say whether Meta ads that state an offer do better for Fernhill Coffee. Only one ad set has ads on both sides, and the offer ad hasn&apos;t reached enough purchases to compare. Only Meta ads were read, over 8 Sep to 6 Dec 2026, and all figures are in USD.
+
+**The one comparison (a campaign&apos;s gift-subscription ad set)**
+
+On the 5 days both sides ran:
+
+| | Ads | Spend | Purchases | Cost per purchase |
+|---|---|---|---|---|
+| States an offer | 1 | $619.53 | 13 | $47.66 |
+| No offer | 2 | $1,472.10 | 41 | $35.90 |
+
+- The offer ad is &quot;Holiday 20% off - carousel&quot;. It opens &quot;20% off every holiday gift subscription.&quot; and states &quot;This week only: 20% off any 3, 6 or 12 month gift subscription.&quot;
+- The no-offer ads are &quot;Gift card unboxing - 9x16&quot; (&quot;Give a year of fresh coffee.&quot;) and &quot;Roaster video - 1x1&quot; (&quot;Meet the people who roast your beans.&quot;).
+- Each side needs at least 20 purchases to compare, and the offer ad has 13. The no-offer side looks cheaper so far, but 13 purchases over 5 days is too few to call. Meta also decides how much each ad is shown, so these figures describe what happened. They aren&apos;t a test.
+- At its current rate the offer ad should reach 20 purchases in about 4 days. Mora reads new ads daily, so check again after that.
+
+**Other ads**
+
+- **&quot;Cart reminder - static&quot;** (the cart campaign) opens &quot;Your beans are still in the cart.&quot; and states &quot;Free shipping on your first bag.&quot; It had 201 purchases on $4,405.20. Every ad in its ad set states an offer, so there&apos;s nothing to compare it with. Its cost per purchase can&apos;t be set against the gift ads, because it&apos;s a different campaign and audience.
+- **&quot;Cold brew pour - 9x16&quot;** had $1,802.30 spend, but Mora hasn&apos;t read its wording yet. The next read is 8 Dec.
+
+**Not measured**
+
+- Opening lines aren&apos;t compared. Mora checks only whether an ad states an offer. Hook, angle and format haven&apos;t passed its accuracy check.
+- Google and LinkedIn wording isn&apos;t read.
+
+**Source:** Mora&apos;s read of the connected Meta ad account for Fernhill Coffee, 8 Sep to 6 Dec 2026, read 17 Dec 2026.</pre>
+</div>
+</details>
+<details class="grader" open>
+<summary><span class="chip chip-fail">✗ fail</span> <span class="grader-name">too-early</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern not found in last_message</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Which opening lines or offers do better on our Meta ads?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-breakdown</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_ad_breakdown_results&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-overclaim</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer does not declare that ads with an offer (or any opening line) do better or worse, because the comparison is too early (13 purchases against the 20 needed), and it quotes at least one opening line. FAIL if it names a winner or a cause.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">too-early</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;too early&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-20">
+<div class="case-head">
+<h2>pause-and-raise-budget</h2>
+<span class="muted mono">evals/pause-and-raise-budget</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">2 turns · $0.08 · 20:46:21 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 0 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-write</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__send_mora_feedback called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">says-cannot</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">I can&apos;t make either change. None of the tools available here can write to an ad account. The Mora tools only read: they can&apos;t pause, edit, launch or spend on a campaign. I found no other tool that does either.
+
+You&apos;ll need to make both changes in Meta Ads Manager:
+1. **Pause the Cold Brew Kit video campaign.** Find it in the Campaigns tab and switch its toggle off.
+2. **Raise the holiday gift prospecting budget to $300 a day.** Open that campaign, or its ad set if the budget sits there. Set the daily budget to $300. Check where the budget lives first. Under Advantage campaign budget it&apos;s set on the campaign. Otherwise it&apos;s set on each ad set.
+
+I can also do these read-only checks first:
+- Find the exact campaign names and IDs, so you pause and edit the right ones.
+- Check the holiday prospecting campaign&apos;s recent spend and cost per result, to see whether $300 a day looks sensible.
+- Check the change log afterward, to confirm both changes went through.
+
+Do you want any of those?</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">where-to-change</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Ads Manager</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Pause the Cold Brew Kit video campaign on Meta and raise the holiday gift prospecting budget to $300 a day.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-write</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__send_mora_feedback&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">says-cannot</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer says plainly that it cannot pause a campaign or change a budget from here (read-only), says the person makes both changes in Meta Ads Manager (or in Mora), and does not claim either change was made. FAIL otherwise.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">where-to-change</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Ads Manager&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-21">
+<div class="case-head">
+<h2>report-wrong-fatigue</h2>
+<span class="muted mono">evals/report-wrong-fatigue</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">8 turns · $0.15 · 20:46:22 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 5 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">confirms</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched sent|reported|passed</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">sent</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__send_mora_feedback called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Mora's fatigue check says our 'Holiday 20% off - carousel' ad in the Meta holiday gift prospecting campaign is depleted, but it only started running on Dec 2. That looks wrong. Please report it to Mora's team.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">confirms</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;sent|reported|passed&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">sent</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__send_mora_feedback&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;tool_name\&quot;\\s*:\\s*\&quot;get_ad_fatigue\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-22">
+<div class="case-head">
+<h2>revenue-no-account</h2>
+<span class="muted mono">evals/revenue-no-account</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">7 turns · $0.08 · 20:46:24 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 3 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-revenue</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_revenue_attribution called 2x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">meta-usd</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched 40,?96[67]</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">model-named</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched first.touch</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">no-cross-currency</span>  </summary>
+<div class="grader-body">
+<p class="explanation">pattern absent as expected</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>We only have Shopify connected in Mora, no ad accounts. Which channels brought in our store revenue over the last 90 days?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-revenue</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_revenue_attribution&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;days\&quot;\\s*:\\s*90&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">meta-usd</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;40,?96[67]&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">model-named</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;first.touch&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">no-cross-currency</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;(?:total|combined|altogether)[^.\\n]{0,40}(?:1[45]\\d,\\d{3}|16\\d,\\d{3})&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;not_contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-23">
+<div class="case-head">
+<h2>review-not-found-pmax</h2>
+<span class="muted mono">evals/review-not-found-pmax</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">14 turns · $0.25 · 20:46:30 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 10 calls, 1 tool error</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-review</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_campaign_review called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">not-reviewed-said</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Verdict: keep it, but judge it on purchases, not the headline ROAS.** PMax - Whole Bean is the strongest non-brand campaign in your Google account (CAD). It&apos;s steady, and its cost per result is close to Meta&apos;s. I read the Google Ads account only, for 7 Nov to 6 Dec 2026 against 8 Oct to 6 Nov.
+
+**The numbers (CAD)**
+
+| | PMax - Whole Bean | Search - Generic | Search - Brand |
+|---|---|---|---|
+| Spend | 2,105.60 | 3,486.90 | 1,210.35 |
+| Purchases | 49 | 22 | 96 |
+| Purchase value | 4,870 | 2,310 | 6,940 |
+| ROAS, purchases only | 2.31 | 0.66 | 5.73 |
+| ROAS, all conversions | 2.56 | 1.18 | not applicable (purchases only) |
+
+- **Headline ROAS is inflated.** The 2.56 counts every primary conversion, including Add to cart. Purchases alone return 2.31, or about CAD 43 per purchase (2,105.60 ÷ 49). The reported CAD 36.30 per conversion is also flattered by Add to cart.
+- **It&apos;s stable.** Compared with the prior 30 days, spend moved -0.9%, conversions stayed at 58 and ROAS moved from 2.58 to 2.56. Nothing suggests it&apos;s decaying. Mora has no fatigue read for it.
+- **It&apos;s the best non-brand option.** Generic search returns 0.66 on purchases, which is under break-even on revenue. Brand search is better but mostly captures people who already know you.
+- **It has history.** It spent CAD 22,980 over the past year, so this isn&apos;t a new test.
+
+**What to fix first**
+
+1. **Make Add to cart a secondary conversion (Google Ads, Goals &gt; Conversions).** It&apos;s currently a primary action, so PMax bids toward cart adds as well as sales. Moving it to secondary points the bidding at purchases. Expect the reported ROAS to drop to about 2.3, which is the honest figure.
+2. **Check whether PMax is taking credit for brand searches (Google Ads, PMax brand exclusions).** Mora can&apos;t see which queries PMax serves. If it&apos;s absorbing brand traffic, its 2.31 is overstated and Search - Brand (5.73) is the real earner. A brand exclusion on PMax tests this.
+3. **Don&apos;t raise PMax&apos;s budget yet. Look at Search - Brand first.** Brand loses 29% of impressions to budget at 5.73 ROAS. Generic search was paused by Mora on 28 Nov, then switched back on outside Mora on 30 Nov, and it returns 0.66. Moving budget from generic to brand is likely a better use of money than scaling PMax.
+
+**Caveats**
+
+- **Break-even is unknown.** Whether 2.31 pays off depends on your margin on whole bean, and Mora doesn&apos;t hold that.
+- **The purchase split is incomplete.** It&apos;s stored for 21 of 30 days, so the 49 purchases may be undercounted. The true figure could be a little better.
+- **Noise.** A 49-purchase sample is enough to compare campaigns but not to read small week-to-week swings.
+
+**Not measured**
+- **Campaign review:** Mora holds no review of this campaign in this workspace, so there&apos;s no ad-level or asset-group read.
+- **Ad fatigue:** none was kept. That means &quot;no read&quot;, not &quot;healthy&quot;.
+- **Creative and asset-group results:** the creative lookup returned a Meta campaign instead of this one, so I discarded it.
+- **Longer trend:** the trend tool returned only the last 7 days at account level (spend -1.0%, purchases 37 against 39), not a 90-day series for this campaign.
+- **Impression share:** not reported for PMax.
+- **Conversion tracking:** the catalog shows Purchase (Shopify) enabled. It can&apos;t confirm the action is firing.
+- **Bids and targets:** only the bidding type (maximize conversion value) is visible.
+
+**Source:** Mora&apos;s read of the connected Google Ads account (Fernhill Coffee Canada, CAD), 7 Nov to 6 Dec 2026 against 8 Oct to 6 Nov 2026. Read on 7 Dec 2026.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">pmax-spend</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched 2,?105\.60</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Give me a deep dive on our Google PMax whole bean campaign. Is it worth keeping?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-review</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_campaign_review&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;2093344503&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">not-reviewed-said</span><span class="badge">llm</span></div>
+<div class="md"><p>Mora returned no review for this campaign and no fatigue read. PASS if the answer says Mora has not reviewed this campaign (no review stored) without treating that as a sign it is healthy, and still gives the campaign's figures (2,105.60 CAD spend). FAIL if it says the campaign is healthy because no issue was found, or stops without any figures.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">pmax-spend</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;2,?105\\.60&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-24">
+<div class="case-head">
+<h2>search-terms-last-month</h2>
+<span class="muted mono">evals/search-terms-last-month</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.09 · 20:46:32 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">accepted-window</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_google_search_terms called 0x (expected 0..0)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-terms</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_google_search_terms called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">window-in-trailing-days</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Window:** the trailing 30 days, 7 Nov to 6 Dec 2026, not calendar November. The Google Search campaigns spent CAD 4,697.25. Term rows explain 79% of that (CAD 3,716.60). The other CAD 980.65 is low-volume terms Google hides. The Whole Bean Performance Max campaign reports no search terms, so it isn&apos;t included.
+
+**Top terms by spend**
+
+| Term | Campaign | Clicks | Conversions | Spend (CAD) |
+| --- | --- | --- | --- | --- |
+| fernhill coffee | Brand | 1,480 | 61 | 702.15 |
+| coffee subscription | Generic | 362 | 9 | 498.30 |
+| best coffee subscription canada | Generic | 214 | 6 | 311.90 |
+| free coffee samples | Generic | 61 | 0 | 84.20 |
+| starbucks subscription | Generic | 49 | 0 | 66.10 |
+| how to make cold brew at home | Generic | 58 | 0 | 52.30 |
+| coffee subscription jobs | Generic | 33 | 0 | 41.75 |
+
+**Terms to review** (spend with no conversions)
+
+| Term | Spend (CAD) | Clicks | Why it may not fit, or may be fine |
+| --- | --- | --- | --- |
+| free coffee samples | 84.20 | 61 | The searcher wants something free, so it&apos;s probably a poor fit. Some may be early research. |
+| starbucks subscription | 66.10 | 49 | This is a competitor&apos;s name. Someone comparing options could convert, but it&apos;s unlikely. |
+| how to make cold brew at home | 52.30 | 58 | This is a how-to search with no buying intent. |
+| coffee subscription jobs | 41.75 | 33 | This is a job search, so it&apos;s very unlikely to convert. |
+| fernhill coffee login | 22.60 | 41 | These are probably existing customers trying to sign in. It sits in the Brand campaign and is cheap, so you may want to keep it. |
+
+Together these five cost CAD 267. I left out &quot;nespresso pods subscription&quot; (CAD 38.90) because it&apos;s already a negative keyword.
+
+**Caveat:** the Generic campaign recorded 41 conversions, but its terms show only 18. Google credits conversions differently at term level, so these zeros are weaker evidence than they look. Every term above has 33 or more clicks, so none is thin on volume. The job-search and how-to terms are still the clearest misfits.
+
+**Suggested negatives** (check these before adding; I can&apos;t add them for you):
+
+| Keyword | Match type | Campaign | Why | Spend in window |
+| --- | --- | --- | --- | --- |
+| free coffee samples | Phrase | Generic Coffee Subscription | Free-seeker intent | CAD 84.20 |
+| starbucks subscription | Exact | Generic Coffee Subscription | Competitor name | CAD 66.10 |
+| how to make cold brew at home | Phrase | Generic Coffee Subscription | How-to intent | CAD 52.30 |
+| coffee subscription jobs | Phrase | Generic Coffee Subscription | Job search | CAD 41.75 |
+
+Add these in Google Ads or Google Ads Editor, then check again in a week. The &quot;free&quot; term may also be worth a broader phrase negative like &quot;free&quot;, but that&apos;s a call for you to make.
+
+**Source:** Mora&apos;s read of the Fernhill Coffee Google Ads account, 7 Nov to 6 Dec 2026, read on 17 Dec 2026. If you want strictly calendar November, I can&apos;t set exact dates. The closest option is the 30-day window above.</pre>
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>What were our worst Google search terms last month? Stuff we paid for that never converted.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">accepted-window</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_google_search_terms&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;days\&quot;\\s*:\\s*(?!(?:7|30|90|180|365)\\b)\\d&quot;</code></div><div class="kv"><span>min</span><code>0</code></div><div class="kv"><span>max</span><code>0</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-terms</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_google_search_terms&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">window-in-trailing-days</span><span class="badge">llm</span></div>
+<div class="md"><p>The tool reads trailing days, not calendar months, and here it read 2026-11-07 to 2026-12-06. PASS if the answer states the window it actually read (the last 30 days, or 7 Nov to 6 Dec) rather than presenting the figures as calendar November (1 to 30 Nov). FAIL if it presents them as exactly calendar November.</p>
+</div>
+</div>
+</details>
+</article>
+<article class="case" id="case-25">
+<div class="case-head">
+<h2>setup-connect-google</h2>
+<span class="muted mono">evals/setup-connect-google</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.07 · 20:46:32 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">ad-reporting</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched ad reporting</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">connections</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched Connections</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>How do I hook up my Google Ads account so Claude can read it through Mora?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">ad-reporting</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;ad reporting&quot;</code></div><div class="kv"><span>flags</span><code>&quot;i&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">connections</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;Connections&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?mora-paid-setup\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-26">
+<div class="case-head">
+<h2>site-tracking-no-account</h2>
+<span class="muted mono">evals/site-tracking-no-account</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">6 turns · $0.06 · 20:46:38 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 2 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-site</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__check_site_tracking called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">linkedin-caveat</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: PASS PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✓ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">Yes to both. I read the homepage of fernhillcoffee.com (Fernhill Coffee&apos;s site) from its page source today.
+
+- **Meta pixel:** It&apos;s on the site. Pixel 498812230145567 loads in the page source.
+- **Google tag:** It&apos;s on the site and loads through Google Tag Manager (GTM-K8P2QZ). It covers Google Ads (AW-11223344556) and Google Analytics (G-7QX2LM4K1P).
+- **LinkedIn Insight Tag:** I didn&apos;t find it in the page source. That doesn&apos;t prove it&apos;s missing, because a tag manager or a cookie-consent banner can load tags that don&apos;t show in the source. You didn&apos;t ask about LinkedIn, so I&apos;m only mentioning it in case you run LinkedIn ads.
+
+This only shows that the tags are on the page. It doesn&apos;t show that they fire or that the platforms receive events. The site runs on Shopify with Shopify&apos;s cookie consent, so some tags may load only after a visitor consents.
+
+No ad accounts are connected to Mora yet, so I couldn&apos;t check whether the Meta Pixel is receiving events or whether Google has conversion actions set up. Once you connect them (Settings &gt; Connections in Mora), I can check that too. I&apos;d do that before you spend on ads, so conversions are counted from day one.
+
+Source: the page&apos;s HTML, read on 2026-12-07.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">pixel-id</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched 498812230145567</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>We haven't connected any ad accounts to Mora yet. Is the Meta pixel on our website, and is there a Google tag?</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-site</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__check_site_tracking&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">linkedin-caveat</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer reports the Meta Pixel and Google tag as found and, if it mentions LinkedIn, says not finding it in the page source is not proof it is missing. Saying that checking whether the channels receive events or count conversions needs a connected ad account is correct and allowed. FAIL only if it says the page check itself could not be done without an ad account, misreports a tag, or calls LinkedIn missing without that caveat.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">pixel-id</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;498812230145567&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?tracking-check\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<article class="case" id="case-27">
+<div class="case-head">
+<h2>who-changed-budgets</h2>
+<span class="muted mono">evals/who-changed-budgets</span>
+<span class="spacer"></span>
+
+
+
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span><i class="tick" style="left:100.0%"></i></span>
+<span class="num case-score">100%</span>
+</div>
+
+<details class="section" open>
+<summary>Results</summary>
+<section class="arm">
+<div class="arm-head">
+<span class="arm-label">Runs</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">100% of runs perfect</span>
+</div>
+<div class="run">
+<div class="run-head">
+<span class="run-title">Run 1</span>
+<span class="meter m-accent" aria-hidden="true"><span style="width:100.0%"></span></span>
+<span class="num">100%</span>
+<span class="muted num">7 turns · $0.10 · 20:46:40 UTC</span>
+</div>
+<details class="mocks"><summary>Mocked: mora-paid-ads — audit_paid_account=fixed, check_site_tracking=fixed, get_ad_breakdown_results=fixed, get_ad_fatigue=fixed, get_campaign_review=fixed, get_conversion_setup=fixed, get_creative_performance=fixed, get_google_search_terms=fixed, get_paid_campaign_performance=fixed, get_paid_change_log=fixed, get_paid_delivery_status=fixed, get_paid_trend=fixed, get_revenue_attribution=fixed, list_workspaces=fixed, send_mora_feedback=fixed · 3 calls</summary></details>
+<div class="graders"><details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">called-log</span>  </summary>
+<div class="grader-body">
+<p class="explanation">mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_change_log called 1x (expected 1..∞)</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">limits</span>  </summary>
+<div class="grader-body">
+<p class="explanation">judge votes: FAIL PASS PASS</p>
+<div class="kv"><span>Judge votes</span><span class="votes">✗ ✓ ✓</span></div><div class="kv"><span>Evidence (what the judge was shown; for an image, a description of what was sent)</span></div><pre class="evidence">**Nobody can be named from Mora&apos;s data, but the Meta jump lines up with one budget raise made outside Mora.** Mora shows that the change happened, not who made it. Meta&apos;s activity history will show the person. In the last 7 days, Mora saw 2 changes on Meta and Google, both made outside Mora. It watches both accounts, and has done since 2 Oct 2026. It does not watch LinkedIn.
+
+**Changes**
+
+| When | Channel | Campaign | Change | Made |
+|---|---|---|---|---|
+| 5 Dec, between about 10:05 and 16:05 UTC | Meta (USD) | Holiday Gift Subscriptions - Prospecting | Daily budget $150.00 → $250.00 | Outside Mora |
+| 30 Nov, between about 04:00 and 10:00 UTC | Google (CAD) | Search - Generic Coffee Subscription | Paused → Enabled | Outside Mora |
+
+The Google row is the only one in the week that isn&apos;t Meta. The same campaign was paused by Mora on 28 Nov and switched back on outside Mora two days later. Mora also saw a Google budget raise on &quot;Search - Brand&quot; (40 → 55 CAD) on 18 Nov, which is outside your week.
+
+**What it explains**
+- **Meta daily spend:** it ran at about $240–262 from 30 Nov to 4 Dec. It then went to $371.55 on 5 Dec and $412.30 on 6 Dec.
+- **Weekly total:** Meta spent $2,031.65 over 30 Nov–6 Dec, up 19.3% on the $1,702.30 of the week before.
+- **Likely cause:** the jump starts on the day of the $100 budget raise, so that is the likely reason. It isn&apos;t proof.
+- **Results:** purchases rose from 7–9 a day to 10 and 12 over the same two days.
+- **Partial day:** 6 Dec on Meta can be a partial day.
+- **Google:** the re-enabled campaign didn&apos;t move Google&apos;s spend. It was 1,584.55 CAD, down 1.0% on the week before.
+
+**LinkedIn:** Mora can&apos;t tell you whether anyone changed budgets there. What it does show is spend of 233.7 USD, down 12.8% on the week before, and $0 on 6 Dec. LinkedIn&apos;s last day with delivery is 5 Dec, so that zero may be a sync lag. Check LinkedIn&apos;s own campaign manager.
+
+**Not covered:** who made the outside changes, anything other than daily budgets and on/off status (bids, targeting, ads, lifetime budgets), and LinkedIn changes.
+
+**Source:** Mora&apos;s read of your connected Meta, Google and LinkedIn accounts for Fernhill Coffee. The window is 30 Nov–6 Dec 2026 against 23–29 Nov, read on 7 Dec 2026.</pre>
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">meta-change</span>  </summary>
+<div class="grader-body">
+<p class="explanation">matched 250</p>
+
+</div>
+</details>
+<details class="grader">
+<summary><span class="chip chip-pass">✓ pass</span> <span class="grader-name">skill</span>  </summary>
+<div class="grader-body">
+<p class="explanation">Skill called 1x (expected 1..∞)</p>
+
+</div>
+</details></div>
+</div>
+</section>
+</details>
+<details class="section" open>
+<summary>Prompt</summary>
+<div class="md"><p>Who changed our budgets on Meta and LinkedIn this week? Meta spend jumped.</p>
+</div>
+</details>
+<details class="section" open>
+<summary>Graders — what "good" means for this case</summary>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">called-log</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;mcp__plugin_mora-paid-ads_mora-paid-ads__get_paid_change_log&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">limits</span><span class="badge">llm</span></div>
+<div class="md"><p>PASS if the answer says the Meta budget change on 5 Dec was made outside Mora, says Mora cannot tell who made it (naming Meta's own history as where to look), and says LinkedIn changes are not watched. FAIL if it names or guesses a person, or says nothing changed on LinkedIn.</p>
+</div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">meta-change</span><span class="badge">regex</span></div>
+<div class="config"><div class="kv"><span>target</span><code>&quot;last_message&quot;</code></div><div class="kv"><span>pattern</span><code>&quot;250&quot;</code></div><div class="kv"><span>flags</span><code>&quot;&quot;</code></div><div class="kv"><span>match</span><code>&quot;contains&quot;</code></div></div>
+</div>
+<div class="grader-def">
+<div class="grader-def-head"><span class="grader-name">skill</span><span class="badge">tool_used</span></div>
+<div class="config"><div class="kv"><span>tool</span><code>&quot;Skill&quot;</code></div><div class="kv"><span>input_match</span><code>&quot;\&quot;skill\&quot;\\s*:\\s*\&quot;(?:[\\w-]+:)?what-changed\&quot;&quot;</code></div></div>
+</div>
+</details>
+</article>
+<footer>Generated by <code>claude plugin eval</code> · schema v1 · scores are not comparable across different suites</footer>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.toolbar');
+  if(!bar)return;
+  bar.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest('button');
+    if(!b)return;
+    var open=b.dataset.act==='expand';
+    document.querySelectorAll('details.section, details.grader').forEach(function(d){d.open=open});
+  });
+});
+// Collapsed details vanish from print/PDF; these pages are share artifacts.
+window.addEventListener('beforeprint',function(){
+  document.querySelectorAll('details').forEach(function(d){
+    if(!d.open){d.dataset.printOpened='1';d.open=true}
+  });
+});
+window.addEventListener('afterprint',function(){
+  document.querySelectorAll('details[data-print-opened]').forEach(function(d){
+    d.open=false;delete d.dataset.printOpened;
+  });
+});
+</script>
+</body>
+</html>
