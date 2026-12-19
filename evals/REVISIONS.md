@@ -145,3 +145,7 @@ single arm: stop-made-by-mora 3/3, pacing-stop-overspend 3/3 (the stop asked on 
 Ads Manager, no proposal), audience-linkedin-reached 2/3 (one judge fail on reached-and-google-gap, votes FAIL FAIL
 PASS), linkedin-setup-vs-reached 3/3. Traces kept for one run of stop-made-by-mora, audience-linkedin-reached and
 linkedin-setup-vs-reached: each loaded mora-paid-ads:ad-account-check, which none did on 0.2.0. Cost $2.58.
+
+## Revision 10 (19 Dec 2026): 0.2.2 (marketplace 25ba47f)
+
+"Who a campaign reached" now names Google's missing breakdown. audience-linkedin-reached 3/3, single arm. Cost $0.39.
