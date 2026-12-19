@@ -2,6 +2,11 @@
 
 Repository: https://github.com/mora-marketer/mora-paid-ads-claude-plugin
 
+## 0.2.2 (2026-12-18)
+
+- Who a campaign reached: the answer always says, in one line, that Google's ads are not broken down by who they
+  reached, whenever the account runs Google ads.
+
 ## 0.2.1 (2026-12-18)
 
 - The ad-account-check skill now loads for "stop this campaign", "switch off this ad", "who did this campaign reach"
